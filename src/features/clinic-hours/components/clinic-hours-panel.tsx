@@ -11,6 +11,7 @@ import type { ClinicHoursPanelContent } from "@/types/content";
 
 import { HoursTiles } from "./hours-tiles";
 import { OpenStatus } from "./open-status";
+import { TimeZoneNote } from "./time-zone-note";
 
 /**
  * Home-page clinic-hours card that overlaps the hero: live open/closed status,
@@ -38,6 +39,7 @@ export function ClinicHoursPanel({ content }: { content: ClinicHoursPanelContent
               </h2>
             </div>
             <OpenStatus className="mt-4 min-h-7" />
+            <TimeZoneNote className="mt-2" />
           </div>
 
           <HoursTiles hours={hours} timeZone={timeZone} />

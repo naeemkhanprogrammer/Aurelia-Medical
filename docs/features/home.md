@@ -26,7 +26,7 @@ No global state. `OpenStatus` / `HoursTiles` read a shared minute clock (`hooks/
 
 ## UX decisions
 
-- **Clinic hours panel** (client request, replaces the earlier quick-booking bar): live "Open now / Closed now" + next change, weekly hours as tiles with **today highlighted** (clinic time zone, America/Edmonton), Book Appointment + click-to-call, address with Get directions, urgent-care note. No form — the clinic will add its third-party booking / wait-time widget later; this card is the reserved slot for it.
+- **Clinic hours panel** (client request, replaces the earlier quick-booking bar): live "Open now / Closed now" + next change, weekly hours as tiles with **today highlighted** (clinic time zone, America/Edmonton), Book Appointment + click-to-call, address with Get directions, urgent-care note, and a "Times shown in Mountain Time (Red Deer)" note (`TimeZoneNote`) so out-of-town viewers understand why "today" may differ from their local day. No form — the clinic will add its third-party booking / wait-time widget later; this card is the reserved slot for it.
 - Status height is reserved (`min-h-7`) and today's highlight only changes colours, so hydration causes no layout shift (CLS 0).
 - Hero uses a branded composition instead of stock doctor photos; set `hero.image` to use a real photo.
 - Highlight word ("closer") in italic gold, matching the mock's accent word.
