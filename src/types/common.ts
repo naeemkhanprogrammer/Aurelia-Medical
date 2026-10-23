@@ -8,6 +8,10 @@ export interface ImageAsset {
   alt: string;
   width: number;
   height: number;
+  /** Tiny base64 preview shown (blurred) while the image loads. Optional. */
+  blurDataURL?: string;
+  /** Source/licence record for stock imagery (never rendered). Remove when replaced. */
+  credit?: string;
 }
 
 /** Internal link to a route in this app. */

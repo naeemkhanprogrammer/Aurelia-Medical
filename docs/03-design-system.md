@@ -70,4 +70,4 @@ Sections: `PageHero`, `SplitSection`, `CtaBand`, `ProgressivePage`, `LegalDocume
 
 ## Imagery
 
-No stock photos of fictional doctors ship. Until real photography arrives: branded hero composition (`HeroVisual`) and monogram avatars (`DoctorAvatar`). Supplying `hero.image` or `doctor.photo` in data switches to `next/image` automatically.
+At the client's request, the doctor directory and gallery currently use **free Unsplash stock photos** for a realistic preview (licence records in each `credit` field). They must be replaced with the clinic's own photography before launch. The hero still uses the branded composition (`HeroVisual`); `DoctorAvatar` falls back to a monogram when a doctor has no `photo`. Supplying `hero.image` or `doctor.photo` in data switches to `next/image` automatically.

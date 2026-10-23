@@ -41,7 +41,7 @@ Build trust & credibility · strong local SEO · showcase doctors & services · 
 | Contact details, hours, map                    | `src/config/contact.ts`                                                                                                            |
 | Third-party URLs                               | `src/config/external-links.ts`                                                                                                     |
 | Social profiles                                | `src/config/navigation.ts` (`socialLinks`)                                                                                         |
-| Doctor profiles (dummy)                        | `src/data/doctors.ts`                                                                                                              |
+| Doctor profiles + stock headshots (dummy)      | `src/data/doctors.ts`, `public/images/doctors/`                                                                                    |
 | Service copy                                   | `src/data/services.ts`                                                                                                             |
 | Testimonials                                   | `src/data/testimonials.ts`                                                                                                         |
 | Stats                                          | `src/data/pages/home.ts`                                                                                                           |

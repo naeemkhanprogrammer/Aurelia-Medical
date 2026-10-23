@@ -13,8 +13,8 @@ export interface DoctorAvatarProps {
 }
 
 /**
- * Doctor portrait. Until real photos are supplied, renders a branded monogram
- * (initials on navy with the brand mark) — never a stock photo of a stranger.
+ * Doctor portrait: the configured photo (with blur-up loading), or a branded
+ * monogram (initials on navy) when no photo is set.
  */
 export function DoctorAvatar({ doctor, sizes, className, preload }: DoctorAvatarProps) {
   return (
@@ -26,6 +26,8 @@ export function DoctorAvatar({ doctor, sizes, className, preload }: DoctorAvatar
           fill
           sizes={sizes}
           preload={preload}
+          placeholder={doctor.photo.blurDataURL ? "blur" : "empty"}
+          blurDataURL={doctor.photo.blurDataURL}
           className="object-cover object-top"
         />
       ) : (

@@ -3,7 +3,9 @@ import type { Doctor } from "@/types/content";
 /**
  * Physician profiles. ⚠️ DUMMY DATA — names, credentials and bios are placeholders
  * for layout only and must be replaced with the clinic's approved profiles.
- * `photo` is optional; a branded monogram is shown until real photos are supplied.
+ * ⚠️ Photos are free Unsplash STOCK images of models, NOT real Aurelia physicians
+ * (credit kept for our records). Replace with the clinic's own headshots before launch.
+ * `photo` is optional; without it a branded monogram is shown.
  */
 export const doctors: readonly Doctor[] = [
   {
@@ -28,6 +30,15 @@ export const doctors: readonly Doctor[] = [
     languages: ["English"],
     education: ["MD — University of Alberta", "Family Medicine Residency — University of Calgary"],
     acceptingNewPatients: true,
+    photo: {
+      src: "/images/doctors/michael-turner.jpg",
+      alt: "Portrait of Dr. Michael Turner, family physician",
+      width: 1000,
+      height: 1250,
+      blurDataURL:
+        "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoMAA8AA4BaJZQCw7DdBwhy9IAA/vYOXbY2O9kB+snRbxiiKx075z3qfUU+oGI6sMvfgAAA",
+      credit: "SoyBreno — https://unsplash.com/photos/CORK6SU1a_w",
+    },
     featured: true,
     order: 1,
   },
@@ -50,6 +61,15 @@ export const doctors: readonly Doctor[] = [
       "Internal Medicine & Respirology — McGill University",
     ],
     acceptingNewPatients: true,
+    photo: {
+      src: "/images/doctors/priya-sharma.jpg",
+      alt: "Portrait of Dr. Priya Sharma, respirologist",
+      width: 1000,
+      height: 1250,
+      blurDataURL:
+        "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAABQAgCdASoMAA8AA4BaJbACdAYwxbaGddZOY4AA/r9hCQhZFxXpVYb3EW97VBFiI/XCW0VZ+nMQ/XICu8gV4wJFerd+/FvnFi1dCNAgqQFmgn5JEZVW5cxJHvAXKy+k/+1mqrSOTvwJVen6CZNTcmugAAA=",
+      credit: "Fotos — https://unsplash.com/photos/H9lg5Noj660",
+    },
     featured: true,
     order: 2,
   },
@@ -73,19 +93,28 @@ export const doctors: readonly Doctor[] = [
       "Psychiatry Residency — University of Alberta",
     ],
     acceptingNewPatients: true,
+    photo: {
+      src: "/images/doctors/jennifer-lee.jpg",
+      alt: "Portrait of Dr. Jennifer Lee, child psychiatrist",
+      width: 1000,
+      height: 1250,
+      blurDataURL:
+        "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAgCdASoMAA8AA4BaJQBOgCIND8M4j0690AD+6JQ2KJ6W6bgMfA7fUZdDgRsJ2Y5IXZMnH6XT23LIg9PDm4uM5N33PKNpb+ScMN085NXgcqOu+jhtmTUAAAA=",
+      credit: "Jk Imperial — https://unsplash.com/photos/NzbLUXCtYbY",
+    },
     featured: true,
     order: 3,
   },
   {
-    slug: "david-nguyen",
-    name: "Dr. David Nguyen",
+    slug: "arjun-mehta",
+    name: "Dr. Arjun Mehta",
     credentials: "MD, FRCPC",
     title: "Internist",
     serviceSlugs: ["internal-medicine"],
     yearsOfExperience: 14,
     shortBio: "An internist who brings clarity to complex, multi-system medical conditions.",
     bio: [
-      "Dr. Nguyen has fourteen years of experience in general internal medicine, with a focus on complex chronic disease.",
+      "Dr. Mehta has fourteen years of experience in general internal medicine, with a focus on complex chronic disease.",
       "He values thorough assessment and clear communication, and co-manages care closely with referring physicians.",
     ],
     focusAreas: [
@@ -94,9 +123,18 @@ export const doctors: readonly Doctor[] = [
       "Cardiovascular risk",
       "Pre-operative assessment",
     ],
-    languages: ["English", "Vietnamese", "French"],
+    languages: ["English", "Hindi", "Gujarati"],
     education: ["MD — Western University", "Internal Medicine Residency — University of Calgary"],
     acceptingNewPatients: false,
+    photo: {
+      src: "/images/doctors/arjun-mehta.jpg",
+      alt: "Portrait of Dr. Arjun Mehta, internist",
+      width: 1000,
+      height: 1250,
+      blurDataURL:
+        "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAwAgCdASoMAA8AA4BaJQBOgMWRtpytGm7OwAD+Cb4sKPZePx5Nq3cxbkO8tEda1GRdKmfIFmZ7kWzVZ7w9qtfJ/jC5jJyuTeiqTdpP85yeiDC3b1LQFKKLuAA=",
+      credit: "Usman Yousaf — https://unsplash.com/photos/pTrhfmj2jDA",
+    },
     featured: true,
     order: 4,
   },

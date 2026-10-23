@@ -14,7 +14,7 @@
 
 ## Data
 
-`data/doctors.ts` (⚠️ dummy profiles) via `features/doctors/api.ts` (`getDoctors`, `getDoctorBySlug`, `getDoctorsByService`, `getDoctorSlugs`, `getFeaturedDoctors`). Copy: `data/pages/doctors.ts`. Doctor ↔ service link via `doctor.serviceSlugs`.
+`data/doctors.ts` (⚠️ dummy profiles; photos are free Unsplash **stock portraits of models**, not real Aurelia physicians — `photo.credit` records the source) via `features/doctors/api.ts` (`getDoctors`, `getDoctorBySlug`, `getDoctorsByService`, `getDoctorSlugs`, `getFeaturedDoctors`). Copy: `data/pages/doctors.ts`. Doctor ↔ service link via `doctor.serviceSlugs`.
 
 ## State
 
