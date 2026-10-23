@@ -41,6 +41,12 @@ Per-doctor title `Name, Credentials — Title`; `Physician` + `BreadcrumbList` J
 
 `booking` (pre-selects the doctor's first service).
 
+## Photos
+
+- Files: `public/images/doctors/<slug>.jpg`, cropped to a consistent **4:5 portrait** (1000×1250) with the face in frame; cards and the profile hero use `object-top`.
+- Each `photo` has a `blurDataURL` (tiny WebP) for blur-up loading. Remove a `photo` entry and the branded monogram fallback is shown instead.
+- The internist was renamed from the earlier placeholder "Dr. David Nguyen" to **"Dr. Arjun Mehta"** (slug `arjun-mehta`) so the dummy name matches the available stock photo.
+
 ## TODO
 
-Real profiles & photos (`photo: { src: "/images/doctors/<slug>.jpg", alt, width, height }`), CPSA registration numbers if desired, booking deep-link per physician if the platform supports it.
+Real profiles & headshots — replace `photo` (`src`, `width`, `height`, `alt`; regenerate or drop `blurDataURL`; delete `credit`), CPSA registration numbers if desired, booking deep-link per physician if the platform supports it.
