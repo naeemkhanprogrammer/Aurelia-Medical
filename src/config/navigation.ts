@@ -8,7 +8,7 @@ export const mainNav: readonly NavItem[] = [
   { label: "Doctors", href: routes.doctors, matchNested: true },
   { label: "Services", href: routes.services, matchNested: true },
   { label: "Gallery", href: routes.gallery },
-  { label: "Referrals", href: routes.referrals },
+  { label: "Insurance", href: routes.insurance },
   { label: "Resources", href: routes.patientResources },
   { label: "Contact", href: routes.contact },
 ];
@@ -16,7 +16,7 @@ export const mainNav: readonly NavItem[] = [
 /** Extra links shown only in the mobile menu, below the main items. */
 export const mobileSecondaryNav: readonly NavItem[] = [
   { label: "New Patients", href: routes.newPatients },
-  { label: "Insurance & Billing", href: routes.insurance },
+  { label: "Referrals", href: routes.referrals },
   { label: "FAQs", href: routes.faqs },
   { label: "Careers", href: routes.careers },
 ];
