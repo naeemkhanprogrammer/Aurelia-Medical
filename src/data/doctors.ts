@@ -1,15 +1,73 @@
 import type { Doctor } from "@/types/content";
 
 /**
- * Physician profiles. ⚠️ DUMMY DATA — names, credentials and bios are placeholders
- * for layout only and must be replaced with the clinic's approved profiles.
+ * Clinician profiles (physicians & nurse practitioners).
+ *  - REAL profiles supplied by the clinic come first. Only include facts the clinic
+ *    provided — optional fields (years, languages, accepting patients) stay empty
+ *    until confirmed, and the UI hides them.
+ *  - ⚠️ DUMMY profiles are flagged `isPlaceholder: true` and must be removed before launch.
  * ⚠️ Photos are free Unsplash STOCK images of models, NOT real Aurelia physicians
  * (credit kept for our records). Replace with the clinic's own headshots before launch.
  * `photo` is optional; without it a branded monogram is shown.
  */
 export const doctors: readonly Doctor[] = [
+  // ── REAL PROFILES (supplied by the clinic) ────────────────────────────────
+  {
+    slug: "basma-salman",
+    name: "Dr. Basma Salman",
+    providerType: "physician",
+    credentials: "CCFP",
+    title: "Family Physician",
+    serviceSlugs: ["family-medicine"],
+    shortBio:
+      "A family physician providing comprehensive, patient-centred primary care for individuals and families.",
+    bio: [
+      "Dr. Basma Salman is a family physician providing comprehensive, patient-centred primary care. She holds Certification in the College of Family Physicians of Canada (CCFP).",
+      "Her clinical interests include preventive health, chronic disease management, musculoskeletal conditions, and joint injections for arthritis and related conditions.",
+      "Dr. Salman is committed to providing compassionate, evidence-informed care tailored to each patient's needs, with an emphasis on improving function, supporting long-term health, and enhancing quality of life for individuals and families.",
+    ],
+    focusAreas: [
+      "Preventive health",
+      "Chronic disease management",
+      "Musculoskeletal conditions",
+      "Joint injections for arthritis",
+    ],
+    languages: [],
+    education: ["Certification in the College of Family Physicians of Canada (CCFP)"],
+    featured: true,
+    order: 1,
+  },
+  {
+    slug: "tabitha-williams",
+    name: "Tabitha Williams",
+    providerType: "nurse-practitioner",
+    credentials: "MN, NP",
+    title: "Nurse Practitioner",
+    serviceSlugs: ["family-medicine"],
+    shortBio:
+      "A nurse practitioner delivering safe, accessible and individualized care, with a focus on prevention and health promotion.",
+    bio: [
+      "Tabitha Williams holds a Master of Nursing degree from Athabasca University and is committed to providing high-quality, patient-centered healthcare. Her approach to care emphasizes evidence-based practice, preventive health, health promotion, and the assessment and management of acute and chronic health conditions.",
+      "As a Nurse Practitioner joining Aurelia Medical Group, Tabitha will contribute to the delivery of comprehensive and compassionate healthcare services. Her responsibilities will include conducting patient assessments, developing individualized treatment plans, prescribing medications within her authorized scope of practice, providing patient education, and coordinating care with other healthcare professionals as appropriate.",
+      "Tabitha is dedicated to fostering trusting relationships with patients through effective communication, professionalism, and a holistic approach to healthcare. She values patient safety, ethical practice, continuity of care, and ongoing professional development.",
+      "Through her role at Aurelia Medical Group, Tabitha aims to support the clinic's commitment to excellence in healthcare by delivering safe, accessible, and individualized care that promotes the health and well-being of the community.",
+    ],
+    focusAreas: [
+      "Preventive health & health promotion",
+      "Acute and chronic condition management",
+      "Individualized treatment plans",
+      "Patient education & care coordination",
+    ],
+    languages: [],
+    education: ["Master of Nursing — Athabasca University"],
+    featured: true,
+    order: 2,
+  },
+  // ── DUMMY PROFILES (isPlaceholder) — remove as real profiles arrive ───────
   {
     slug: "michael-turner",
+    providerType: "physician",
+    isPlaceholder: true,
     name: "Dr. Michael Turner",
     credentials: "MD, CCFP",
     title: "Family Physician",
@@ -40,10 +98,12 @@ export const doctors: readonly Doctor[] = [
       credit: "SoyBreno — https://unsplash.com/photos/CORK6SU1a_w",
     },
     featured: true,
-    order: 1,
+    order: 3,
   },
   {
     slug: "priya-sharma",
+    providerType: "physician",
+    isPlaceholder: true,
     name: "Dr. Priya Sharma",
     credentials: "MD, FRCPC",
     title: "Respirologist",
@@ -71,10 +131,12 @@ export const doctors: readonly Doctor[] = [
       credit: "Fotos — https://unsplash.com/photos/H9lg5Noj660",
     },
     featured: true,
-    order: 2,
+    order: 4,
   },
   {
     slug: "jennifer-lee",
+    providerType: "physician",
+    isPlaceholder: true,
     name: "Dr. Jennifer Lee",
     credentials: "MD, FRCPC",
     title: "Child Psychiatrist",
@@ -103,10 +165,12 @@ export const doctors: readonly Doctor[] = [
       credit: "Jk Imperial — https://unsplash.com/photos/NzbLUXCtYbY",
     },
     featured: true,
-    order: 3,
+    order: 5,
   },
   {
     slug: "arjun-mehta",
+    providerType: "physician",
+    isPlaceholder: true,
     name: "Dr. Arjun Mehta",
     credentials: "MD, FRCPC",
     title: "Internist",
@@ -136,6 +200,6 @@ export const doctors: readonly Doctor[] = [
       credit: "Usman Yousaf — https://unsplash.com/photos/pTrhfmj2jDA",
     },
     featured: true,
-    order: 4,
+    order: 6,
   },
 ];

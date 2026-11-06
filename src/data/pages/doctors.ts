@@ -4,19 +4,19 @@ export const doctorsPageContent = {
   seo: {
     title: "Meet Our Doctors",
     description:
-      "Meet the family physicians and specialists at Aurelia Medical Group in Red Deer, Alberta — family medicine, respirology, internal medicine and child psychiatry.",
+      "Meet the family physicians, nurse practitioners and specialists at Aurelia Medical Group in Red Deer, Alberta — family medicine, respirology, internal medicine and child psychiatry.",
   },
   hero: {
     eyebrow: "Our Physicians",
     title: "Meet our doctors",
     highlight: "doctors",
     description:
-      "Experienced, compassionate physicians and specialists working together to provide coordinated care for you and your family.",
+      "Experienced, compassionate physicians, nurse practitioners and specialists working together to provide coordinated care for you and your family.",
   },
   filterLabel: "Filter by specialty",
   allSpecialtiesLabel: "All specialties",
-  resultsLabel: (count: number) => `${count} ${count === 1 ? "physician" : "physicians"}`,
-  emptyState: "No physicians match this specialty yet. Please check back soon.",
+  resultsLabel: (count: number) => `${count} ${count === 1 ? "provider" : "providers"}`,
+  emptyState: "No providers match this specialty yet. Please check back soon.",
   profile: {
     backLabel: "All doctors",
     aboutTitle: "About",

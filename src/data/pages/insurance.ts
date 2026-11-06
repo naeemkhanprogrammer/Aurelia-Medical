@@ -1,6 +1,6 @@
-import type { FeeItem } from "@/types/content";
+import type { FeeGroup } from "@/types/content";
 
-/** ⚠️ Placeholder fees & wording — must be confirmed by the clinic. */
+/** Fees: supplied by the clinic (Nov 2026). ⚠️ Other wording (coverage, payment methods) still to be confirmed. */
 export const insurancePageContent = {
   seo: {
     title: "Insurance & Billing",
@@ -25,7 +25,7 @@ export const insurancePageContent = {
   outOfProvince: {
     title: "Visiting from another province?",
     description:
-      "Most provincial health plans are accepted through reciprocal billing (Québec excluded). Please bring your provincial health card. Visitors without coverage are billed privately.",
+      "Most provincial health plans are accepted through reciprocal billing (Québec excluded). Please bring your provincial health card. Patients without coverage are billed privately — see the fees below.",
   },
   uninsured: {
     title: "Uninsured services",
@@ -33,15 +33,41 @@ export const insurancePageContent = {
       "The following services are not covered by AHCIP. Some may be reimbursed by private or employer insurance — check with your provider.",
     serviceHeader: "Service",
     feeHeader: "Fee",
-    items: [
-      { service: "Sick notes & return-to-work notes", fee: "TBC" },
-      { service: "Insurance, employer & school forms", fee: "TBC" },
-      { service: "Driver's medical examination", fee: "TBC" },
-      { service: "Transfer of medical records", fee: "TBC" },
-      { service: "Missed appointment (without 24 hours' notice)", fee: "TBC" },
-    ] satisfies FeeItem[],
+    // Fee schedule supplied by the clinic ("Non Insured Services", Nov 2026).
+    groups: [
+      {
+        title: "Medicals, notes & forms",
+        items: [
+          { service: "Driver's medical", fee: "$75" },
+          { service: "Sick note / work absence note", fee: "$20" },
+          { service: "Short forms", detail: "e.g. EI, pregnancy leave", fee: "From $40" },
+          { service: "Complex forms", detail: "e.g. tax credit, insurance", fee: "From $60" },
+          {
+            service: "AISH forms",
+            detail: "Assured Income for the Severely Handicapped",
+            fee: "From $80",
+          },
+          { service: "Transfer of records", fee: "From $25" },
+        ],
+      },
+      {
+        title: "Visits for patients without Alberta coverage",
+        items: [
+          {
+            service: "Non-insured patient — Canadian",
+            detail: "Canadian residents without valid provincial coverage",
+            fee: "$50 per 15 min",
+          },
+          {
+            service: "Non-insured patient — out of country",
+            detail: "Visitors from outside Canada",
+            fee: "$75 per 15 min",
+          },
+        ],
+      },
+    ] satisfies FeeGroup[],
     footnote:
-      "Fees follow the Alberta Medical Association's recommended schedule where applicable.",
+      "“From” fees are starting prices; the final fee depends on the length and complexity of the form. All fees are in Canadian dollars.",
   },
   bring: {
     title: "What to bring",

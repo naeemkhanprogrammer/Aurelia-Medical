@@ -2,6 +2,7 @@ import "server-only";
 
 import type {
   BreadcrumbList,
+  Person,
   FAQPage,
   ImageGallery,
   MedicalClinic,
@@ -77,20 +78,41 @@ export function medicalClinicJsonLd(services: readonly Service[]): WithContext<M
   };
 }
 
-export function physicianJsonLd(
+/**
+ * Structured data for a clinician: `Physician` for doctors, `Person` (with job title)
+ * for nurse practitioners — schema.org has no nurse-practitioner type.
+ * Unknown fields (languages, accepting patients) are omitted, never guessed.
+ */
+export function providerJsonLd(
   doctor: Doctor,
   services: readonly Service[],
-): WithContext<Physician> {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Physician",
+): WithContext<Physician> | WithContext<Person> {
+  const common = {
     name: `${doctor.name}, ${doctor.credentials}`,
     description: doctor.shortBio,
     url: absolute(routes.doctor(doctor.slug)),
-    medicalSpecialty: specialties(services),
-    knowsLanguage: [...doctor.languages],
-    isAcceptingNewPatients: doctor.acceptingNewPatients,
+    ...(doctor.languages.length > 0 && { knowsLanguage: [...doctor.languages] }),
     ...(doctor.photo && { image: absolute(doctor.photo.src) }),
+  };
+
+  if (doctor.providerType === "nurse-practitioner") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      ...common,
+      jobTitle: doctor.title,
+      worksFor: { "@id": ORG_ID() },
+    };
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    ...common,
+    medicalSpecialty: specialties(services),
+    ...(doctor.acceptingNewPatients !== undefined && {
+      isAcceptingNewPatients: doctor.acceptingNewPatients,
+    }),
     parentOrganization: { "@id": ORG_ID() },
   };
 }

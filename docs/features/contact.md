@@ -34,6 +34,10 @@ Source order is methods → hours/visit → map (the mobile order); on desktop t
 
 BreadcrumbList; NAP matches `MedicalClinic` JSON-LD (single source: `config/contact.ts`).
 
+## Address
+
+**Unit 125, 47 Clearview Market Way, Red Deer, AB T4P 0M9** — confirmed by the clinic (Nov 2026). Geo is approximate (OpenStreetMap) until the Google Business Profile exists. Map embed + directions URLs updated.
+
 ## TODO
 
-Real address/phone/fax/email, confirmed hours, real Google Maps embed URL (Place ID), parking/transit details.
+Real phone/fax/email (the SkipTheWaitingRoom listing at this address shows (403) 356-0222 for "Clearview Medical Walk-In Clinic" — confirm whether Aurelia keeps that number), confirmed hours, real Google Maps embed URL (Place ID), parking/transit details.

@@ -1,22 +1,25 @@
 import type { ContactConfig } from "@/types/site";
 
 /**
- * Clinic contact details. ⚠️ ALL VALUES ARE PLACEHOLDERS — replace once the clinic confirms.
+ * Clinic contact details.
+ *  ✅ Address & geo: confirmed by the clinic (Nov 2026).
+ *  ⚠️ Phone, fax, email, hours, parking/transit notes: still PLACEHOLDERS — confirm before launch.
  */
 export const contactConfig: ContactConfig = {
   phone: { display: "(403) 555-1234", e164: "+14035551234" },
   fax: { display: "(403) 555-1235", e164: "+14035551235" },
   email: "info@aureliamedical.ca",
   address: {
-    street: "5010 50th Street",
+    street: "Unit 125, 47 Clearview Market Way",
     city: "Red Deer",
     region: "Alberta",
     regionCode: "AB",
-    postalCode: "T4N 1X7",
+    postalCode: "T4P 0M9",
     country: "Canada",
     countryCode: "CA",
   },
-  geo: { latitude: 52.2681, longitude: -113.8112 },
+  // Approximate (OpenStreetMap: Clearview Market Way, T4P 0M9) — refine from the Google Business Profile.
+  geo: { latitude: 52.2857, longitude: -113.7699 },
   timeZone: "America/Edmonton",
   hours: [
     {
@@ -43,13 +46,15 @@ export const contactConfig: ContactConfig = {
     },
     {
       title: "Public transit",
-      description: "Served by Red Deer Transit routes stopping on 50th Street.",
+      description:
+        "Located in the Clearview Market area of northeast Red Deer, served by Red Deer Transit.",
     },
   ],
   map: {
-    embedUrl: "https://www.google.com/maps?q=5010+50+Street,+Red+Deer,+AB+T4N+1X7&output=embed",
+    embedUrl:
+      "https://www.google.com/maps?q=125-47+Clearview+Market+Way,+Red+Deer,+AB+T4P+0M9&output=embed",
     directionsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=5010+50+Street,+Red+Deer,+AB+T4N+1X7",
+      "https://www.google.com/maps/dir/?api=1&destination=125-47+Clearview+Market+Way,+Red+Deer,+AB+T4P+0M9",
     title: "Map showing the location of Aurelia Medical Group in Red Deer, Alberta",
   },
 };

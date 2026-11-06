@@ -66,16 +66,34 @@ export default function InsurancePage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border bg-surface">
-                {uninsured.items.map((item) => (
-                  <tr key={item.service}>
-                    <th scope="row" className="px-5 py-4 font-normal text-foreground">
-                      {item.service}
+              {uninsured.groups.map((group) => (
+                <tbody key={group.title} className="divide-y divide-border bg-surface">
+                  <tr className="bg-surface-accent">
+                    <th
+                      scope="colgroup"
+                      colSpan={2}
+                      className="px-5 py-3 text-xs font-semibold tracking-wide text-accent-ink uppercase"
+                    >
+                      {group.title}
                     </th>
-                    <td className="px-5 py-4 text-right font-semibold text-heading">{item.fee}</td>
                   </tr>
-                ))}
-              </tbody>
+                  {group.items.map((item) => (
+                    <tr key={item.service}>
+                      <th scope="row" className="px-5 py-4 font-normal text-foreground">
+                        {item.service}
+                        {item.detail && (
+                          <span className="mt-0.5 block text-xs text-muted-foreground">
+                            {item.detail}
+                          </span>
+                        )}
+                      </th>
+                      <td className="px-5 py-4 text-right font-semibold whitespace-nowrap text-heading">
+                        {item.fee}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
             </table>
           </div>
           <p className="mt-3 text-xs text-muted-foreground">{uninsured.footnote}</p>

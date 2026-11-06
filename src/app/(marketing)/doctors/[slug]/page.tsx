@@ -23,7 +23,7 @@ import { getDoctorBySlug, getDoctorSlugs } from "@/features/doctors/api";
 import { DoctorAvatar } from "@/features/doctors/components/doctor-avatar";
 import { getServicesBySlugs } from "@/features/services/api";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
-import { breadcrumbJsonLd, physicianJsonLd } from "@/lib/seo/json-ld";
+import { breadcrumbJsonLd, providerJsonLd } from "@/lib/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
 /** Unknown slugs 404 instead of rendering on demand. */
@@ -63,7 +63,7 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
 
   return (
     <>
-      <JsonLd data={[physicianJsonLd(doctor, services), breadcrumbJsonLd(breadcrumbs)]} />
+      <JsonLd data={[providerJsonLd(doctor, services), breadcrumbJsonLd(breadcrumbs)]} />
       <PageHero
         breadcrumbs={breadcrumbs}
         intro={{ eyebrow: doctor.title, title: doctor.name, description: doctor.shortBio }}
@@ -77,12 +77,16 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
         }
       >
         <Badge variant="inverse">{doctor.credentials}</Badge>
-        <Badge variant="inverse">{uiStrings.yearsExperience(doctor.yearsOfExperience)}</Badge>
-        <Badge variant="inverse">
-          {doctor.acceptingNewPatients
-            ? uiStrings.acceptingPatients
-            : uiStrings.notAcceptingPatients}
-        </Badge>
+        {doctor.yearsOfExperience !== undefined && (
+          <Badge variant="inverse">{uiStrings.yearsExperience(doctor.yearsOfExperience)}</Badge>
+        )}
+        {doctor.acceptingNewPatients !== undefined && (
+          <Badge variant="inverse">
+            {doctor.acceptingNewPatients
+              ? uiStrings.acceptingPatients
+              : uiStrings.notAcceptingPatients}
+          </Badge>
+        )}
       </PageHero>
 
       <Section>
@@ -95,29 +99,33 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
               <ProseBlock paragraphs={doctor.bio} className="mt-5" />
             </section>
 
-            <section aria-labelledby="focus-heading">
-              <h2 id="focus-heading" className="text-h3">
-                {t.focusTitle}
-              </h2>
-              <CheckList items={doctor.focusAreas} columns={2} className="mt-5" />
-            </section>
+            {doctor.focusAreas.length > 0 && (
+              <section aria-labelledby="focus-heading">
+                <h2 id="focus-heading" className="text-h3">
+                  {t.focusTitle}
+                </h2>
+                <CheckList items={doctor.focusAreas} columns={2} className="mt-5" />
+              </section>
+            )}
 
-            <section aria-labelledby="education-heading">
-              <h2 id="education-heading" className="text-h3">
-                {t.educationTitle}
-              </h2>
-              <ul className="mt-5 flex flex-col gap-3">
-                {doctor.education.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <Icon
-                      name="graduation-cap"
-                      className="mt-0.5 size-5 shrink-0 text-accent-ink"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </section>
+            {doctor.education.length > 0 && (
+              <section aria-labelledby="education-heading">
+                <h2 id="education-heading" className="text-h3">
+                  {t.educationTitle}
+                </h2>
+                <ul className="mt-5 flex flex-col gap-3">
+                  {doctor.education.map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <Icon
+                        name="graduation-cap"
+                        className="mt-0.5 size-5 shrink-0 text-accent-ink"
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
           <aside className="flex flex-col gap-6">
@@ -138,10 +146,14 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
                   </li>
                 ))}
               </ul>
-              <h2 className="mt-6 font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">
-                {t.languagesTitle}
-              </h2>
-              <p className="mt-2">{doctor.languages.join(", ")}</p>
+              {doctor.languages.length > 0 && (
+                <>
+                  <h2 className="mt-6 font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+                    {t.languagesTitle}
+                  </h2>
+                  <p className="mt-2">{doctor.languages.join(", ")}</p>
+                </>
+              )}
             </Card>
 
             <Card variant="inverse" padding="lg">

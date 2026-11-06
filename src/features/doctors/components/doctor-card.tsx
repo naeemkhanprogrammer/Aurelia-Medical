@@ -39,9 +39,11 @@ export function DoctorCard({ doctor, headingLevel: Heading = "h3", className }: 
         </Heading>
         <p className="mt-1 text-sm font-semibold text-accent-ink">{doctor.title}</p>
         <p className="mt-3 text-xs text-muted-foreground">{doctor.credentials}</p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          {uiStrings.yearsExperience(doctor.yearsOfExperience)}
-        </p>
+        {doctor.yearsOfExperience !== undefined && (
+          <p className="mt-1 text-xs text-muted-foreground">
+            {uiStrings.yearsExperience(doctor.yearsOfExperience)}
+          </p>
+        )}
         {doctor.acceptingNewPatients && (
           <Badge variant="success" className="mt-4 w-fit whitespace-nowrap">
             {uiStrings.acceptingPatients}

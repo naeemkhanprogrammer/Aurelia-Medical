@@ -91,7 +91,7 @@ export const faqCategories: readonly FaqCategory[] = [
         id: "uninsured",
         question: "Are there any fees?",
         answer: [
-          "Some services are not covered by AHCIP, such as sick notes, forms and missed-appointment fees. See our Insurance & Billing page for details.",
+          "Some services are not covered by AHCIP, such as sick notes, driver's medicals, insurance and other forms, and transfer of records. See our Insurance & Billing page for the full fee list.",
         ],
       },
     ],

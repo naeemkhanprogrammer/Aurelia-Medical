@@ -35,11 +35,18 @@ Filter chips `aria-pressed` in a labelled group; live result count; card = singl
 
 ## SEO
 
-Per-doctor title `Name, Credentials — Title`; `Physician` + `BreadcrumbList` JSON-LD; all profiles in sitemap.
+Per-doctor title `Name, Credentials — Title`; `Physician` (or `Person` for nurse practitioners) + `BreadcrumbList` JSON-LD; all profiles in sitemap.
 
 ## Redirects
 
 `booking` (pre-selects the doctor's first service).
+
+## Real vs dummy profiles
+
+- **Real (clinic-supplied, Nov 2026):** Dr. Basma Salman (Family Physician, CCFP) and Tabitha Williams (Nurse Practitioner, MN, NP). Listed first. Only facts the clinic provided are shown — years of experience, languages and "accepting new patients" are left empty (hidden in the UI) until confirmed. No stock photo is used for real people; they show the branded monogram until headshots arrive.
+- **Dummy:** flagged `isPlaceholder: true` (Turner, Sharma, Lee, Mehta) — remove each as real profiles arrive.
+- `providerType`: `"physician"` → `Physician` JSON-LD; `"nurse-practitioner"` → `Person` + `jobTitle` (schema.org has no NP type). Nurse practitioners are listed without "Dr.".
+- Directory count reads "N providers" (includes NPs).
 
 ## Photos
 

@@ -46,24 +46,36 @@ export interface Service {
 
 /* ── Doctors ──────────────────────────────────────────────────────────────── */
 
+/** Drives structured data (Physician vs Person) and wording. */
+export type ProviderType = "physician" | "nurse-practitioner";
+
+/**
+ * A clinician profile (physicians and nurse practitioners).
+ * Optional fields are hidden in the UI when not supplied — never invent them.
+ */
 export interface Doctor {
   slug: string;
+  /** Display name; include "Dr." only for physicians. */
   name: string;
+  providerType: ProviderType;
   /** Post-nominal letters, e.g. "MD, CCFP" */
   credentials: string;
   title: string;
-  /** Slugs of services this doctor practises in. */
+  /** Slugs of services this provider practises in. */
   serviceSlugs: readonly string[];
-  yearsOfExperience: number;
+  yearsOfExperience?: number;
   shortBio: string;
   bio: readonly string[];
   focusAreas: readonly string[];
   languages: readonly string[];
   education: readonly string[];
-  acceptingNewPatients: boolean;
+  /** Omit when unknown — no badge is shown. */
+  acceptingNewPatients?: boolean;
   photo?: ImageAsset;
   featured: boolean;
   order: number;
+  /** True for dummy/sample profiles that must be removed before launch. */
+  isPlaceholder?: boolean;
 }
 
 /* ── Testimonials ─────────────────────────────────────────────────────────── */
@@ -202,8 +214,15 @@ export interface ExternalResource {
 
 export interface FeeItem {
   service: string;
-  /** Display string so the clinic can write "$25", "From $40" or "Varies". */
+  /** Optional clarification shown under the service name. */
+  detail?: string;
+  /** Display string so the clinic can write "$25", "From $40" or "$50 per 15 min". */
   fee: string;
+}
+
+export interface FeeGroup {
+  title: string;
+  items: readonly FeeItem[];
 }
 
 /* ── Legal ────────────────────────────────────────────────────────────────── */
