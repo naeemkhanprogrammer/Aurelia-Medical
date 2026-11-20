@@ -63,10 +63,12 @@ Sections: `PageHero`, `SplitSection`, `CtaBand`, `ProgressivePage`, `LegalDocume
 
 ## Logo
 
-- **Official logo:** `public/images/brand/logo.png` (tight crop of the client-supplied `public/images/logo.png`), configured in `src/config/brand.ts` and rendered by `<Logo size="sm|md|lg">` with `next/image` (AVIF/WebP, preloaded in the header).
-- It is a raster on a navy background, so it appears as a rounded navy badge on light surfaces and blends into navy surfaces (footer).
-- `LogoMark` (vector) is kept only for decorative watermarks and the favicon.
-- The site name is now **"Aurelia Medical and Walk-in Clinic"** (`siteConfig.name`; the logo `alt` and OG wordmark derive from it / `brandWordmark` in `src/config/brand.ts`). ⚠️ Real transparent horizontal logo (SVG + PNG), icon and favicon package are still pending from the client — see the 20 Nov 2026 feedback blockers.
+- **Interim logo (20 Nov 2026):** `public/images/brand/logo-horizontal.png` (582 × 152) — the **horizontal lockup** cropped from the client's brand-guidelines board (`Aurelia_Approved_Print_Digital_Master_PNG_Matched.png`, panel "03 Horizontal logo", the board's recommended header version). It reads "Aurelia — Medical and Walk-in Clinic" and keeps the board's navy background, so it shows as a rounded navy badge on light surfaces and blends into navy ones (footer). Medium resolution — acceptable only until the real files arrive.
+- Configured in `src/config/brand.ts` (`brandAssets.logo`, alt = `siteConfig.name`) and rendered by `<Logo size="sm|md|lg">` with `next/image` (AVIF/WebP, preloaded in the header). Heights: `sm` 40 px (mobile drawer), `md` 44 → 48 px (header), `lg` 64 px (footer).
+- The old stacked "Aurelia Medical Clinic" files were removed (wrong name).
+- `LogoMark` (vector approximation) is kept only for decorative watermarks; `src/app/icon.svg` is still the interim favicon.
+- 🚧 **Launch blocker:** the client must supply the real **horizontal logo** (true SVG + transparent PNG, white/gold version), the **icon** (SVG + PNG) and the **favicon package**. Then: drop the files in `public/images/brand/`, update `brandAssets.logo` (`src`, `width`, `height`), replace `src/app/icon.svg` / add `apple-icon.png`, and remove the badge rounding if the new file is transparent.
+- The site name is **"Aurelia Medical and Walk-in Clinic"** (`siteConfig.name`); the OG image wordmark comes from `brandWordmark` in `src/config/brand.ts`.
 
 ## Imagery
 

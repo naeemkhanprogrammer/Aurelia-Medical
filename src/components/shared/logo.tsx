@@ -46,15 +46,15 @@ export interface LogoProps {
   className?: string;
 }
 
-/** Height classes + matching `sizes` hints (rendered width = height × aspect ratio 1.54). */
+/** Height classes + matching `sizes` hints (rendered width = height × aspect ratio 3.83). */
 const sizeConfig: Record<NonNullable<LogoProps["size"]>, { className: string; sizes: string }> = {
-  sm: { className: "h-12", sizes: "74px" },
-  md: { className: "h-14 sm:h-16", sizes: "(min-width: 640px) 99px, 86px" },
-  lg: { className: "h-20", sizes: "123px" },
+  sm: { className: "h-10", sizes: "154px" },
+  md: { className: "h-11 sm:h-12", sizes: "(min-width: 640px) 184px, 169px" },
+  lg: { className: "h-16", sizes: "246px" },
 };
 
 /**
- * Official logo (raster, navy background). Rendered with next/image so it is
+ * Brand logo (interim raster with a navy background — see config/brand.ts). Rendered with next/image so it is
  * served as AVIF/WebP at the exact size needed. Rounded to sit cleanly as a
  * badge on light surfaces; blends seamlessly on navy surfaces.
  */

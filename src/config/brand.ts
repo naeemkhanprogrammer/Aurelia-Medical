@@ -3,15 +3,16 @@ import type { ImageAsset } from "@/types/common";
 import { siteConfig } from "./site";
 
 /**
- * Official brand assets. Swap a file here and every usage (header, footer,
- * mobile menu) updates. Source file: public/images/logo.png (cropped copy below).
+ * Brand assets. Swap a file here and every usage (header, footer, mobile menu) updates.
+ * ⚠️ INTERIM: horizontal logo cropped from the client's brand-guidelines board (navy background,
+ * medium resolution). Replace with the real transparent SVG/PNG + favicon package when supplied.
  */
 export const brandAssets = {
   logo: {
-    src: "/images/brand/logo.png",
+    src: "/images/brand/logo-horizontal.png",
     alt: siteConfig.name,
-    width: 860,
-    height: 560,
+    width: 582,
+    height: 152,
   },
 } as const satisfies Record<string, ImageAsset>;
 
