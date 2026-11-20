@@ -34,3 +34,8 @@ Blog / News & Announcements — future CMS phase (not scaffolded, per client).
 ## Disabled external actions
 
 Every `externalLinks` entry has `enabled`. An `external` CTA whose platform is disabled renders nothing (`CtaButton`), so a page never shows a button for a platform the clinic doesn't use. Disabled now: `patientRegistration`, `referral`, `careers`, `enquiries`, `newsletter`.
+
+## Content (client feedback, 20 Nov 2026)
+
+- **New Patients:** register by calling or visiting the clinic; bring health card, photo ID, medication list (preferable); family physicians are accepting new patients. Actions: call the clinic + FAQs.
+- **Telemedicine:** **phone appointments only** for now (no video platform — `externalLinks.telemedicine.enabled = false`). Suitable for some follow-ups and prescription renewals. Actions: book + call. ⏳ "How to prepare" copy pending.

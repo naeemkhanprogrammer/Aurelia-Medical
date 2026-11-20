@@ -10,7 +10,7 @@
 | Hero               | `PageHero`                                           |
 | Story + pull quote | `SectionHeading`, `ProseBlock`, `Reveal`, `LogoMark` |
 | Mission & vision   | two plain cards                                      |
-| Values (6)         | `InfoCard` grid                                      |
+| Values (4)         | `InfoCard` grid (2 × 2)                              |
 | Approach (3 steps) | `StepList`                                           |
 | Meet the team      | `FeaturedDoctors` (reused from home)                 |
 | CTA                | `CtaBand`                                            |
@@ -27,6 +27,10 @@ No state. Static. Client JS only for the doctors carousel + reveal.
 
 `aria-labelledby` per section, `figure/blockquote/figcaption` quote, BreadcrumbList JSON-LD.
 
+## Content status
+
+✅ Story (2 paragraphs), pull quote, mission, vision, 4 values and the 3 "How we care for you" steps are the clinic's own wording (client feedback, 20 Nov 2026).
+
 ## TODO
 
-Clinic-approved story, mission, vision and values; optional team/facility photography.
+⏳ Team / facility photo (pending from the clinic).

@@ -1,7 +1,7 @@
 import type { FeeGroup } from "@/types/content";
 import { siteConfig } from "@/config/site";
 
-/** Fees: supplied by the clinic (Nov 2026). ⚠️ Other wording (coverage, payment methods) still to be confirmed. */
+/** Fees, payment methods, what to bring and billing contact confirmed by the clinic (Nov 2026). */
 export const insurancePageContent = {
   seo: {
     title: "Insurance & Billing",
@@ -73,17 +73,16 @@ export const insurancePageContent = {
     title: "What to bring",
     items: [
       "Alberta Personal Health Card (or provincial health card)",
-      "Government-issued photo ID",
-      "List of current medications and allergies",
-      "Private or employer insurance details (for uninsured services)",
+      "Photo ID",
+      "List of current medications (preferable)",
     ],
   },
   payment: {
     title: "Payment methods",
-    description: "Debit, Visa and Mastercard are accepted for uninsured services.",
+    description: "Cash, debit, Visa and Mastercard are accepted for uninsured services.",
   },
   questions: {
     title: "Billing questions?",
-    description: "Our billing team can help with coverage, receipts and fees.",
+    description: "Our billing team can help with receipts and fees.",
   },
 } as const;

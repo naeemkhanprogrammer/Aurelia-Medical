@@ -2,11 +2,11 @@ import { routes } from "@/config/routes";
 import type { InfoItem } from "@/types/content";
 import { siteConfig } from "@/config/site";
 
-/** About page copy. ⚠️ Placeholder copy — review with the clinic. */
+/** About page copy — the clinic's own wording (20 Nov 2026). ⏳ Team/facility photo pending. */
 export const aboutPageContent = {
   seo: {
     title: "About Us",
-    description: `${siteConfig.name} brings family medicine and specialist care together under one roof in Red Deer, Alberta — coordinated, compassionate, evidence-based care for every stage of life.`,
+    description: `${siteConfig.name} provides compassionate, evidence-informed care for individuals and families in Red Deer and Central Alberta — through every stage of life.`,
   },
   hero: {
     eyebrow: "About Aurelia",
@@ -19,56 +19,49 @@ export const aboutPageContent = {
     eyebrow: "Our Story",
     title: "Why we built Aurelia",
     paragraphs: [
-      "Too often, patients in central Alberta travel long distances or wait months to see a specialist, and their care is split across disconnected clinics.",
-      `${siteConfig.name} was founded to change that. By bringing family physicians, specialists and allied health professionals together in one modern facility in Red Deer, we make it easier for every member of your care team to work together — and for you to get the care you need, sooner.`,
+      "At Aurelia Medical in Red Deer, we believe that caring for people means understanding the lives, families, and communities they are part of. Our purpose is to create a welcoming place where individuals and families feel heard, respected, and supported in making decisions about their health.",
+      "Our vision for Aurelia is rooted in a commitment to Red Deer and the surrounding Central Alberta communities. Through thoughtful medical care, clear communication, and collaboration, we aim to build lasting relationships with our patients by supporting their health through everyday concerns, changing needs, and different stages of life.",
     ],
-    quote:
-      "Coordinated care is better care. When your physicians work together, you feel the difference.",
+    quote: "Caring for you. Supporting your family. Growing with our community.",
     quoteAttribution: siteConfig.name,
   },
   mission: {
     title: "Our mission",
     description:
-      "To provide accessible, evidence-based and compassionate care that treats every patient as a whole person — coordinated across disciplines, under one roof.",
+      "To provide compassionate, evidence-informed care for individuals and families in Red Deer and Central Alberta, building trusted relationships and helping patients feel informed and supported at every step.",
   },
   vision: {
     title: "Our vision",
     description:
-      "To be central Alberta's most trusted destination for family and specialist care, recognised for clinical excellence and the warmth of our patient experience.",
+      "A healthier, more connected Red Deer and Central Alberta, where individuals and families feel supported through every stage of life.",
   },
   values: {
     eyebrow: "Our Values",
     title: "What guides us",
     items: [
       {
-        icon: "hand-heart",
-        title: "Compassion",
-        description: "We listen first and treat every patient with dignity, warmth and respect.",
+        icon: "users",
+        title: "Community and belonging",
+        description:
+          "We welcome people of all backgrounds and are committed to serving the individuals and families who call Red Deer and Central Alberta home.",
       },
       {
-        icon: "award",
-        title: "Excellence",
-        description: "Evidence-based care delivered by experienced, credentialed professionals.",
+        icon: "hand-heart",
+        title: "Listen",
+        description:
+          "We take the time to truly hear your story, concerns, and goals — treating you as a whole person, not just a set of symptoms.",
+      },
+      {
+        icon: "clipboard",
+        title: "Plan",
+        description:
+          "Our family physicians, nurse practitioners, and specialists collaborate directly to build a clear, coordinated care plan tailored to your needs.",
       },
       {
         icon: "handshake",
-        title: "Collaboration",
-        description: "Physicians, specialists and allied health working as one team around you.",
-      },
-      {
-        icon: "shield-check",
-        title: "Integrity & privacy",
-        description: "Your trust and your health information are protected at every step.",
-      },
-      {
-        icon: "accessibility",
-        title: "Accessibility",
-        description: "Timely, local, barrier-free care for patients of every age and ability.",
-      },
-      {
-        icon: "sparkles",
-        title: "Continuous improvement",
-        description: "We learn, measure and refine so your care keeps getting better.",
+        title: "Support",
+        description:
+          "We stand beside you and your family beyond the exam room, providing ongoing guidance and follow-through as your health evolves.",
       },
     ] satisfies InfoItem[],
   },
@@ -77,16 +70,19 @@ export const aboutPageContent = {
     title: "How we care for you",
     steps: [
       {
-        title: "Listen",
-        description: "Unhurried appointments to understand your history, concerns and goals.",
+        title: "Listen & Understand",
+        description:
+          "We take the time to know you and your family's full health story, not just isolated symptoms, through thorough, unhurried consultations.",
       },
       {
-        title: "Coordinate",
-        description: "Your family physician and specialists share one plan, in one place.",
+        title: "Coordinate & Connect",
+        description:
+          "When specialized expertise is needed, our primary care providers and specialists collaborate directly under one roof to streamline referrals, diagnostics, and treatment plans.",
       },
       {
-        title: "Support",
-        description: "Allied health, education and follow-up that continue beyond the visit.",
+        title: "Support Through Every Stage",
+        description:
+          "Care doesn't end when you leave the exam room; we stay proactively connected to monitor your progress and support your family's health as life evolves.",
       },
     ],
   },

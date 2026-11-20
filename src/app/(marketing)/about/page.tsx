@@ -84,7 +84,7 @@ export default async function AboutPage() {
             headingId="values-heading"
             align="center"
           />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2">
             {content.values.items.map((item, index) => (
               <li key={item.title}>
                 <Reveal delay={index * 0.05} className="h-full">

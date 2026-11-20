@@ -1,3 +1,6 @@
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+
 import { Accordion } from "@/components/ui/accordion";
 import type { FaqCategory } from "@/types/content";
 
@@ -26,6 +29,15 @@ export function FaqList({ categories }: { categories: readonly FaqCategory[] }) 
                   {item.answer.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
+                  {item.link && (
+                    <Link
+                      href={item.link.href}
+                      className="inline-flex w-fit items-center gap-1.5 font-semibold text-heading underline-offset-4 hover:underline"
+                    >
+                      {item.link.label}
+                      <ArrowRight aria-hidden className="size-4" />
+                    </Link>
+                  )}
                 </div>
               ),
             }))}

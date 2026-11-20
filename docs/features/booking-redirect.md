@@ -32,3 +32,7 @@ Header CTA, mobile drawer, home hero, home clinic-hours panel, CTA band, doctor 
 ## TODO
 
 Real platform URL & param names; confirm whether the platform supports service/visit-type pre-selection (otherwise remove `params`).
+
+## How booking works (client feedback, 20 Nov 2026)
+
+Two methods, in this order: **Book online** (secure booking partner) and **Call the clinic** (during clinic hours). Cancellation policy: 24 hours' notice. New patients register by calling or visiting the clinic.

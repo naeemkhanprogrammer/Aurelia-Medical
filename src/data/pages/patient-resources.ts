@@ -30,9 +30,9 @@ export const patientResourcesPageContent = {
         link: { label: "Learn more", href: routes.referrals },
       },
       {
-        icon: "video",
+        icon: "phone",
         title: "Telemedicine",
-        description: "How virtual visits work.",
+        description: "How phone appointments work.",
         link: { label: "Learn more", href: routes.telemedicine },
       },
       {

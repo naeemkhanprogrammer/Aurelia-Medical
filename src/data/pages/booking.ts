@@ -18,14 +18,13 @@ export const bookingPageContent = {
   steps: {
     title: "How booking works",
     items: [
-      { title: "Choose your service", description: "Select the type of care you need." },
       {
-        title: "Continue securely",
-        description: "Pick a time on our booking partner's secure platform.",
+        title: "Book online",
+        description: "Choose a service and pick a time on our booking partner's secure platform.",
       },
       {
-        title: "Get confirmation",
-        description: "You'll receive a confirmation and reminders from the platform.",
+        title: "Call the clinic",
+        description: "Our reception team can book for you by phone during clinic hours.",
       },
     ],
   },
@@ -38,7 +37,7 @@ export const bookingPageContent = {
   },
   newPatients: {
     title: "New to Aurelia?",
-    description: "Register as a new patient before your first family medicine visit.",
+    description: "Register by calling or visiting the clinic during clinic hours.",
     linkLabel: "New patient information",
     href: routes.newPatients,
   },

@@ -37,6 +37,11 @@ Section headings labelled; `BreadcrumbList` JSON-LD; title `<Service> in Red Dee
 
 `booking` with `service=<slug>`; the referral-info link to `/referrals` only shows while that route is visible (currently hidden).
 
+## Content (client feedback, 20 Nov 2026)
+
+- Family Medicine and Internal Medicine: approved text kept. Family Medicine's "Register" step now says to call or visit the clinic (online registration is disabled).
+- **Allied Health Services** = Nursing, Nutrition, Counselling, **Cosmetic injections (botulinum toxin)**. ⚠️ The clinic wrote "Botox"; we use neutral wording because "Botox" is a trademark and Health Canada restricts advertising of prescription drugs to the public — **clinic to confirm the wording**. Physiotherapy and respiratory therapy removed (not offered).
+
 ## TODO
 
-Physician-approved copy; service photos (optional `image`).
+⏳ Physician sign-off on all service copy (launch blocker); service photos (optional `image`).

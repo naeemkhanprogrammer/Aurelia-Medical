@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("navigation", () => {
   test("home renders the hero and primary landmarks", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Advanced care");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Compassionate care");
     await expect(page.getByRole("banner")).toBeVisible();
     await expect(page.getByRole("main")).toBeVisible();
     await expect(page.getByRole("contentinfo")).toBeVisible();

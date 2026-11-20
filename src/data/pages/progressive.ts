@@ -52,81 +52,83 @@ export const referralsPageContent: ProgressivePageContent = {
 export const newPatientsPageContent: ProgressivePageContent = {
   seo: {
     title: "New Patient Information",
-    description: `How to register as a new patient at ${siteConfig.name} in Red Deer, Alberta, and what to expect at your first visit.`,
+    description: `How to register as a new patient at ${siteConfig.name} in Red Deer, Alberta, and what to bring to your first visit.`,
   },
   published: false,
   hero: {
     eyebrow: "New Patients",
     title: "Welcome to Aurelia",
     highlight: "Aurelia",
-    description: "Our family practice is welcoming new patients. Here's how to get started.",
+    description:
+      "Yes, our family physicians are accepting new patients. Here's how to get started.",
   },
   statusLabel: "Detailed new-patient guide coming soon",
   intro: [
-    "Registration takes just a few minutes through our secure registration platform. Once registered, our team will contact you to book your first comprehensive visit.",
+    "Registration is done in person or by phone — call or visit the clinic during clinic hours.",
   ],
   highlights: [
     {
       icon: "user-plus",
-      title: "1. Register online",
-      description: "Complete the secure registration form.",
+      title: "1. Call or visit the clinic",
+      description: "Our reception team will register you during clinic hours.",
     },
     {
       icon: "calendar-check",
       title: "2. Book your first visit",
-      description: "We'll contact you to schedule an intake appointment.",
+      description: "We'll schedule your first appointment with a family physician.",
     },
     {
       icon: "clipboard",
       title: "3. Bring your essentials",
-      description: "Health card, photo ID and your medication list.",
+      description: "Health card, photo ID and your medication list (preferable).",
     },
   ],
   actions: [
-    { kind: "external", label: "Register as a new patient", linkKey: "patientRegistration" },
+    { kind: "phone", label: "Call the clinic" },
     { kind: "internal", label: "Read the FAQs", href: routes.faqs },
   ],
   noticeTitle: "Specialist care",
-  notice:
-    "Respirology, Internal Medicine and Child Psychiatry require a referral from your physician or nurse practitioner.",
+  notice: "Specialist appointments require a referral from a physician or nurse practitioner.",
 };
 
 export const telemedicinePageContent: ProgressivePageContent = {
   seo: {
     title: "Telemedicine & Virtual Visits",
-    description: `Virtual appointments with ${siteConfig.name} — secure video and phone visits from the comfort of home.`,
+    description: `Phone appointments with ${siteConfig.name} — for some follow-ups and prescription renewals.`,
   },
   published: false,
   hero: {
     eyebrow: "Telemedicine",
     title: "Care from the comfort of home",
     highlight: "comfort of home",
-    description: "Secure video and phone appointments for follow-ups and many consultations.",
+    description:
+      "Virtual care is offered by phone call for some follow-ups and prescription renewals.",
   },
+  // ⏳ "How to prepare" copy pending from the clinic. Video visits: not offered yet.
   statusLabel: "Full virtual-care guide coming soon",
   intro: [
-    "When booking, choose “Virtual visit”. You'll receive a secure link before your appointment.",
+    "Virtual appointments take place by phone. Ask our reception team whether your appointment is suitable.",
   ],
   highlights: [
     {
-      icon: "video",
-      title: "Secure video",
-      description: "Encrypted visits through our virtual care platform.",
-    },
-    {
       icon: "phone",
       title: "Phone appointments",
-      description: "Available when video isn't practical.",
+      description: "Your provider calls you at your appointment time.",
+    },
+    {
+      icon: "clipboard",
+      title: "What can be virtual",
+      description: "Some follow-ups and prescription renewals.",
     },
     {
       icon: "lock",
       title: "Private & confidential",
-      description: "Join from a quiet, private space.",
+      description: "Take the call from a quiet, private space.",
     },
   ],
   actions: [
-    { kind: "external", label: "Join a virtual visit", linkKey: "telemedicine" },
-    { kind: "external", label: "Book a virtual visit", linkKey: "booking" },
+    { kind: "external", label: "Book an appointment", linkKey: "booking" },
+    { kind: "phone", label: "Call the clinic" },
   ],
   noticeTitle: "Is a virtual visit right for me?",
   notice:

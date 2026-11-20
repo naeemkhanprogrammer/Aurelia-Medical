@@ -34,7 +34,7 @@ export const services: readonly Service[] = [
     whatToExpect: [
       {
         title: "Register",
-        description: "Complete registration through our secure patient platform.",
+        description: "Call or visit the clinic during clinic hours to register.",
       },
       {
         title: "First visit",
@@ -180,22 +180,17 @@ export const services: readonly Service[] = [
     slug: "allied-health",
     name: "Allied Health Services",
     icon: "hand-heart",
-    schemaSpecialties: ["Physiotherapy", "DietNutrition", "Nursing"],
-    shortDescription: "Physiotherapy, nursing, nutrition & more.",
+    schemaSpecialties: ["DietNutrition", "Nursing"],
+    shortDescription: "Nursing, nutrition, counselling & cosmetic injections.",
     summary:
-      "A multidisciplinary team supporting your physician's care plan — including nursing, physiotherapy, nutrition and counselling.",
+      "A multidisciplinary team supporting your physician's care plan — nursing, nutrition, counselling and cosmetic injections.",
     overview: [
       "Our allied health professionals work alongside our physicians to support recovery, prevention and everyday wellbeing.",
       "Services are coordinated within your care plan, so every member of your care team is working toward the same goals.",
     ],
-    conditions: [
-      "Physiotherapy",
-      "Nursing care & education",
-      "Nutrition counselling",
-      "Mental-health counselling",
-      "Chronic disease education",
-      "Respiratory therapy",
-    ],
+    // Services confirmed by the clinic (20 Nov 2026). ⚠️ The clinic wrote "Botox" — neutral wording
+    // used instead (trademark + Health Canada advertising rules); clinic to confirm.
+    conditions: ["Nursing", "Nutrition", "Counselling", "Cosmetic injections (botulinum toxin)"],
     whoItsFor: [
       "Patients of the clinic and community members (some services may require a referral)",
     ],

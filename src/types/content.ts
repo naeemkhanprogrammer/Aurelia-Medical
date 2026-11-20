@@ -171,6 +171,8 @@ export interface FaqItem {
   question: string;
   /** Plain-text paragraphs. */
   answer: readonly string[];
+  /** Optional internal link shown under the answer. */
+  link?: { label: string; href: string };
 }
 
 export interface FaqCategory {

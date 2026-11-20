@@ -30,6 +30,6 @@ Rendered as one table with two group header rows (`<tbody>` per group, `scope="c
 
 None; fully static, no client JS.
 
-## TODO
+## Content (client feedback, 20 Nov 2026)
 
-Confirm accepted payment methods and out-of-province policy.
+Fee table, AHCIP coverage and out-of-province (reciprocal billing, Québec excluded) kept as approved. Payment methods: Cash, Debit, Visa, Mastercard. What to bring: health card, photo ID, medication list (preferable). Billing questions go to the main clinic phone (from `config/contact.ts`).

@@ -23,6 +23,10 @@ Zero client JS on this page besides global chrome.
 
 Native disclosure semantics, headings per category, `scroll-mt` so anchored headings clear the sticky header.
 
+## Content (client feedback, 20 Nov 2026)
+
+Answers to booking, virtual visits, what to bring, accepting new patients, registration, referrals, referral follow-up and fees are the clinic's wording. `FaqItem.link` (optional) renders an internal link under the answer — used for "Are there any fees?" → Insurance & Billing. No phone number is written into answers; the phone comes from `config/contact.ts` only.
+
 ## TODO
 
-Clinic-approved answers.
+⏳ Physician sign-off on medical answers (launch blocker).

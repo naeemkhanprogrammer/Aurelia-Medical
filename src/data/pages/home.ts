@@ -1,30 +1,30 @@
 import { routes } from "@/config/routes";
 import type { HomeContent } from "@/types/content";
 
-/** Home page copy. ⚠️ Placeholder copy — review with the clinic. */
+/** Home page copy. Hero + trust points confirmed by the clinic (20 Nov 2026). */
 export const homeContent: HomeContent = {
   hero: {
-    titleLines: ["Advanced care,", "closer to home"],
-    highlight: "closer",
+    titleLines: ["Compassionate care", "for every stage of life"],
+    highlight: "every stage",
     description:
       "Premium, evidence-based, patient-centred care for you and your family in Red Deer, Alberta.",
     primaryCtaLabel: "Book Appointment",
     secondaryCta: { label: "Find a Doctor", href: routes.doctors },
     trustPoints: [
       { icon: "users", label: "Multidisciplinary team" },
-      { icon: "hand-heart", label: "Compassionate care" },
+      { icon: "hand-heart", label: "Comprehensive care" },
       { icon: "map-pin", label: "Conveniently local" },
     ],
     visualBadges: [
       {
         icon: "calendar-check",
         title: "New patients welcome",
-        caption: "Family practice now registering",
+        caption: "Family physicians accepting new patients",
       },
       {
         icon: "stethoscope",
-        title: "Specialists under one roof",
-        caption: "Family Medicine · Internal Medicine",
+        title: "Care under one roof",
+        caption: "Family · Internal Medicine · Allied Health",
       },
     ],
   },
@@ -99,9 +99,9 @@ export const homeContent: HomeContent = {
         link: { label: "Learn more", href: routes.patientResources },
       },
       {
-        icon: "video",
+        icon: "phone",
         title: "Telemedicine",
-        description: "Virtual visits from the comfort of home.",
+        description: "Phone appointments for some follow-ups.",
         link: { label: "Learn more", href: routes.telemedicine },
       },
       {

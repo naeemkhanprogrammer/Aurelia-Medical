@@ -18,7 +18,7 @@ export const privacyPolicyContent = {
       "Your privacy matters to us. This policy explains what information this website handles and how.",
   },
   lastUpdatedLabel: "Last updated",
-  lastUpdated: "2026-09-26",
+  lastUpdated: "2026-11-20",
   tocLabel: "On this page",
   sections: [
     {
@@ -40,15 +40,9 @@ export const privacyPolicyContent = {
       id: "third-parties",
       title: "Third-party platforms",
       paragraphs: [
-        "When you book an appointment, register as a patient, submit a referral, apply for a job or send an enquiry, you are taken to a secure platform operated for the clinic by a third-party provider. Information you provide there is governed by that platform's privacy policy and by our agreements with the provider.",
+        "When you book an appointment, you are taken to a secure platform operated for the clinic by a third-party provider. Information you provide there is governed by that platform's privacy policy and by our agreements with the provider.",
       ],
-      list: [
-        "Online booking platform",
-        "Patient registration platform",
-        "eReferral platform (for healthcare providers)",
-        "Careers / applicant platform",
-        "Secure enquiry platform",
-      ],
+      list: ["Online booking platform"],
     },
     {
       id: "cookies",
@@ -62,21 +56,22 @@ export const privacyPolicyContent = {
       id: "email",
       title: "Email and phone",
       paragraphs: [
-        "Email is not a secure channel. Please do not send personal health information by email. For medical matters, call the clinic or use our secure platforms.",
+        "Email is not a secure channel. Please do not send personal health information by email. For medical matters, call the clinic.",
       ],
     },
     {
       id: "rights",
       title: "Your rights",
       paragraphs: [
-        "You may request access to, or correction of, the personal and health information we hold about you. Requests can be made to our Privacy Officer using the contact details below.",
+        "You may request access to, or correction of, the personal information we hold about you. Requests can be made to our Clinic Manager using the contact details below.",
       ],
     },
     {
       id: "contact",
       title: "Contact our Privacy Officer",
       paragraphs: [
-        `Privacy Officer, ${siteConfig.name} — ${contactConfig.address.street}, ${contactConfig.address.city}, ${contactConfig.address.regionCode} ${contactConfig.address.postalCode}. Phone ${contactConfig.phone.display}.`,
+        // ⏳ Privacy Officer name, title and email + legal approver/date pending from the clinic.
+        `${siteConfig.name} — ${contactConfig.address.street}, ${contactConfig.address.city}, ${contactConfig.address.regionCode} ${contactConfig.address.postalCode}. Phone: ${contactConfig.phone.display}.`,
         "If you are not satisfied with our response, you may contact the Office of the Information and Privacy Commissioner of Alberta.",
       ],
     },

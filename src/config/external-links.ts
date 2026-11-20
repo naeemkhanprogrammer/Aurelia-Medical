@@ -72,6 +72,6 @@ export const externalLinks = {
     provider: "Virtual care platform (TBC)",
     description: "Join a scheduled virtual appointment.",
     isPlaceholder: true,
-    enabled: true,
+    enabled: false, // virtual care is by phone only for now (no video platform)
   },
 } as const satisfies Record<ExternalLinkKey, ExternalLinkConfig>;

@@ -1,6 +1,10 @@
+import { routes } from "@/config/routes";
 import type { FaqCategory } from "@/types/content";
 
-/** FAQs. ⚠️ Placeholder answers — must be reviewed and approved by the clinic. */
+/**
+ * FAQs — the clinic's answers (20 Nov 2026). ⚠️ Still need physician sign-off before launch.
+ * Never write a phone number into an answer; it comes from config/contact.ts.
+ */
 export const faqCategories: readonly FaqCategory[] = [
   {
     id: "appointments",
@@ -17,7 +21,7 @@ export const faqCategories: readonly FaqCategory[] = [
         id: "virtual-visits",
         question: "Do you offer virtual appointments?",
         answer: [
-          "Yes. Many follow-up and some initial appointments can be done virtually. Choose “Virtual visit” when booking, or ask our reception team whether your appointment is suitable.",
+          "Yes. Follow-up and some appointments can be done virtually. Ask our reception team whether your appointment is suitable.",
         ],
       },
       {
@@ -31,7 +35,7 @@ export const faqCategories: readonly FaqCategory[] = [
         id: "what-to-bring",
         question: "What should I bring to my appointment?",
         answer: [
-          "Please bring your Alberta Personal Health Card (or provincial health card), a list of your current medications, and any relevant test results or referral documents.",
+          "Please bring your Alberta Personal Health Card (or provincial health card), a list of your current medications (preferable), and any relevant test results.",
         ],
       },
     ],
@@ -44,15 +48,13 @@ export const faqCategories: readonly FaqCategory[] = [
         id: "accepting",
         question: "Are you accepting new patients?",
         answer: [
-          "Our family practice is registering new patients. Availability can change quickly, so please check the New Patients page or call the clinic for the latest status.",
+          "Our family practice is accepting new patients. Availability can change quickly, so please check the New Patients page or call the clinic for the latest status.",
         ],
       },
       {
         id: "register",
         question: "How do I register as a new patient?",
-        answer: [
-          "Registration is completed online through our secure patient registration platform, linked from the New Patients page.",
-        ],
+        answer: ["Registration is completed by visiting the clinic during clinic hours."],
       },
     ],
   },
@@ -63,15 +65,13 @@ export const faqCategories: readonly FaqCategory[] = [
       {
         id: "need-referral",
         question: "Do I need a referral to see a specialist?",
-        answer: [
-          "Yes. Respirology, Internal Medicine and Child Psychiatry require a referral from a physician or nurse practitioner. Family Medicine does not.",
-        ],
+        answer: ["Yes, a referral from a physician or nurse practitioner is required."],
       },
       {
         id: "referral-status",
         question: "How will I know my referral was received?",
         answer: [
-          "We contact patients directly once a referral has been triaged. If you haven't heard from us within two weeks, please call the clinic.",
+          "We contact patients directly once a referral to our specialists has been triaged. If you haven't heard from us within two weeks, please call the clinic.",
         ],
       },
     ],
@@ -93,6 +93,7 @@ export const faqCategories: readonly FaqCategory[] = [
         answer: [
           "Some services are not covered by AHCIP, such as sick notes, driver's medicals, insurance and other forms, and transfer of records. See our Insurance & Billing page for the full fee list.",
         ],
+        link: { label: "View fees", href: routes.insurance },
       },
     ],
   },
@@ -104,7 +105,7 @@ export const faqCategories: readonly FaqCategory[] = [
         id: "data",
         question: "Does this website collect my health information?",
         answer: [
-          "No. This website does not collect or store personal health information. Booking, registration and referrals are handled by secure, dedicated platforms operated for the clinic.",
+          "No. This website does not collect or store personal health information. Online booking is handled by a secure, dedicated platform operated for the clinic.",
         ],
       },
     ],
