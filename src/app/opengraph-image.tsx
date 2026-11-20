@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 
+import { brandWordmark } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 import { themeMeta } from "@/config/theme";
 
@@ -45,9 +46,11 @@ export default function OpenGraphImage() {
         />
       </svg>
       <div style={{ display: "flex", flexDirection: "column" }}>
-        <div style={{ fontSize: 76, letterSpacing: 10, fontWeight: 600 }}>AURELIA</div>
-        <div style={{ fontSize: 26, letterSpacing: 12, color: themeMeta.accentSoft, marginTop: 8 }}>
-          MEDICAL GROUP
+        <div style={{ fontSize: 76, letterSpacing: 10, fontWeight: 600 }}>
+          {brandWordmark.primary}
+        </div>
+        <div style={{ fontSize: 24, letterSpacing: 6, color: themeMeta.accentSoft, marginTop: 8 }}>
+          {brandWordmark.secondary}
         </div>
         <div style={{ fontSize: 30, marginTop: 40, color: themeMeta.canvas, opacity: 0.85 }}>
           {siteConfig.tagline}

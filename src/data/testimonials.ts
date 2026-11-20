@@ -9,7 +9,7 @@ export const testimonials: readonly Testimonial[] = [
   {
     id: "t1",
     quote:
-      "Aurelia Medical Group has completely changed my experience with healthcare. The doctors truly listen and care.",
+      "Aurelia Medical and Walk-in Clinic has completely changed my experience with healthcare. The doctors truly listen and care.",
     author: "Sarah T.",
     context: "Family Medicine patient",
     rating: 5,

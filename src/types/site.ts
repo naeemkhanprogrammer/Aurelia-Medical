@@ -19,8 +19,9 @@ export type Weekday =
   "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
 
 export interface OpeningHours {
-  /** Label shown to users, e.g. "Mon – Thu" */
+  /** Label shown to users, e.g. "Mon – Fri" */
   label: string;
+  /** Empty for non-weekday rows such as "Stat holidays" (shown in lists, ignored by open-status logic). */
   days: readonly Weekday[];
   /** 24h "HH:mm"; omit both for closed days */
   opens?: string;
@@ -33,10 +34,18 @@ export interface SiteConfig {
   legalName: string;
   tagline: string;
   description: string;
+  domain: string;
   locale: string;
   language: string;
   foundingYear: number;
   keywords: readonly string[];
+}
+
+export interface VisitInfoItem {
+  title: string;
+  description?: string;
+  /** Rendered as a list, e.g. nearby transit stops. */
+  items?: readonly string[];
 }
 
 export interface ContactConfig {
@@ -50,7 +59,7 @@ export interface ContactConfig {
   hours: readonly OpeningHours[];
   hoursNote: string;
   /** Practical visit information (parking, accessibility, transit). */
-  visitInfo: readonly { title: string; description: string }[];
+  visitInfo: readonly VisitInfoItem[];
   map: {
     /** Google Maps embed URL (iframe src). Placeholder until the clinic confirms its listing. */
     embedUrl: string;

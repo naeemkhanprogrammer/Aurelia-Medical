@@ -1,12 +1,12 @@
 import { routes } from "@/config/routes";
 import type { InfoItem } from "@/types/content";
+import { siteConfig } from "@/config/site";
 
 /** About page copy. ⚠️ Placeholder copy — review with the clinic. */
 export const aboutPageContent = {
   seo: {
     title: "About Us",
-    description:
-      "Aurelia Medical Group brings family medicine and specialist care together under one roof in Red Deer, Alberta — coordinated, compassionate, evidence-based care for every stage of life.",
+    description: `${siteConfig.name} brings family medicine and specialist care together under one roof in Red Deer, Alberta — coordinated, compassionate, evidence-based care for every stage of life.`,
   },
   hero: {
     eyebrow: "About Aurelia",
@@ -20,11 +20,11 @@ export const aboutPageContent = {
     title: "Why we built Aurelia",
     paragraphs: [
       "Too often, patients in central Alberta travel long distances or wait months to see a specialist, and their care is split across disconnected clinics.",
-      "Aurelia Medical Group was founded to change that. By bringing family physicians, specialists and allied health professionals together in one modern facility in Red Deer, we make it easier for every member of your care team to work together — and for you to get the care you need, sooner.",
+      `${siteConfig.name} was founded to change that. By bringing family physicians, specialists and allied health professionals together in one modern facility in Red Deer, we make it easier for every member of your care team to work together — and for you to get the care you need, sooner.`,
     ],
     quote:
       "Coordinated care is better care. When your physicians work together, you feel the difference.",
-    quoteAttribution: "Aurelia Medical Group",
+    quoteAttribution: siteConfig.name,
   },
   mission: {
     title: "Our mission",

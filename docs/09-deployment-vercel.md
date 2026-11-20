@@ -7,11 +7,11 @@
 3. Environment variables (Project → Settings → Environment Variables):
    | Name                   | Production                      | Preview                       | Notes          |
    | ---------------------- | ------------------------------- | ----------------------------- | -------------- |
-   | `NEXT_PUBLIC_SITE_URL` | `https://<final-domain>`        | _(unset → uses `VERCEL_URL`)_ | canonical URLs |
+   | `NEXT_PUBLIC_SITE_URL` | `https://aureliamedical.ca`     | _(unset → uses `VERCEL_URL`)_ | canonical URLs |
    | `FEATURE_TESTIMONIALS` | `false` until CPSA confirmation | `true`                        |                |
    | `FEATURE_STATS`        | `false` until real figures      | `true`                        |                |
    | `FEATURE_MAP_EMBED`    | decide after privacy review     | `true`                        |                |
-4. Add the custom domain; Vercel provisions SSL automatically.
+4. Add the custom domain **aureliamedical.ca** (confirmed by the client, 20 Nov 2026; DNS/email set-up with Syed); Vercel provisions SSL automatically. Set `NEXT_PUBLIC_SITE_URL` only once the domain resolves, so canonicals never point at a dead host.
 
 ## Previews
 

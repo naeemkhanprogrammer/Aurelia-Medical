@@ -48,9 +48,9 @@ export const doctors: readonly Doctor[] = [
       "A nurse practitioner delivering safe, accessible and individualized care, with a focus on prevention and health promotion.",
     bio: [
       "Tabitha Williams holds a Master of Nursing degree from Athabasca University and is committed to providing high-quality, patient-centered healthcare. Her approach to care emphasizes evidence-based practice, preventive health, health promotion, and the assessment and management of acute and chronic health conditions.",
-      "As a Nurse Practitioner joining Aurelia Medical Group, Tabitha will contribute to the delivery of comprehensive and compassionate healthcare services. Her responsibilities will include conducting patient assessments, developing individualized treatment plans, prescribing medications within her authorized scope of practice, providing patient education, and coordinating care with other healthcare professionals as appropriate.",
+      "As a Nurse Practitioner joining Aurelia Medical and Walk-in Clinic, Tabitha will contribute to the delivery of comprehensive and compassionate healthcare services. Her responsibilities will include conducting patient assessments, developing individualized treatment plans, prescribing medications within her authorized scope of practice, providing patient education, and coordinating care with other healthcare professionals as appropriate.",
       "Tabitha is dedicated to fostering trusting relationships with patients through effective communication, professionalism, and a holistic approach to healthcare. She values patient safety, ethical practice, continuity of care, and ongoing professional development.",
-      "Through her role at Aurelia Medical Group, Tabitha aims to support the clinic's commitment to excellence in healthcare by delivering safe, accessible, and individualized care that promotes the health and well-being of the community.",
+      "Through her role at Aurelia Medical and Walk-in Clinic, Tabitha aims to support the clinic's commitment to excellence in healthcare by delivering safe, accessible, and individualized care that promotes the health and well-being of the community.",
     ],
     focusAreas: [
       "Preventive health & health promotion",

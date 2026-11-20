@@ -2,7 +2,7 @@
 
 ## Summary
 
-Marketing / informational website for **Aurelia Medical Group**, a multidisciplinary specialty & family-practice clinic in **Red Deer, Alberta** (opening soon). Built as a scalable **Next.js 16 (App Router) full-stack app** so back-end features can be added later without refactoring.
+Marketing / informational website for **Aurelia Medical and Walk-in Clinic** (renamed from "Aurelia Medical Group" per client feedback, 20 Nov 2026), a multidisciplinary family-practice, specialty & walk-in clinic in **Red Deer, Alberta** (opening soon). Built as a scalable **Next.js 16 (App Router) full-stack app** so back-end features can be added later without refactoring.
 
 **Positioning:** premium, modern, compassionate, trustworthy.
 **Priority services:** Family Practice, Respirology, Child Psychiatry (plus Internal Medicine, Allied Health).
@@ -38,9 +38,9 @@ Build trust & credibility · strong local SEO · showcase doctors & services · 
 | Item                                                                              | Location                                                                                                                           |
 | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Favicon / OG mark (vector approximation)                                          | `src/app/icon.svg`, `src/components/shared/logo.tsx` (`LogoMark`) — header/footer use the official logo from `src/config/brand.ts` |
-| Contact details (phone/fax/email), hours — address ✅ confirmed                   | `src/config/contact.ts`                                                                                                            |
+| Contact details (phone/fax/email) — address, hours, parking/access/transit ✅     | `src/config/contact.ts`                                                                                                            |
 | Third-party URLs                                                                  | `src/config/external-links.ts`                                                                                                     |
-| Social profiles                                                                   | `src/config/navigation.ts` (`socialLinks`)                                                                                         |
+| Social profiles — hidden (empty list) until the clinic has accounts               | `src/config/navigation.ts` (`socialLinks`)                                                                                         |
 | Dummy doctor profiles (`isPlaceholder`) + stock headshots — 2 real profiles added | `src/data/doctors.ts`, `public/images/doctors/`                                                                                    |
 | Service copy                                                                      | `src/data/services.ts`                                                                                                             |
 | Testimonials                                                                      | `src/data/testimonials.ts`                                                                                                         |
@@ -48,4 +48,4 @@ Build trust & credibility · strong local SEO · showcase doctors & services · 
 | FAQs, fees, careers, resources, privacy policy                                    | `src/data/faqs.ts`, `src/data/pages/*`, `src/data/careers.ts`, `src/data/resources.ts`                                             |
 | Downloadable forms (PDFs)                                                         | `public/documents/` + `file` field in `src/data/resources.ts`                                                                      |
 | Gallery photos (generated placeholders)                                           | `public/images/gallery/` + `src/data/gallery.ts`                                                                                   |
-| Legal name, domain                                                                | `src/config/site.ts`, `NEXT_PUBLIC_SITE_URL`                                                                                       |
+| Legal name (domain ✅ aureliamedical.ca — DNS not connected yet)                  | `src/config/site.ts`, `NEXT_PUBLIC_SITE_URL`                                                                                       |

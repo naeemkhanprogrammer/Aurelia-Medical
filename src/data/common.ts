@@ -1,3 +1,5 @@
+import { siteConfig } from "@/config/site";
+
 /**
  * Shared UI microcopy (buttons, aria-labels, status text).
  * Centralised so the site can be translated later without touching components —
@@ -10,7 +12,7 @@ export const uiStrings = {
   mobileNavLabel: "Mobile",
   openMenu: "Open menu",
   closeMenu: "Close menu",
-  homeLinkLabel: "Aurelia Medical Group — home",
+  homeLinkLabel: `${siteConfig.name} — home`,
   bookAppointment: "Book Appointment",
   findDoctor: "Find a Doctor",
   learnMore: "Learn more",

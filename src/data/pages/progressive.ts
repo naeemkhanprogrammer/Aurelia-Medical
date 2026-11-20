@@ -1,5 +1,6 @@
 import { routes } from "@/config/routes";
 import type { ProgressivePageContent } from "@/types/content";
+import { siteConfig } from "@/config/site";
 
 /**
  * Progressive pages: live routes with useful essentials now, full content later.
@@ -8,8 +9,7 @@ import type { ProgressivePageContent } from "@/types/content";
 export const referralsPageContent: ProgressivePageContent = {
   seo: {
     title: "Referral Information for Providers",
-    description:
-      "How healthcare providers can refer patients to specialists at Aurelia Medical Group in Red Deer, Alberta.",
+    description: `How healthcare providers can refer patients to specialists at ${siteConfig.name} in Red Deer, Alberta.`,
   },
   published: false,
   hero: {
@@ -52,8 +52,7 @@ export const referralsPageContent: ProgressivePageContent = {
 export const newPatientsPageContent: ProgressivePageContent = {
   seo: {
     title: "New Patient Information",
-    description:
-      "How to register as a new patient at Aurelia Medical Group in Red Deer, Alberta, and what to expect at your first visit.",
+    description: `How to register as a new patient at ${siteConfig.name} in Red Deer, Alberta, and what to expect at your first visit.`,
   },
   published: false,
   hero: {
@@ -95,8 +94,7 @@ export const newPatientsPageContent: ProgressivePageContent = {
 export const telemedicinePageContent: ProgressivePageContent = {
   seo: {
     title: "Telemedicine & Virtual Visits",
-    description:
-      "Virtual appointments with Aurelia Medical Group — secure video and phone visits from the comfort of home.",
+    description: `Virtual appointments with ${siteConfig.name} — secure video and phone visits from the comfort of home.`,
   },
   published: false,
   hero: {
@@ -138,8 +136,7 @@ export const telemedicinePageContent: ProgressivePageContent = {
 export const communityProgramsPageContent: ProgressivePageContent = {
   seo: {
     title: "Community Programs",
-    description:
-      "Health education and community programs from Aurelia Medical Group in Red Deer, Alberta.",
+    description: `Health education and community programs from ${siteConfig.name} in Red Deer, Alberta.`,
   },
   published: false,
   hero: {

@@ -61,19 +61,21 @@ export function Footer() {
             <Logo size="lg" />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed">{siteConfig.description}</p>
-          <ul className="mt-6 flex gap-3" aria-label={t.socialTitle}>
-            {socialLinks.map((social) => (
-              <li key={social.platform}>
-                <ExternalLink
-                  href={social.href}
-                  aria-label={social.label}
-                  className="grid size-10 place-items-center rounded-full border border-inverse-border text-inverse-foreground transition-colors hover:border-accent hover:text-accent"
-                >
-                  <SocialIcon platform={social.platform} className="size-4" />
-                </ExternalLink>
-              </li>
-            ))}
-          </ul>
+          {socialLinks.length > 0 && (
+            <ul className="mt-6 flex gap-3" aria-label={t.socialTitle}>
+              {socialLinks.map((social) => (
+                <li key={social.platform}>
+                  <ExternalLink
+                    href={social.href}
+                    aria-label={social.label}
+                    className="grid size-10 place-items-center rounded-full border border-inverse-border text-inverse-foreground transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <SocialIcon platform={social.platform} className="size-4" />
+                  </ExternalLink>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {/* Contact */}

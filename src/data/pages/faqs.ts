@@ -1,8 +1,9 @@
+import { siteConfig } from "@/config/site";
+
 export const faqsPageContent = {
   seo: {
     title: "Frequently Asked Questions",
-    description:
-      "Answers to common questions about appointments, new patient registration, referrals, billing and privacy at Aurelia Medical Group in Red Deer.",
+    description: `Answers to common questions about appointments, new patient registration, referrals, billing and privacy at ${siteConfig.name} in Red Deer.`,
   },
   hero: {
     eyebrow: "FAQs",

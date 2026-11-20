@@ -1,8 +1,9 @@
+import { siteConfig } from "@/config/site";
+
 export const galleryPageContent = {
   seo: {
     title: "Gallery",
-    description:
-      "Take a look inside Aurelia Medical Group in Red Deer, Alberta — our facility, care spaces, team and community.",
+    description: `Take a look inside ${siteConfig.name} in Red Deer, Alberta — our facility, care spaces, team and community.`,
   },
   hero: {
     eyebrow: "Gallery",

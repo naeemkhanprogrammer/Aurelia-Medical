@@ -1,11 +1,11 @@
 import type { FeeGroup } from "@/types/content";
+import { siteConfig } from "@/config/site";
 
 /** Fees: supplied by the clinic (Nov 2026). ⚠️ Other wording (coverage, payment methods) still to be confirmed. */
 export const insurancePageContent = {
   seo: {
     title: "Insurance & Billing",
-    description:
-      "Alberta Health Care coverage, uninsured services, fees and billing information for patients of Aurelia Medical Group in Red Deer.",
+    description: `Alberta Health Care coverage, uninsured services, fees and billing information for patients of ${siteConfig.name} in Red Deer.`,
   },
   hero: {
     eyebrow: "Insurance & Billing",

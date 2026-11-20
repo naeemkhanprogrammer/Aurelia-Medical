@@ -66,7 +66,7 @@ Sections: `PageHero`, `SplitSection`, `CtaBand`, `ProgressivePage`, `LegalDocume
 - **Official logo:** `public/images/brand/logo.png` (tight crop of the client-supplied `public/images/logo.png`), configured in `src/config/brand.ts` and rendered by `<Logo size="sm|md|lg">` with `next/image` (AVIF/WebP, preloaded in the header).
 - It is a raster on a navy background, so it appears as a rounded navy badge on light surfaces and blends into navy surfaces (footer).
 - `LogoMark` (vector) is kept only for decorative watermarks and the favicon.
-- ⚠️ The supplied logo reads **"Medical Clinic"** while the site name is **"Medical Group"** — confirm with the client. A transparent SVG/PNG (ideally a horizontal lockup) would read better at header size.
+- The site name is now **"Aurelia Medical and Walk-in Clinic"** (`siteConfig.name`; the logo `alt` and OG wordmark derive from it / `brandWordmark` in `src/config/brand.ts`). ⚠️ Real transparent horizontal logo (SVG + PNG), icon and favicon package are still pending from the client — see the 20 Nov 2026 feedback blockers.
 
 ## Imagery
 

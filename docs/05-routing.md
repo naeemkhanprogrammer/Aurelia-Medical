@@ -15,7 +15,7 @@
 
 ## Layouts
 
-- `app/layout.tsx` — `<html>`, fonts, global metadata (`metadataBase`, title template `%s | Aurelia Medical Group`, robots).
+- `app/layout.tsx` — `<html>`, fonts, global metadata (`metadataBase`, title template `%s | ${siteConfig.name}` → "%s | Aurelia Medical and Walk-in Clinic", robots).
 - `app/(marketing)/layout.tsx` — `SiteShell` (skip link, header, `<main id="main-content">`, footer).
 - `app/not-found.tsx` renders `SiteShell` itself (it sits outside the route group).
 - `(marketing)/error.tsx`, `global-error.tsx`.

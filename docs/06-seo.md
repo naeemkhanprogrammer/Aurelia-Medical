@@ -1,7 +1,7 @@
 # 06 — SEO
 
 - **Metadata API** per route via `buildMetadata()`; canonical URLs resolved against `metadataBase` (`NEXT_PUBLIC_SITE_URL` → Vercel URL fallback, `src/config/env.ts`).
-- **Title template:** `%s | Aurelia Medical Group`; home uses an absolute title with location keywords.
+- **Title template:** `%s | Aurelia Medical and Walk-in Clinic` (from `siteConfig.name`); home uses an absolute title with location keywords.
 - **Sitemap:** `app/sitemap.ts` — static pages + every service & doctor slug + progressive pages once `published: true`.
 - **Progressive pages** are `noindex` until published (see features/progressive-pages.md).
 - **OG image:** `app/opengraph-image.tsx` (brand colours from `config/theme.ts`).

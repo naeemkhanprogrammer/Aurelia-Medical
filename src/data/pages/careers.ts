@@ -1,10 +1,10 @@
 import type { InfoItem } from "@/types/content";
+import { siteConfig } from "@/config/site";
 
 export const careersPageContent = {
   seo: {
     title: "Careers",
-    description:
-      "Join Aurelia Medical Group in Red Deer, Alberta. Explore career opportunities for physicians, nurses, allied health and patient-services professionals.",
+    description: `Join ${siteConfig.name} in Red Deer, Alberta. Explore career opportunities for physicians, nurses, allied health and patient-services professionals.`,
   },
   hero: {
     eyebrow: "Careers",
@@ -55,6 +55,5 @@ export const careersPageContent = {
     actionLabel: "Send a general application",
   },
   applyNote: "Applications are handled securely by our careers platform.",
-  equalOpportunity:
-    "Aurelia Medical Group is an equal-opportunity employer committed to an inclusive, accessible workplace. Accommodations are available on request throughout the hiring process.",
+  equalOpportunity: `${siteConfig.name} is an equal-opportunity employer committed to an inclusive, accessible workplace. Accommodations are available on request throughout the hiring process.`,
 } as const;

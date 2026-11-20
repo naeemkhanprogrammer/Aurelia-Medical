@@ -1,8 +1,9 @@
+import { siteConfig } from "@/config/site";
+
 export const contactPageContent = {
   seo: {
     title: "Contact Us",
-    description:
-      "Contact Aurelia Medical Group in Red Deer, Alberta — phone, fax, email, clinic hours, directions and parking information.",
+    description: `Contact ${siteConfig.name} in Red Deer, Alberta — phone, fax, email, clinic hours, directions and parking information.`,
   },
   hero: {
     eyebrow: "Contact",

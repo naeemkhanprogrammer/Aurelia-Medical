@@ -1,5 +1,6 @@
 import { contactConfig } from "@/config/contact";
 import type { LegalSection } from "@/types/content";
+import { siteConfig } from "@/config/site";
 
 /**
  * ⚠️ TEMPLATE — must be reviewed and approved by the clinic's privacy officer /
@@ -8,8 +9,7 @@ import type { LegalSection } from "@/types/content";
 export const privacyPolicyContent = {
   seo: {
     title: "Privacy Policy",
-    description:
-      "How Aurelia Medical Group protects your privacy and handles information on this website.",
+    description: `How ${siteConfig.name} protects your privacy and handles information on this website.`,
   },
   hero: {
     eyebrow: "Legal",
@@ -25,7 +25,7 @@ export const privacyPolicyContent = {
       id: "overview",
       title: "Overview",
       paragraphs: [
-        "Aurelia Medical Group (“we”, “us”) is committed to protecting the privacy of our patients and website visitors. Health information collected in the course of care is protected under Alberta's Health Information Act (HIA). Other personal information is handled in accordance with applicable privacy legislation, including PIPEDA and Alberta's PIPA.",
+        `${siteConfig.name} (“we”, “us”) is committed to protecting the privacy of our patients and website visitors. Health information collected in the course of care is protected under Alberta's Health Information Act (HIA). Other personal information is handled in accordance with applicable privacy legislation, including PIPEDA and Alberta's PIPA.`,
       ],
     },
     {
@@ -76,7 +76,7 @@ export const privacyPolicyContent = {
       id: "contact",
       title: "Contact our Privacy Officer",
       paragraphs: [
-        `Privacy Officer, Aurelia Medical Group — ${contactConfig.address.street}, ${contactConfig.address.city}, ${contactConfig.address.regionCode} ${contactConfig.address.postalCode}. Phone ${contactConfig.phone.display}.`,
+        `Privacy Officer, ${siteConfig.name} — ${contactConfig.address.street}, ${contactConfig.address.city}, ${contactConfig.address.regionCode} ${contactConfig.address.postalCode}. Phone ${contactConfig.phone.display}.`,
         "If you are not satisfied with our response, you may contact the Office of the Information and Privacy Commissioner of Alberta.",
       ],
     },

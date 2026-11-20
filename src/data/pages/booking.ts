@@ -1,10 +1,10 @@
 import { routes } from "@/config/routes";
+import { siteConfig } from "@/config/site";
 
 export const bookingPageContent = {
   seo: {
     title: "Book an Appointment",
-    description:
-      "Book an appointment with Aurelia Medical Group in Red Deer, Alberta through our secure online booking partner.",
+    description: `Book an appointment with ${siteConfig.name} in Red Deer, Alberta through our secure online booking partner.`,
   },
   hero: {
     eyebrow: "Appointments",
@@ -14,8 +14,7 @@ export const bookingPageContent = {
       "Booking is handled by our secure online booking partner. Choose a service below, or continue straight to booking.",
   },
   continueLabel: "Continue to secure booking",
-  leavingNotice:
-    "You'll be taken to our booking partner's secure website in a new tab. Aurelia Medical Group does not collect or store health information on this website.",
+  leavingNotice: `You'll be taken to our booking partner's secure website in a new tab. ${siteConfig.name} does not collect or store health information on this website.`,
   steps: {
     title: "How booking works",
     items: [

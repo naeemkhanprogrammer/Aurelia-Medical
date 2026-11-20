@@ -153,7 +153,16 @@ export default function ContactPage() {
                 {visitInfo.map((item) => (
                   <div key={item.title}>
                     <dt className="font-semibold text-accent-soft">{item.title}</dt>
-                    <dd className="mt-1 text-inverse-muted">{item.description}</dd>
+                    <dd className="mt-1 text-inverse-muted">
+                      {item.description}
+                      {item.items && (
+                        <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 marker:text-accent">
+                          {item.items.map((entry) => (
+                            <li key={entry}>{entry}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>

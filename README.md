@@ -1,6 +1,6 @@
-# Aurelia Medical Group — Website
+# Aurelia Medical and Walk-in Clinic — Website
 
-Production-grade Next.js 16 (App Router) site for Aurelia Medical Group, Red Deer, Alberta.
+Production-grade Next.js 16 (App Router) site for Aurelia Medical and Walk-in Clinic, Red Deer, Alberta.
 
 > 📚 **Start with [`docs/`](./docs)** — architecture, design system and a doc per feature.
 

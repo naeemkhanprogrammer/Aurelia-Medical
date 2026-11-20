@@ -1,11 +1,11 @@
 import { routes } from "@/config/routes";
 import type { HighlightItem } from "@/types/content";
+import { siteConfig } from "@/config/site";
 
 export const patientResourcesPageContent = {
   seo: {
     title: "Patient Resources",
-    description:
-      "Forms, guides and trusted health resources for patients of Aurelia Medical Group in Red Deer, Alberta.",
+    description: `Forms, guides and trusted health resources for patients of ${siteConfig.name} in Red Deer, Alberta.`,
   },
   hero: {
     eyebrow: "Patient Resources",

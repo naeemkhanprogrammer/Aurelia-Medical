@@ -52,21 +52,9 @@ export const legalNav: readonly NavItem[] = [
   { label: "FAQs", href: routes.faqs },
 ];
 
-/** PLACEHOLDER profiles — replace with the clinic's real accounts. */
-export const socialLinks: readonly SocialLink[] = [
-  {
-    platform: "facebook",
-    label: "Aurelia Medical Group on Facebook",
-    href: "https://www.facebook.com/",
-  },
-  {
-    platform: "instagram",
-    label: "Aurelia Medical Group on Instagram",
-    href: "https://www.instagram.com/",
-  },
-  {
-    platform: "linkedin",
-    label: "Aurelia Medical Group on LinkedIn",
-    href: "https://www.linkedin.com/",
-  },
-];
+/**
+ * Social profiles — hidden at the clinic's request (20 Nov 2026) until accounts exist.
+ * Add `{ platform, label, href }` entries here (label e.g. "<clinic name> on Facebook")
+ * and the footer shows them automatically.
+ */
+export const socialLinks: readonly SocialLink[] = [];

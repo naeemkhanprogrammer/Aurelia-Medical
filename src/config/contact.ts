@@ -1,9 +1,12 @@
 import type { ContactConfig } from "@/types/site";
 
+import { siteConfig } from "./site";
+
 /**
  * Clinic contact details.
- *  ✅ Address & geo: confirmed by the clinic (Nov 2026).
- *  ⚠️ Phone, fax, email, hours, parking/transit notes: still PLACEHOLDERS — confirm before launch.
+ *  ✅ Address, hours, parking, accessibility & transit: confirmed by the clinic (20 Nov 2026).
+ *  ⏳ Phone, fax, email: still PLACEHOLDERS. Keep ONE phone number here and never hardcode
+ *     it in copy — the clinic must choose between 403-222-5555 and 403-356-0222.
  */
 export const contactConfig: ContactConfig = {
   phone: { display: "(403) 555-1234", e164: "+14035551234" },
@@ -23,31 +26,29 @@ export const contactConfig: ContactConfig = {
   timeZone: "America/Edmonton",
   hours: [
     {
-      label: "Mon – Thu",
-      days: ["Monday", "Tuesday", "Wednesday", "Thursday"],
-      opens: "08:00",
-      closes: "18:00",
+      label: "Mon – Fri",
+      days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "16:00",
     },
-    { label: "Friday", days: ["Friday"], opens: "08:00", closes: "16:00" },
-    { label: "Saturday", days: ["Saturday"] },
+    { label: "Saturday", days: ["Saturday"], opens: "09:00", closes: "13:00" },
     { label: "Sunday", days: ["Sunday"] },
+    { label: "Stat holidays", days: [] },
   ],
-  hoursNote: "Urgent care by appointment",
+  hoursNote: "Urgent care by phone during clinic hours",
   visitInfo: [
     {
       title: "Parking",
-      description:
-        "Free patient parking is available on site, including accessible stalls near the entrance.",
+      description: "Free on-site parking in front of and towards the back of the clinic.",
     },
     {
       title: "Accessibility",
-      description:
-        "Step-free, wheelchair-accessible entrance, elevator access and accessible washrooms.",
+      description: "Step-free entrance, accessible washrooms, and accessible parking.",
     },
     {
       title: "Public transit",
-      description:
-        "Located in the Clearview Market area of northeast Red Deer, served by Red Deer Transit.",
+      description: "Nearby Red Deer Transit stops:",
+      items: ["EB Carrington Dr @ Carleton Av", "67 St @ Carleton Av", "WB 67 St @ Threfall Gt"],
     },
   ],
   map: {
@@ -55,6 +56,6 @@ export const contactConfig: ContactConfig = {
       "https://www.google.com/maps?q=125-47+Clearview+Market+Way,+Red+Deer,+AB+T4P+0M9&output=embed",
     directionsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=125-47+Clearview+Market+Way,+Red+Deer,+AB+T4P+0M9",
-    title: "Map showing the location of Aurelia Medical Group in Red Deer, Alberta",
+    title: `Map showing the location of ${siteConfig.name} in Red Deer, Alberta`,
   },
 };

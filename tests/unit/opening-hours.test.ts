@@ -47,4 +47,12 @@ describe("getOpenStatus", () => {
       nextOpen: { day: "Monday", opens: "08:00", isToday: false },
     });
   });
+
+  it("ignores rows without weekdays (e.g. stat holidays)", () => {
+    const withHolidays = [...hours, { label: "Stat holidays", days: [] }];
+    expect(getOpenStatus(withHolidays, at("2026-09-23T16:00:00Z"), TZ)).toEqual({
+      state: "open",
+      closes: "18:00",
+    });
+  });
 });
