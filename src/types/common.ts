@@ -34,7 +34,9 @@ export type ExternalLinkKey =
   | "careers"
   | "enquiries"
   | "newsletter"
-  | "telemedicine";
+  | "telemedicine"
+  | "waitTimes"
+  | "googleBusinessProfile";
 
 /** Eyebrow + title + description block that introduces a section. */
 export interface SectionIntro {

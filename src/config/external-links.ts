@@ -74,4 +74,20 @@ export const externalLinks = {
     isPlaceholder: true,
     enabled: false, // virtual care is by phone only for now (no video platform)
   },
+  // ⏳ PENDING from the clinic — not rendered yet. The home clinic-hours card is the reserved slot.
+  waitTimes: {
+    url: "https://waittimes.example.com/aurelia-medical",
+    provider: "Walk-in wait-time widget (TBC)",
+    description: "Live walk-in wait times.",
+    isPlaceholder: true,
+    enabled: false,
+  },
+  // ⏳ PENDING — Google Business Profile (map & reviews). Also refine contact.geo / map URLs from it.
+  googleBusinessProfile: {
+    url: "https://www.google.com/maps/search/?api=1&query=Aurelia+Medical+and+Walk-in+Clinic+Red+Deer",
+    provider: "Google Business Profile (TBC)",
+    description: "Our listing on Google Maps.",
+    isPlaceholder: true,
+    enabled: false,
+  },
 } as const satisfies Record<ExternalLinkKey, ExternalLinkConfig>;

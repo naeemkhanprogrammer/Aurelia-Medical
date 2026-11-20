@@ -35,17 +35,19 @@ Build trust & credibility · strong local SEO · showcase doctors & services · 
 
 ## Placeholder inventory (replace before launch)
 
-| Item                                                                          | Location                                                                                                                           |
-| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Favicon / OG mark (vector approximation)                                      | `src/app/icon.svg`, `src/components/shared/logo.tsx` (`LogoMark`) — header/footer use the official logo from `src/config/brand.ts` |
-| Contact details (phone/fax/email) — address, hours, parking/access/transit ✅ | `src/config/contact.ts`                                                                                                            |
-| Third-party URLs                                                              | `src/config/external-links.ts`                                                                                                     |
-| Social profiles — hidden (empty list) until the clinic has accounts           | `src/config/navigation.ts` (`socialLinks`)                                                                                         |
-| Team headshots (real team in; initials shown until photos + consent arrive)   | `src/data/doctors.ts` (`photo`), `public/images/doctors/`                                                                          |
-| Service copy                                                                  | `src/data/services.ts`                                                                                                             |
-| Testimonials                                                                  | `src/data/testimonials.ts`                                                                                                         |
-| Stats                                                                         | `src/data/pages/home.ts`                                                                                                           |
-| FAQs, fees, careers, resources, privacy policy                                | `src/data/faqs.ts`, `src/data/pages/*`, `src/data/careers.ts`, `src/data/resources.ts`                                             |
-| Downloadable forms (PDFs)                                                     | `public/documents/` + `file` field in `src/data/resources.ts`                                                                      |
-| Gallery photos (generated placeholders)                                       | `public/images/gallery/` + `src/data/gallery.ts`                                                                                   |
-| Legal name (domain ✅ aureliamedical.ca — DNS not connected yet)              | `src/config/site.ts`, `NEXT_PUBLIC_SITE_URL`                                                                                       |
+Full status of the 20 Nov 2026 client feedback (done / pending / blockers): [11-client-feedback-2026-11-20.md](11-client-feedback-2026-11-20.md).
+
+| Item                                                                          | Location                                                                               |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| 🚧 Logo (interim crop) + favicon (vector approximation)                       | `src/config/brand.ts`, `public/images/brand/`, `src/app/icon.svg`                      |
+| Contact details (phone/fax/email) — address, hours, parking/access/transit ✅ | `src/config/contact.ts`                                                                |
+| Third-party URLs (booking, wait-time widget, Google Business Profile)         | `src/config/external-links.ts`                                                         |
+| Social profiles — hidden (empty list) until the clinic has accounts           | `src/config/navigation.ts` (`socialLinks`)                                             |
+| Team headshots (real team in; initials shown until photos + consent arrive)   | `src/data/doctors.ts` (`photo`), `public/images/doctors/`                              |
+| Service copy                                                                  | `src/data/services.ts`                                                                 |
+| Testimonials (hidden — not required)                                          | `src/data/testimonials.ts`                                                             |
+| Stats (hidden until 3 real figures)                                           | `src/data/pages/home.ts`                                                               |
+| FAQs, fees, careers, resources, privacy policy                                | `src/data/faqs.ts`, `src/data/pages/*`, `src/data/careers.ts`, `src/data/resources.ts` |
+| Downloadable forms (PDFs)                                                     | `public/documents/` + `file` field in `src/data/resources.ts`                          |
+| Gallery photos (stock — Facility only)                                        | `public/images/gallery/` + `src/data/gallery.ts`                                       |
+| Legal name (domain ✅ aureliamedical.ca — DNS not connected yet)              | `src/config/site.ts`, `NEXT_PUBLIC_SITE_URL`                                           |

@@ -35,6 +35,8 @@ export const contactConfig: ContactConfig = {
     { label: "Sunday", days: ["Sunday"] },
     { label: "Stat holidays", days: [] },
   ],
+  // TODO(clinic): are walk-in hours different from booked-appointment hours? None given yet,
+  // so no separate walk-in hours are shown (decision 7, 20 Nov 2026).
   hoursNote: "Urgent care by phone during clinic hours",
   visitInfo: [
     {
