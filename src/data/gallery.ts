@@ -2,8 +2,9 @@ import type { GalleryCategory, GalleryImage } from "@/types/content";
 
 export const galleryCategories: readonly GalleryCategory[] = [
   { id: "facility", label: "Our Facility" },
-  { id: "patient-care", label: "Patient Care" },
-  { id: "team", label: "Our Team" },
+  // Hidden at the client's request (20 Nov 2026) — their images are hidden too.
+  { id: "patient-care", label: "Patient Care", hidden: true },
+  { id: "team", label: "Our Team", hidden: true },
   { id: "community", label: "Community" },
 ];
 

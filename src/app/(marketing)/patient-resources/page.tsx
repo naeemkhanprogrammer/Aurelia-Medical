@@ -6,7 +6,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { FeatureCard } from "@/components/shared/feature-card";
 import { JsonLd } from "@/components/shared/json-ld";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { routes } from "@/config/routes";
+import { isRouteVisible, routes } from "@/config/routes";
 import { patientResourcesPageContent as content } from "@/data/pages/patient-resources";
 import { getExternalResources, getResourceDocuments } from "@/features/resources/api";
 import { DocumentList } from "@/features/resources/components/document-list";
@@ -32,17 +32,19 @@ export default async function PatientResourcesPage() {
             {content.quickLinks.title}
           </h2>
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-            {content.quickLinks.items.map((item) => (
-              <li key={item.title}>
-                <FeatureCard
-                  icon={item.icon}
-                  title={item.title}
-                  description={item.description}
-                  href={item.link.href}
-                  linkLabel={item.link.label}
-                />
-              </li>
-            ))}
+            {content.quickLinks.items
+              .filter((item) => isRouteVisible(item.link.href))
+              .map((item) => (
+                <li key={item.title}>
+                  <FeatureCard
+                    icon={item.icon}
+                    title={item.title}
+                    description={item.description}
+                    href={item.link.href}
+                    linkLabel={item.link.label}
+                  />
+                </li>
+              ))}
           </ul>
         </Container>
       </Section>

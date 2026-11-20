@@ -2,16 +2,18 @@
 
 ## Routes (`src/config/routes.ts`)
 
-| Route                                                                                      | Page                                          | Status                        |
-| ------------------------------------------------------------------------------------------ | --------------------------------------------- | ----------------------------- |
-| `/`                                                                                        | Home                                          | ✅                            |
-| `/doctors`, `/doctors/[slug]`                                                              | Doctors directory / profile                   | ✅                            |
-| `/services`, `/services/[slug]`                                                            | Services overview / detail                    | ✅                            |
-| `/book-appointment`                                                                        | Booking hand-off                              | ✅                            |
-| `/gallery`                                                                                 | Gallery (masonry + lightbox)                  | ✅                            |
-| `/about` `/insurance` `/patient-resources` `/careers` `/contact` `/faqs` `/privacy-policy` | Phase 1 pages                                 | ✅                            |
-| `/referrals` `/new-patients` `/telemedicine` `/community-programs`                         | Progressive pages (noindex until `published`) | ✅                            |
-| Blog / News                                                                                | —                                             | Future phase (not scaffolded) |
+| Route                                                                           | Page                                          | Status                        |
+| ------------------------------------------------------------------------------- | --------------------------------------------- | ----------------------------- |
+| `/`                                                                             | Home                                          | ✅                            |
+| `/doctors`, `/doctors/[slug]`                                                   | Doctors directory / profile                   | ✅                            |
+| `/services`, `/services/[slug]`                                                 | Services overview / detail                    | ✅                            |
+| `/book-appointment`                                                             | Booking hand-off                              | ✅                            |
+| `/gallery`                                                                      | Gallery (masonry + lightbox)                  | ✅                            |
+| `/about` `/insurance` `/patient-resources` `/contact` `/faqs` `/privacy-policy` | Phase 1 pages                                 | ✅                            |
+| `/careers`                                                                      | Careers                                       | 🙈 hidden (404)               |
+| `/new-patients` `/telemedicine`                                                 | Progressive pages (noindex until `published`) | ✅                            |
+| `/referrals` `/community-programs`                                              | Progressive pages                             | 🙈 hidden (404)               |
+| Blog / News                                                                     | —                                             | Future phase (not scaffolded) |
 
 ## Layouts
 
@@ -34,3 +36,13 @@
 ## Metadata
 
 Every page exports `metadata` / `generateMetadata` built with `buildMetadata()` (`src/lib/seo/metadata.ts`) → title, description, canonical, Open Graph, Twitter.
+
+## Hidden routes
+
+`hiddenRoutes` in `src/config/routes.ts` switches whole pages off (client feedback, 20 Nov 2026: Careers, Referrals, Community Programs). A hidden route:
+
+- returns the 404 page (`notFound()` at the top of the page, so Next adds `noindex`),
+- is filtered out of every nav list (`config/navigation.ts`), content card lists that link to it, and the sitemap,
+- hides in-page links to it (e.g. the "referral information" link on service / doctor pages).
+
+Re-enable a page by removing it from `hiddenRoutes` — no component changes. Check with `isRouteVisible(href)`.

@@ -13,7 +13,10 @@ export interface CtaButtonProps extends ButtonVariantProps {
   className?: string;
 }
 
-/** Renders any content-defined CTA (internal page, external platform, or phone). */
+/**
+ * Renders any content-defined CTA (internal page, external platform, or phone).
+ * External CTAs for a disabled platform (`enabled: false`) render nothing.
+ */
 export function CtaButton({ cta, variant, size, className }: CtaButtonProps) {
   const classes = cn(buttonVariants({ variant, size }), className);
 
@@ -26,6 +29,7 @@ export function CtaButton({ cta, variant, size, className }: CtaButtonProps) {
       );
     case "external": {
       const link = externalLinks[cta.linkKey];
+      if (!link.enabled) return null;
       return (
         <ExternalLink href={link.url} isPlaceholder={link.isPlaceholder} className={classes}>
           {cta.label}

@@ -52,6 +52,7 @@ export const services: readonly Service[] = [
   },
   {
     slug: "respirology",
+    hidden: true, // client feedback 20 Nov 2026 — hidden for now
     name: "Respirology",
     icon: "lungs",
     schemaSpecialties: ["Pulmonary"],
@@ -93,6 +94,7 @@ export const services: readonly Service[] = [
   },
   {
     slug: "child-psychiatry",
+    hidden: true, // client feedback 20 Nov 2026 — hidden for now
     name: "Child Psychiatry",
     icon: "brain",
     schemaSpecialties: ["Psychiatric", "Pediatric"],

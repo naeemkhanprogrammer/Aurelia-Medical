@@ -9,18 +9,21 @@ import type { Service } from "@/types/content";
  */
 const byOrder = (a: Service, b: Service) => a.order - b.order;
 
+/** Hidden services (`hidden: true`) are invisible to every caller. */
+const visibleServices = services.filter((service) => !service.hidden);
+
 export async function getServices(): Promise<readonly Service[]> {
-  return [...services].sort(byOrder);
+  return [...visibleServices].sort(byOrder);
 }
 
 export async function getServiceBySlug(slug: string): Promise<Service | undefined> {
-  return services.find((service) => service.slug === slug);
+  return visibleServices.find((service) => service.slug === slug);
 }
 
 export async function getServicesBySlugs(slugs: readonly string[]): Promise<readonly Service[]> {
-  return services.filter((service) => slugs.includes(service.slug)).sort(byOrder);
+  return visibleServices.filter((service) => slugs.includes(service.slug)).sort(byOrder);
 }
 
 export async function getServiceSlugs(): Promise<readonly string[]> {
-  return services.map((service) => service.slug);
+  return visibleServices.map((service) => service.slug);
 }

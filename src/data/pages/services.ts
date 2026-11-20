@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 export const servicesPageContent = {
   seo: {
     title: "Medical Services",
-    description: `Family medicine, respirology, internal medicine, child psychiatry and allied health services at ${siteConfig.name} in Red Deer, Alberta.`,
+    description: `Family medicine, internal medicine and allied health services at ${siteConfig.name} in Red Deer, Alberta.`,
   },
   hero: {
     eyebrow: "Our Services",

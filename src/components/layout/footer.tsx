@@ -27,28 +27,32 @@ export function Footer() {
 
   return (
     <footer className="bg-inverse text-inverse-muted">
-      {/* Stay connected band */}
-      <div className="border-b border-inverse-border">
-        <Container className="flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center">
-          <div>
-            <h2 className={cn(headingClass, "font-heading text-h3 font-semibold tracking-normal")}>
-              {t.stayConnectedTitle}
-            </h2>
-            <p className="mt-2 text-sm">{t.stayConnectedText}</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <ExternalLink
-              href={externalLinks.newsletter.url}
-              isPlaceholder={externalLinks.newsletter.isPlaceholder}
-              className={buttonVariants({ variant: "accent" })}
-            >
-              <Mail aria-hidden />
-              {t.subscribeLabel}
-            </ExternalLink>
-            <p className="text-xs">{t.privacyNote}</p>
-          </div>
-        </Container>
-      </div>
+      {/* Stay connected band (newsletter) */}
+      {externalLinks.newsletter.enabled && (
+        <div className="border-b border-inverse-border">
+          <Container className="flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center">
+            <div>
+              <h2
+                className={cn(headingClass, "font-heading text-h3 font-semibold tracking-normal")}
+              >
+                {t.stayConnectedTitle}
+              </h2>
+              <p className="mt-2 text-sm">{t.stayConnectedText}</p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <ExternalLink
+                href={externalLinks.newsletter.url}
+                isPlaceholder={externalLinks.newsletter.isPlaceholder}
+                className={buttonVariants({ variant: "accent" })}
+              >
+                <Mail aria-hidden />
+                {t.subscribeLabel}
+              </ExternalLink>
+              <p className="text-xs">{t.privacyNote}</p>
+            </div>
+          </Container>
+        </div>
+      )}
 
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
         {/* Brand */}

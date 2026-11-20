@@ -9,8 +9,7 @@ export const contactPageContent = {
     eyebrow: "Contact",
     title: "We're here to help",
     highlight: "here to help",
-    description:
-      "Call, visit or send us a secure enquiry. Our reception team will be happy to assist you.",
+    description: "Call or visit the clinic. Our reception team will be happy to assist you.",
   },
   methods: {
     title: "Get in touch",
@@ -24,7 +23,7 @@ export const contactPageContent = {
     },
   },
   privacyNote:
-    "Please don't include personal health information in email. Use our secure enquiry platform or call the clinic instead.",
+    "Please don't include personal health information in email. Call the clinic instead.",
   visit: {
     title: "Visit the clinic",
     directionsLabel: "Get directions",

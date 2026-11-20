@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/site";
 export const doctorsPageContent = {
   seo: {
     title: "Meet Our Doctors",
-    description: `Meet the family physicians, nurse practitioners and specialists at ${siteConfig.name} in Red Deer, Alberta — family medicine, respirology, internal medicine and child psychiatry.`,
+    description: `Meet the family physicians, nurse practitioners and specialists at ${siteConfig.name} in Red Deer, Alberta.`,
   },
   hero: {
     eyebrow: "Our Physicians",

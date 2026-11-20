@@ -19,6 +19,8 @@
 
 Adding a service = add one object to `data/services.ts` (+ an icon name if new). Route, sitemap, nav cards, JSON-LD and booking options update automatically.
 
+**Hiding a service:** set `hidden: true`. `features/services/api.ts` drops it everywhere (listings, home, detail route → 404, sitemap, JSON-LD, doctor/service cross-links). Hidden now (client feedback, 20 Nov 2026): **Respirology**, **Child Psychiatry**.
+
 ## State
 
 None (fully server-rendered).
@@ -33,7 +35,7 @@ Section headings labelled; `BreadcrumbList` JSON-LD; title `<Service> in Red Dee
 
 ## Redirects
 
-`booking` with `service=<slug>`; referral info links to `/referrals` (coming soon page).
+`booking` with `service=<slug>`; the referral-info link to `/referrals` only shows while that route is visible (currently hidden).
 
 ## TODO
 

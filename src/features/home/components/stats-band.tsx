@@ -19,7 +19,7 @@ export function StatsBand({ title, stats }: StatsBandProps) {
           <h2 id="stats-heading" className="sr-only">
             {title}
           </h2>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4">
+          <dl className="grid gap-x-6 gap-y-10 sm:grid-cols-3">
             {stats.map((stat) => (
               <div key={stat.id} className="flex flex-col items-center">
                 {/* dt precedes dd in the DOM (valid <dl>); CSS reorders it visually below the ring. */}

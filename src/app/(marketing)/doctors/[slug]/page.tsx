@@ -16,7 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
-import { routes } from "@/config/routes";
+import { isRouteVisible, routes } from "@/config/routes";
 import { uiStrings } from "@/data/common";
 import { doctorsPageContent } from "@/data/pages/doctors";
 import { getDoctorBySlug, getDoctorSlugs } from "@/features/doctors/api";
@@ -167,13 +167,18 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
                 <p className="mt-5 flex gap-2 text-xs text-inverse-muted">
                   <Info aria-hidden className="size-4 shrink-0 text-accent" />
                   <span>
-                    {t.referralNote}{" "}
-                    <Link
-                      href={t.referralHref}
-                      className="text-accent-soft underline underline-offset-2"
-                    >
-                      {t.referralLinkLabel}
-                    </Link>
+                    {t.referralNote}
+                    {isRouteVisible(t.referralHref) && (
+                      <>
+                        {" "}
+                        <Link
+                          href={t.referralHref}
+                          className="text-accent-soft underline underline-offset-2"
+                        >
+                          {t.referralLinkLabel}
+                        </Link>
+                      </>
+                    )}
                   </span>
                 </p>
               )}

@@ -6,13 +6,13 @@ const PAGES = [
   "/faqs",
   "/insurance",
   "/patient-resources",
-  "/careers",
   "/privacy-policy",
-  "/referrals",
   "/new-patients",
   "/telemedicine",
-  "/community-programs",
 ];
+
+/** Switched off via `hiddenRoutes` (client feedback, 20 Nov 2026). */
+const HIDDEN_PAGES = ["/careers", "/referrals", "/community-programs"];
 
 for (const path of PAGES) {
   test(`${path} renders with a single h1 and no console errors`, async ({ page }) => {
@@ -29,8 +29,15 @@ for (const path of PAGES) {
   });
 }
 
+for (const path of HIDDEN_PAGES) {
+  test(`${path} is hidden (404)`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+  });
+}
+
 test("progressive pages are noindex until published", async ({ page }) => {
-  await page.goto("/referrals");
+  await page.goto("/new-patients");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
 

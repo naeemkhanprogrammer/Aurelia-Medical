@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
@@ -10,7 +11,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { buttonVariants } from "@/components/ui/button";
 import { externalLinks } from "@/config/external-links";
-import { routes } from "@/config/routes";
+import { isRouteVisible, routes } from "@/config/routes";
 import { careersPageContent as content } from "@/data/pages/careers";
 import { getOpenPositions } from "@/features/careers/api";
 import { PositionCard } from "@/features/careers/components/position-card";
@@ -21,6 +22,8 @@ import { buildMetadata } from "@/lib/seo/metadata";
 export const metadata: Metadata = buildMetadata({ ...content.seo, path: routes.careers });
 
 export default async function CareersPage() {
+  if (!isRouteVisible(routes.careers)) notFound();
+
   const positions = await getOpenPositions();
   const breadcrumbs = buildBreadcrumbs({ name: content.seo.title, path: routes.careers });
 

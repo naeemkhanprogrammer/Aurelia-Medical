@@ -9,6 +9,8 @@ export interface ExternalLinkConfig {
   params?: Readonly<Record<string, string>>;
   /** True until the clinic supplies the real URL — surfaces a warning in development. */
   isPlaceholder: boolean;
+  /** False hides every button/link to this platform (the clinic doesn't use it yet). */
+  enabled: boolean;
 }
 
 /**
@@ -18,6 +20,7 @@ export interface ExternalLinkConfig {
  * enquiry is handed off to the clinic's designated third-party platform.
  *
  * ⚠️ URLs below are PLACEHOLDERS. Replace `url`, set `isPlaceholder: false`.
+ * `enabled: false` = hidden at the clinic's request (feedback, 20 Nov 2026).
  * ─────────────────────────────────────────────────────────────────────────────
  */
 export const externalLinks = {
@@ -27,41 +30,48 @@ export const externalLinks = {
     description: "Book, reschedule or cancel an appointment.",
     params: { service: "service" },
     isPlaceholder: true,
+    enabled: true,
   },
   patientRegistration: {
     url: "https://register.example.com/aurelia-medical",
     provider: "Patient registration platform (TBC)",
     description: "Register as a new patient.",
     isPlaceholder: true,
+    enabled: false, // registration is done by phone / in clinic
   },
   referral: {
     url: "https://referrals.example.com/aurelia-medical",
     provider: "eReferral platform (TBC)",
     description: "Secure referral submission for healthcare providers.",
     isPlaceholder: true,
+    enabled: false, // referrals are sent through the EMR
   },
   careers: {
     url: "https://careers.example.com/aurelia-medical",
     provider: "Careers / applicant tracking platform (TBC)",
     description: "Apply for open positions.",
     isPlaceholder: true,
+    enabled: false, // not required for now
   },
   enquiries: {
     url: "https://contact.example.com/aurelia-medical",
     provider: "Secure enquiry form (TBC)",
     description: "Send a general, non-urgent enquiry.",
     isPlaceholder: true,
+    enabled: false, // not required for now
   },
   newsletter: {
     url: "https://newsletter.example.com/aurelia-medical",
     provider: "Newsletter platform (TBC)",
     description: "Subscribe to clinic updates and health tips.",
     isPlaceholder: true,
+    enabled: false, // not required for now
   },
   telemedicine: {
     url: "https://virtual.example.com/aurelia-medical",
     provider: "Virtual care platform (TBC)",
     description: "Join a scheduled virtual appointment.",
     isPlaceholder: true,
+    enabled: true,
   },
 } as const satisfies Record<ExternalLinkKey, ExternalLinkConfig>;

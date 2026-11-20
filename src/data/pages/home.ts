@@ -24,7 +24,7 @@ export const homeContent: HomeContent = {
       {
         icon: "stethoscope",
         title: "Specialists under one roof",
-        caption: "Respirology · Child Psychiatry · Internal Medicine",
+        caption: "Family Medicine · Internal Medicine",
       },
     ],
   },
@@ -42,21 +42,18 @@ export const homeContent: HomeContent = {
   },
   stats: {
     title: "Aurelia at a glance",
+    /**
+     * ⏳ PLACEHOLDER figures — hidden by `FEATURE_STATS` until the clinic sends real numbers.
+     * The client asked for exactly these 3. To update: edit value/suffix/unit (and the ring
+     * `progress` 0–100), redeploy.
+     */
     items: [
-      {
-        id: "satisfaction",
-        icon: "thumbs-up",
-        value: 98,
-        suffix: "%",
-        label: "Patient Satisfaction",
-        progress: 98,
-      },
       {
         id: "physicians",
         icon: "users",
         value: 25,
         suffix: "+",
-        label: "Experienced Physicians",
+        label: "Physicians",
         progress: 72,
       },
       {
@@ -64,7 +61,7 @@ export const homeContent: HomeContent = {
         icon: "map-pin",
         value: 10,
         suffix: "k+",
-        label: "Patients Served Locally",
+        label: "Patients served",
         progress: 84,
       },
       {
@@ -72,7 +69,7 @@ export const homeContent: HomeContent = {
         icon: "clock",
         value: 2.8,
         unit: "Days",
-        label: "Average Wait for Appointment",
+        label: "Average wait time",
         progress: 64,
       },
     ],

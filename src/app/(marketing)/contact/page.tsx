@@ -81,22 +81,24 @@ export default function ContactPage() {
                   </a>
                 </ContactMethod>
               </li>
-              <li>
-                <ContactMethod
-                  icon={<ShieldCheck aria-hidden />}
-                  label={m.enquiry.label}
-                  description={m.enquiry.description}
-                >
-                  <ExternalLink
-                    href={externalLinks.enquiries.url}
-                    isPlaceholder={externalLinks.enquiries.isPlaceholder}
-                    className={buttonVariants({ variant: "primary", size: "sm" })}
+              {externalLinks.enquiries.enabled && (
+                <li>
+                  <ContactMethod
+                    icon={<ShieldCheck aria-hidden />}
+                    label={m.enquiry.label}
+                    description={m.enquiry.description}
                   >
-                    {m.enquiry.action}
-                    <ArrowUpRight aria-hidden />
-                  </ExternalLink>
-                </ContactMethod>
-              </li>
+                    <ExternalLink
+                      href={externalLinks.enquiries.url}
+                      isPlaceholder={externalLinks.enquiries.isPlaceholder}
+                      className={buttonVariants({ variant: "primary", size: "sm" })}
+                    >
+                      {m.enquiry.action}
+                      <ArrowUpRight aria-hidden />
+                    </ExternalLink>
+                  </ContactMethod>
+                </li>
+              )}
               <li>
                 <ContactMethod
                   icon={<Mail aria-hidden />}

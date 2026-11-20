@@ -25,12 +25,14 @@ export const resourceDocuments: readonly ResourceDocument[] = [
   },
   {
     id: "child-psychiatry-intake",
+    hidden: true, // client feedback 20 Nov 2026
     title: "Child psychiatry parent questionnaire",
     description: "Helps our team prepare for your child's first assessment.",
     category: "Forms",
   },
   {
     id: "asthma-action-plan",
+    hidden: true, // client feedback 20 Nov 2026
     title: "Asthma action plan",
     description: "A printable plan to manage asthma day to day.",
     category: "Patient education",

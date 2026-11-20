@@ -5,16 +5,16 @@
 
 ## Sections (top → bottom)
 
-| Section                            | Component                                                        | Location                            |
-| ---------------------------------- | ---------------------------------------------------------------- | ----------------------------------- |
-| Hero                               | `HomeHero` + `HeroVisual`                                        | `features/home/components/`         |
-| Clinic hours panel (overlaps hero) | `ClinicHoursPanel` → `OpenStatus` + `HoursTiles` (client leaves) | `features/clinic-hours/components/` |
-| Services                           | `ServicesHighlight` → `SplitSection` + `FeatureCard`             |                                     |
-| Stats (flag `stats`)               | `StatsBand` + `ProgressRing`                                     |                                     |
-| Featured doctors                   | `FeaturedDoctors` → `Carousel` + `DoctorCard`                    |                                     |
-| Patient resources                  | `ResourcesHighlight`                                             |                                     |
-| Testimonials (flag `testimonials`) | `TestimonialsSection` + `TestimonialCard`                        |                                     |
-| CTA band                           | `CtaBand`                                                        | `components/sections/`              |
+| Section                                     | Component                                                        | Location                            |
+| ------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------- |
+| Hero                                        | `HomeHero` + `HeroVisual`                                        | `features/home/components/`         |
+| Clinic hours panel (overlaps hero)          | `ClinicHoursPanel` → `OpenStatus` + `HoursTiles` (client leaves) | `features/clinic-hours/components/` |
+| Services                                    | `ServicesHighlight` → `SplitSection` + `FeatureCard`             |                                     |
+| Stats (flag `stats`, **off**)               | `StatsBand` + `ProgressRing`                                     |                                     |
+| Featured doctors                            | `FeaturedDoctors` → `Carousel` + `DoctorCard`                    |                                     |
+| Patient resources                           | `ResourcesHighlight`                                             |                                     |
+| Testimonials (flag `testimonials`, **off**) | `TestimonialsSection` + `TestimonialCard`                        |                                     |
+| CTA band                                    | `CtaBand`                                                        | `components/sections/`              |
 
 ## Data / config
 
@@ -49,5 +49,7 @@ Absolute title with location keywords; `MedicalClinic` JSON-LD.
 
 ## Open questions / TODO
 
-- Real hero photo? Real stats or disable `FEATURE_STATS`.
-- CPSA confirmation for testimonials.
+- Real hero photo?
+- **Stats** are hidden (`FEATURE_STATS` defaults to `false`). When the clinic sends real numbers, the band shows **3 figures** — Physicians, Patients served, Wait time — edited in `data/pages/home.ts#stats.items` (value / suffix / unit / label / ring %), then redeploy (or set `FEATURE_STATS=true` in Vercel). The clinic decides how often to update them; each change is a data edit + redeploy.
+- **Testimonials** hidden (`FEATURE_TESTIMONIALS` defaults to `false`) — client: not required (CPSA advertising rules).
+- Resources cards linking to hidden routes (Referrals) are filtered out.

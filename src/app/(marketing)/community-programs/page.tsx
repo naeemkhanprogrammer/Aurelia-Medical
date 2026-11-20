@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 import { ProgressivePage } from "@/components/sections/progressive-page";
-import { routes } from "@/config/routes";
+import { isRouteVisible, routes } from "@/config/routes";
 import { communityProgramsPageContent as content } from "@/data/pages/progressive";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -13,6 +14,8 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function CommunityProgramsPage() {
+  if (!isRouteVisible(routes.communityPrograms)) notFound();
+
   const breadcrumbs = buildBreadcrumbs({
     name: content.hero.title,
     path: routes.communityPrograms,

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { env } from "@/config/env";
-import { routes } from "@/config/routes";
+import { isRouteVisible, routes } from "@/config/routes";
 import {
   communityProgramsPageContent,
   newPatientsPageContent,
@@ -50,11 +50,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   );
 
   return [
-    ...[...STATIC_PAGES, ...published].map((page) => ({
-      url: url(page.path),
-      priority: page.priority,
-      changeFrequency: page.changeFrequency,
-    })),
+    ...[...STATIC_PAGES, ...published]
+      .filter((page) => isRouteVisible(page.path))
+      .map((page) => ({
+        url: url(page.path),
+        priority: page.priority,
+        changeFrequency: page.changeFrequency,
+      })),
     ...serviceSlugs.map((slug) => ({
       url: url(routes.service(slug)),
       priority: 0.8,

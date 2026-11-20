@@ -18,6 +18,7 @@
 - `data/gallery.ts` → `galleryCategories` + `galleryImages` (`GalleryImage`: `id`, `src`, `alt`, `caption`, `categoryId`, `width`, `height`).
 - Accessed through `features/gallery/api.ts` (async, server-only) so a CMS/media library can replace it later.
 - Page copy: `data/pages/gallery.ts`.
+- `hidden: true` on a category removes the category **and its images** (`getGalleryImages` / `getGalleryCategories`). Hidden now (client feedback, 20 Nov 2026): **Patient Care**, **Our Team**; Community has no images. Net effect: only **Our Facility** shows.
 
 ### ⚠️ Dummy photos
 

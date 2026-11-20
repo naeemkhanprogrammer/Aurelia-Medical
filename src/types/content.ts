@@ -38,6 +38,8 @@ export interface Service {
   whatToExpect: readonly ServiceStep[];
   /** Shows a "Referral required" notice and links to referral info. */
   referralRequired: boolean;
+  /** Hides the service everywhere (listings, detail route, sitemap, JSON-LD) without deleting it. */
+  hidden?: boolean;
   /** Priority services are highlighted first. */
   priority: boolean;
   order: number;
@@ -199,6 +201,8 @@ export interface ResourceDocument {
   title: string;
   description: string;
   category: string;
+  /** Removes the document from the list without deleting it. */
+  hidden?: boolean;
   /** Path under /public (e.g. /documents/intake-form.pdf). Omit until the file is supplied. */
   file?: { href: string; format: "PDF" | "DOCX"; sizeLabel: string };
 }
@@ -254,6 +258,8 @@ export interface ProgressivePageContent {
 export interface GalleryCategory {
   id: string;
   label: string;
+  /** Hides the category and all of its images. */
+  hidden?: boolean;
 }
 
 export interface GalleryImage extends ImageAsset {
