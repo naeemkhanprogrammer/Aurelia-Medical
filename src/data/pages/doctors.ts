@@ -3,22 +3,24 @@ import { siteConfig } from "@/config/site";
 
 export const doctorsPageContent = {
   seo: {
-    title: "Meet Our Doctors",
-    description: `Meet the family physicians, nurse practitioners and specialists at ${siteConfig.name} in Red Deer, Alberta.`,
+    title: "Our Team",
+    description: `Meet the family physicians, nurse practitioner and clinic team at ${siteConfig.name} in Red Deer, Alberta.`,
   },
   hero: {
-    eyebrow: "Our Physicians",
-    title: "Meet our doctors",
-    highlight: "doctors",
+    eyebrow: "Our Team",
+    title: "Meet our team",
+    highlight: "team",
     description:
-      "Experienced, compassionate physicians, nurse practitioners and specialists working together to provide coordinated care for you and your family.",
+      "Family physicians, a nurse practitioner and our clinic team working together to provide coordinated care for you and your family.",
   },
+  /** Profile sections switched off for every team member (client feedback, 20 Nov 2026). */
+  display: { education: false, yearsOfExperience: false },
   filterLabel: "Filter by specialty",
   allSpecialtiesLabel: "All specialties",
-  resultsLabel: (count: number) => `${count} ${count === 1 ? "provider" : "providers"}`,
-  emptyState: "No providers match this specialty yet. Please check back soon.",
+  resultsLabel: (count: number) => `${count} ${count === 1 ? "team member" : "team members"}`,
+  emptyState: "No team members match this specialty yet. Please check back soon.",
   profile: {
-    backLabel: "All doctors",
+    backLabel: "Our team",
     aboutTitle: "About",
     focusTitle: "Areas of focus",
     languagesTitle: "Languages",

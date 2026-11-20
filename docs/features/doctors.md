@@ -1,6 +1,7 @@
-# Feature — Meet Our Doctors
+# Feature — Our Team
 
-**Purpose:** showcase physicians; let patients find the right specialist.
+**Purpose:** introduce the whole team — physicians, nurse practitioner and clinic staff; let patients find the right provider.
+**Menu label:** "Our Team" (URL stays `/doctors`, client feedback 20 Nov 2026).
 **Routes:** `/doctors` (directory), `/doctors/[slug]` (profile, statically generated).
 
 ## Components
@@ -14,7 +15,7 @@
 
 ## Data
 
-`data/doctors.ts` (⚠️ dummy profiles; photos are free Unsplash **stock portraits of models**, not real Aurelia physicians — `photo.credit` records the source) via `features/doctors/api.ts` (`getDoctors`, `getDoctorBySlug`, `getDoctorsByService`, `getDoctorSlugs`, `getFeaturedDoctors`). Copy: `data/pages/doctors.ts`. Doctor ↔ service link via `doctor.serviceSlugs`.
+`data/doctors.ts` (real team only — the 4 dummy profiles and their stock photos were removed) via `features/doctors/api.ts` (`getDoctors`, `getDoctorBySlug`, `getDoctorsByService`, `getDoctorSlugs`, `getFeaturedDoctors`). Copy: `data/pages/doctors.ts`. Doctor ↔ service link via `doctor.serviceSlugs`.
 
 ## State
 
@@ -37,22 +38,36 @@ Filter chips `aria-pressed` in a labelled group; live result count; card = singl
 
 Per-doctor title `Name, Credentials — Title`; `Physician` (or `Person` for nurse practitioners) + `BreadcrumbList` JSON-LD; all profiles in sitemap.
 
-## Redirects
+## Redi## Team data model (client feedback, 20 Nov 2026)
 
-`booking` (pre-selects the doctor's first service).
+The `Doctor` type describes **any team member**:
 
-## Real vs dummy profiles
+- `providerType`: `"physician"` → `Physician` JSON-LD · `"nurse-practitioner"` / `"staff"` (non-clinical, e.g. Clinic Manager) → `Person` + `jobTitle`. Only physicians get "Dr." in `name`.
+- `credentials` may be empty (staff) — the badge/line is hidden and titles read "Name — Title".
+- `serviceSlugs` may be empty (staff) — the profile's Services block is hidden; they don't appear under a specialty filter.
+- `acceptingNewPatients`: `"yes"` (success badge) · `"no"` ("Not currently accepting" badge) · `"not-applicable"` (staff, no badge) · omitted = unknown (no badge).
+- **Education & training** and **Years of experience** are hidden for everyone via `doctorsPageContent.display` (`education: false`, `yearsOfExperience: false`). Flip to `true` to show them again.
+- Home "Meet our team" and About "Meet the team" show every `featured` member (all four).
 
-- **Real (clinic-supplied, Nov 2026):** Dr. Basma Salman (Family Physician, CCFP) and Tabitha Williams (Nurse Practitioner, MN, NP). Listed first. Only facts the clinic provided are shown — years of experience, languages and "accepting new patients" are left empty (hidden in the UI) until confirmed. No stock photo is used for real people; they show the branded monogram until headshots arrive.
-- **Dummy:** flagged `isPlaceholder: true` (Turner, Sharma, Lee, Mehta) — remove each as real profiles arrive.
-- `providerType`: `"physician"` → `Physician` JSON-LD; `"nurse-practitioner"` → `Person` + `jobTitle` (schema.org has no NP type). Nurse practitioners are listed without "Dr.".
+## Current team
+
+| Order | Name             | Role               | Credentials                | Languages                     | Accepting     |
+| ----- | ---------------- | ------------------ | -------------------------- | ----------------------------- | ------------- |
+| 1     | Dr. Saima Tehsin | Family Physician   | MD, CCFP, MCPS, FCPS       | English, Urdu, Punjabi, Hindi | Yes           |
+| 2     | Dr. Basma Salman | Family Physician   | MD, CCFP                   | English, Urdu, Hindi          | Yes           |
+| 3     | Tabitha Williams | Nurse Practitioner | MN, NP (existing; confirm) | English                       | not specified |
+| 4     | Bryttani Kendall | Clinic Manager     | —                          | English                       | N/A           |
+
+Bios are the clinic's wording; Tabitha's existing bio was rewritten in the present tense (decision confirmed). Clinicians are listed before staff. All show initials (no headshots yet).
+
+r.".
+
 - Directory count reads "N providers" (includes NPs).
 
 ## Photos
 
-- Files: `public/images/doctors/<slug>.jpg`, cropped to a consistent **4:5 portrait** (1000×1250) with the face in frame; cards and the profile hero use `object-top`.
+- ⏳ Real headshots + written consent pending. Files go in `public/images/doctors/<slug>.jpg`, cropped to a consistent **4:5 portrait** (1000×1250) with the face in frame; cards and the profile hero use `object-top`.
 - Each `photo` has a `blurDataURL` (tiny WebP) for blur-up loading. Remove a `photo` entry and the branded monogram fallback is shown instead.
-- The internist was renamed from the earlier placeholder "Dr. David Nguyen" to **"Dr. Arjun Mehta"** (slug `arjun-mehta`) so the dummy name matches the available stock photo.
 
 ## TODO
 

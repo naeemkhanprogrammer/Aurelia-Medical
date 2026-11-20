@@ -11,7 +11,7 @@
 | Clinic hours panel (overlaps hero)          | `ClinicHoursPanel` → `OpenStatus` + `HoursTiles` (client leaves) | `features/clinic-hours/components/` |
 | Services                                    | `ServicesHighlight` → `SplitSection` + `FeatureCard`             |                                     |
 | Stats (flag `stats`, **off**)               | `StatsBand` + `ProgressRing`                                     |                                     |
-| Featured doctors                            | `FeaturedDoctors` → `Carousel` + `DoctorCard`                    |                                     |
+| Our team (all staff)                        | `FeaturedDoctors` → `Carousel` + `DoctorCard`                    |                                     |
 | Patient resources                           | `ResourcesHighlight`                                             |                                     |
 | Testimonials (flag `testimonials`, **off**) | `TestimonialsSection` + `TestimonialCard`                        |                                     |
 | CTA band                                    | `CtaBand`                                                        | `components/sections/`              |

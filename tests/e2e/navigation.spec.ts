@@ -11,9 +11,17 @@ test.describe("navigation", () => {
 
   test("doctor card navigates to the profile", async ({ page }) => {
     await page.goto("/doctors");
-    await page.getByRole("link", { name: "Dr. Priya Sharma" }).click();
-    await expect(page).toHaveURL(/\/doctors\/priya-sharma$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dr. Priya Sharma");
+    await page.getByRole("link", { name: "Dr. Saima Tehsin" }).click();
+    await expect(page).toHaveURL(/\/doctors\/saima-tehsin$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Dr. Saima Tehsin");
+  });
+
+  test("non-physician staff have a profile without clinical sections", async ({ page }) => {
+    await page.goto("/doctors/bryttani-kendall");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bryttani Kendall");
+    await expect(page.getByText("Clinic Manager").first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Services" })).toHaveCount(0);
+    await expect(page.getByText("Accepting new patients")).toHaveCount(0);
   });
 
   test("unknown routes show the 404 page", async ({ page }) => {

@@ -14,6 +14,7 @@ import { contactConfig } from "@/config/contact";
 import { env } from "@/config/env";
 import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
+import { formatNameWithCredentials } from "@/lib/format";
 import type { Doctor, FaqCategory, GalleryImage, Service } from "@/types/content";
 
 const absolute = (path: string) => new URL(path, env.siteUrl).toString();
@@ -79,8 +80,8 @@ export function medicalClinicJsonLd(services: readonly Service[]): WithContext<M
 }
 
 /**
- * Structured data for a clinician: `Physician` for doctors, `Person` (with job title)
- * for nurse practitioners — schema.org has no nurse-practitioner type.
+ * Structured data for a team member: `Physician` for doctors, `Person` (with job title)
+ * for nurse practitioners and staff — schema.org has no nurse-practitioner type.
  * Unknown fields (languages, accepting patients) are omitted, never guessed.
  */
 export function providerJsonLd(
@@ -88,14 +89,14 @@ export function providerJsonLd(
   services: readonly Service[],
 ): WithContext<Physician> | WithContext<Person> {
   const common = {
-    name: `${doctor.name}, ${doctor.credentials}`,
+    name: formatNameWithCredentials(doctor),
     description: doctor.shortBio,
     url: absolute(routes.doctor(doctor.slug)),
     ...(doctor.languages.length > 0 && { knowsLanguage: [...doctor.languages] }),
     ...(doctor.photo && { image: absolute(doctor.photo.src) }),
   };
 
-  if (doctor.providerType === "nurse-practitioner") {
+  if (doctor.providerType !== "physician") {
     return {
       "@context": "https://schema.org",
       "@type": "Person",
@@ -110,8 +111,8 @@ export function providerJsonLd(
     "@type": "Physician",
     ...common,
     medicalSpecialty: specialties(services),
-    ...(doctor.acceptingNewPatients !== undefined && {
-      isAcceptingNewPatients: doctor.acceptingNewPatients,
+    ...((doctor.acceptingNewPatients === "yes" || doctor.acceptingNewPatients === "no") && {
+      isAcceptingNewPatients: doctor.acceptingNewPatients === "yes",
     }),
     parentOrganization: { "@id": ORG_ID() },
   };

@@ -49,10 +49,13 @@ export interface Service {
 /* ── Doctors ──────────────────────────────────────────────────────────────── */
 
 /** Drives structured data (Physician vs Person) and wording. */
-export type ProviderType = "physician" | "nurse-practitioner";
+/** `staff` = non-clinical team members (e.g. Clinic Manager). */
+export type ProviderType = "physician" | "nurse-practitioner" | "staff";
+
+export type AcceptingNewPatients = "yes" | "no" | "not-applicable";
 
 /**
- * A clinician profile (physicians and nurse practitioners).
+ * A team-member profile (physicians, nurse practitioners and clinic staff).
  * Optional fields are hidden in the UI when not supplied — never invent them.
  */
 export interface Doctor {
@@ -60,10 +63,10 @@ export interface Doctor {
   /** Display name; include "Dr." only for physicians. */
   name: string;
   providerType: ProviderType;
-  /** Post-nominal letters, e.g. "MD, CCFP" */
+  /** Post-nominal letters, e.g. "MD, CCFP"; empty for staff without credentials. */
   credentials: string;
   title: string;
-  /** Slugs of services this provider practises in. */
+  /** Slugs of services this provider practises in (empty for staff). */
   serviceSlugs: readonly string[];
   yearsOfExperience?: number;
   shortBio: string;
@@ -71,8 +74,8 @@ export interface Doctor {
   focusAreas: readonly string[];
   languages: readonly string[];
   education: readonly string[];
-  /** Omit when unknown — no badge is shown. */
-  acceptingNewPatients?: boolean;
+  /** Omit when unknown. "not-applicable" for staff. Only "yes" / "no" show a badge. */
+  acceptingNewPatients?: AcceptingNewPatients;
   photo?: ImageAsset;
   featured: boolean;
   order: number;

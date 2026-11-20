@@ -27,7 +27,12 @@ export function formatAddress(address: PostalAddress): string {
   return `${address.street}, ${address.city}, ${address.regionCode} ${address.postalCode}, ${address.country}`;
 }
 
-/** Initials for monogram avatars: "Dr. Priya Sharma" → "PS" */
+/** "Dr. Saima Tehsin, MD, CCFP" — or just the name when there are no credentials. */
+export function formatNameWithCredentials(person: { name: string; credentials: string }): string {
+  return person.credentials ? `${person.name}, ${person.credentials}` : person.name;
+}
+
+/** Initials for monogram avatars: "Dr. Basma Salman" → "BS" */
 export function getInitials(name: string): string {
   return name
     .replace(/^Dr\.?\s+/i, "")

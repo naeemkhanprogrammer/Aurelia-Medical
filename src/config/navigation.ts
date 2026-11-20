@@ -7,7 +7,7 @@ const visible = (items: readonly NavItem[]) => items.filter((item) => isRouteVis
 export const mainNav: readonly NavItem[] = visible([
   { label: "Home", href: routes.home },
   { label: "About Us", href: routes.about },
-  { label: "Doctors", href: routes.doctors, matchNested: true },
+  { label: "Our Team", href: routes.doctors, matchNested: true },
   { label: "Services", href: routes.services, matchNested: true },
   { label: "Gallery", href: routes.gallery },
   { label: "Insurance", href: routes.insurance },
@@ -29,7 +29,7 @@ export const footerNav: readonly NavGroup[] = (
       title: "Quick Links",
       items: [
         { label: "About Us", href: routes.about },
-        { label: "Our Doctors", href: routes.doctors },
+        { label: "Our Team", href: routes.doctors },
         { label: "Services", href: routes.services },
         { label: "Referrals", href: routes.referrals },
         { label: "Patient Resources", href: routes.patientResources },

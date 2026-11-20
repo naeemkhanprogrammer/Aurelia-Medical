@@ -87,9 +87,9 @@ export const aboutPageContent = {
     ],
   },
   team: {
-    eyebrow: "Our Physicians",
+    eyebrow: "Our Team",
     title: "Meet the team",
-    description: "Experienced family physicians and specialists committed to your health.",
-    cta: { label: "View all doctors", href: routes.doctors },
+    description: "Physicians, a nurse practitioner and the clinic team committed to your health.",
+    cta: { label: "View our team", href: routes.doctors },
   },
 } as const;

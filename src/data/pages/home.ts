@@ -9,7 +9,7 @@ export const homeContent: HomeContent = {
     description:
       "Premium, evidence-based, patient-centred care for you and your family in Red Deer, Alberta.",
     primaryCtaLabel: "Book Appointment",
-    secondaryCta: { label: "Find a Doctor", href: routes.doctors },
+    secondaryCta: { label: "Meet our team", href: routes.doctors },
     trustPoints: [
       { icon: "users", label: "Multidisciplinary team" },
       { icon: "hand-heart", label: "Comprehensive care" },
@@ -75,10 +75,10 @@ export const homeContent: HomeContent = {
     ],
   },
   doctors: {
-    eyebrow: "Our Physicians",
-    title: "Meet our specialists",
-    description: "A team of dedicated professionals committed to your health.",
-    cta: { label: "View all doctors", href: routes.doctors },
+    eyebrow: "Our Team",
+    title: "Meet our team",
+    description: "Physicians, a nurse practitioner and the clinic team committed to your health.",
+    cta: { label: "View our team", href: routes.doctors },
   },
   resources: {
     eyebrow: "Patient Resources",

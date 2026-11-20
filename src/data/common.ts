@@ -14,7 +14,6 @@ export const uiStrings = {
   closeMenu: "Close menu",
   homeLinkLabel: `${siteConfig.name} — home`,
   bookAppointment: "Book Appointment",
-  findDoctor: "Find a Doctor",
   learnMore: "Learn more",
   viewProfile: "View profile",
   viewAll: "View all",

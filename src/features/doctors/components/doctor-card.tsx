@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { routes } from "@/config/routes";
 import { uiStrings } from "@/data/common";
+import { doctorsPageContent } from "@/data/pages/doctors";
 import { cn } from "@/lib/cn";
 import type { Doctor } from "@/types/content";
 
@@ -13,6 +14,8 @@ export interface DoctorCardProps {
   headingLevel?: "h3" | "h2";
   className?: string;
 }
+
+const { display } = doctorsPageContent;
 
 export function DoctorCard({ doctor, headingLevel: Heading = "h3", className }: DoctorCardProps) {
   return (
@@ -38,13 +41,15 @@ export function DoctorCard({ doctor, headingLevel: Heading = "h3", className }: 
           </Link>
         </Heading>
         <p className="mt-1 text-sm font-semibold text-accent-ink">{doctor.title}</p>
-        <p className="mt-3 text-xs text-muted-foreground">{doctor.credentials}</p>
-        {doctor.yearsOfExperience !== undefined && (
+        {doctor.credentials && (
+          <p className="mt-3 text-xs text-muted-foreground">{doctor.credentials}</p>
+        )}
+        {display.yearsOfExperience && doctor.yearsOfExperience !== undefined && (
           <p className="mt-1 text-xs text-muted-foreground">
             {uiStrings.yearsExperience(doctor.yearsOfExperience)}
           </p>
         )}
-        {doctor.acceptingNewPatients && (
+        {doctor.acceptingNewPatients === "yes" && (
           <Badge variant="success" className="mt-4 w-fit whitespace-nowrap">
             {uiStrings.acceptingPatients}
           </Badge>

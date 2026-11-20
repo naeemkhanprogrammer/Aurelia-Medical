@@ -12,7 +12,7 @@
 | Mission & vision   | two plain cards                                      |
 | Values (4)         | `InfoCard` grid (2 × 2)                              |
 | Approach (3 steps) | `StepList`                                           |
-| Meet the team      | `FeaturedDoctors` (reused from home)                 |
+| Meet the team      | `FeaturedDoctors` (reused; all staff)                |
 | CTA                | `CtaBand`                                            |
 
 ## Data

@@ -24,7 +24,11 @@ import { DoctorAvatar } from "@/features/doctors/components/doctor-avatar";
 import { getServicesBySlugs } from "@/features/services/api";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { breadcrumbJsonLd, providerJsonLd } from "@/lib/seo/json-ld";
+import { formatNameWithCredentials } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo/metadata";
+
+const asideHeading =
+  "font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase";
 
 /** Unknown slugs 404 instead of rendering on demand. */
 export const dynamicParams = false;
@@ -41,7 +45,7 @@ export async function generateMetadata({
   const doctor = await getDoctorBySlug(slug);
   if (!doctor) return {};
   return buildMetadata({
-    title: `${doctor.name}, ${doctor.credentials} — ${doctor.title}`,
+    title: `${formatNameWithCredentials(doctor)} — ${doctor.title}`,
     description: doctor.shortBio,
     path: routes.doctor(doctor.slug),
     image: doctor.photo && { src: doctor.photo.src, alt: doctor.photo.alt },
@@ -54,7 +58,7 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
   if (!doctor) notFound();
 
   const services = await getServicesBySlugs(doctor.serviceSlugs);
-  const t = doctorsPageContent.profile;
+  const t = { ...doctorsPageContent.profile, display: doctorsPageContent.display };
   const needsReferral = services.some((service) => service.referralRequired);
   const breadcrumbs = buildBreadcrumbs(
     { name: doctorsPageContent.seo.title, path: routes.doctors },
@@ -76,16 +80,15 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
           />
         }
       >
-        <Badge variant="inverse">{doctor.credentials}</Badge>
-        {doctor.yearsOfExperience !== undefined && (
+        {doctor.credentials && <Badge variant="inverse">{doctor.credentials}</Badge>}
+        {t.display.yearsOfExperience && doctor.yearsOfExperience !== undefined && (
           <Badge variant="inverse">{uiStrings.yearsExperience(doctor.yearsOfExperience)}</Badge>
         )}
-        {doctor.acceptingNewPatients !== undefined && (
-          <Badge variant="inverse">
-            {doctor.acceptingNewPatients
-              ? uiStrings.acceptingPatients
-              : uiStrings.notAcceptingPatients}
-          </Badge>
+        {doctor.acceptingNewPatients === "yes" && (
+          <Badge variant="inverse">{uiStrings.acceptingPatients}</Badge>
+        )}
+        {doctor.acceptingNewPatients === "no" && (
+          <Badge variant="inverse">{uiStrings.notAcceptingPatients}</Badge>
         )}
       </PageHero>
 
@@ -108,7 +111,7 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
               </section>
             )}
 
-            {doctor.education.length > 0 && (
+            {t.display.education && doctor.education.length > 0 && (
               <section aria-labelledby="education-heading">
                 <h2 id="education-heading" className="text-h3">
                   {t.educationTitle}
@@ -129,32 +132,34 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
           </div>
 
           <aside className="flex flex-col gap-6">
-            <Card>
-              <h2 className="font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">
-                {t.servicesTitle}
-              </h2>
-              <ul className="mt-3 flex flex-col gap-2">
-                {services.map((service) => (
-                  <li key={service.slug}>
-                    <Link
-                      href={routes.service(service.slug)}
-                      className="inline-flex items-center gap-2 font-semibold text-heading underline-offset-4 hover:underline"
-                    >
-                      <Icon name={service.icon} className="size-5 text-accent-ink" />
-                      {service.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              {doctor.languages.length > 0 && (
-                <>
-                  <h2 className="mt-6 font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">
-                    {t.languagesTitle}
-                  </h2>
-                  <p className="mt-2">{doctor.languages.join(", ")}</p>
-                </>
-              )}
-            </Card>
+            {(services.length > 0 || doctor.languages.length > 0) && (
+              <Card className="flex flex-col gap-6">
+                {services.length > 0 && (
+                  <div>
+                    <h2 className={asideHeading}>{t.servicesTitle}</h2>
+                    <ul className="mt-3 flex flex-col gap-2">
+                      {services.map((service) => (
+                        <li key={service.slug}>
+                          <Link
+                            href={routes.service(service.slug)}
+                            className="inline-flex items-center gap-2 font-semibold text-heading underline-offset-4 hover:underline"
+                          >
+                            <Icon name={service.icon} className="size-5 text-accent-ink" />
+                            {service.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {doctor.languages.length > 0 && (
+                  <div>
+                    <h2 className={asideHeading}>{t.languagesTitle}</h2>
+                    <p className="mt-2">{doctor.languages.join(", ")}</p>
+                  </div>
+                )}
+              </Card>
+            )}
 
             <Card variant="inverse" padding="lg">
               <h2 className="text-h3 text-inverse-foreground">{t.bookTitle}</h2>
