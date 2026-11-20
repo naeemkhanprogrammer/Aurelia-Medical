@@ -1,8 +1,8 @@
 import type { NavGroup, NavItem, SocialLink } from "@/types/navigation";
 
-import { isRouteVisible, routes } from "./routes";
+import { isRouteListed, routes } from "./routes";
 
-const visible = (items: readonly NavItem[]) => items.filter((item) => isRouteVisible(item.href));
+const visible = (items: readonly NavItem[]) => items.filter((item) => isRouteListed(item.href));
 
 export const mainNav: readonly NavItem[] = visible([
   { label: "Home", href: routes.home },

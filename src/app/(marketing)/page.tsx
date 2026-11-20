@@ -4,7 +4,7 @@ import { Container } from "@/components/layout/container";
 import { CtaBand } from "@/components/sections/cta-band";
 import { JsonLd } from "@/components/shared/json-ld";
 import { features } from "@/config/features";
-import { isRouteVisible, routes } from "@/config/routes";
+import { isRouteListed, routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 import { homeContent } from "@/data/pages/home";
 import { testimonials } from "@/data/testimonials";
@@ -48,7 +48,7 @@ export default async function HomePage() {
       <FeaturedDoctors intro={content.doctors} doctors={doctors} />
       <ResourcesHighlight
         intro={content.resources}
-        items={content.resources.items.filter((item) => isRouteVisible(item.link.href))}
+        items={content.resources.items.filter((item) => isRouteListed(item.link.href))}
       />
       {features.testimonials && (
         <TestimonialsSection intro={content.testimonials} testimonials={testimonials} />

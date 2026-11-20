@@ -2,7 +2,7 @@
 
 **Routes:** `/referrals`, `/new-patients`, `/telemedicine`, `/community-programs`
 
-> 🙈 `/referrals` and `/community-programs` are **hidden** (404) per client feedback, 20 Nov 2026 — see `hiddenRoutes` in docs/05-routing.md.
+> `/community-programs` is **hidden** (404); `/referrals` is **unlisted** — live and `noindex`, but linked from nowhere (client feedback, 20 Nov 2026). See docs/05-routing.md § Hidden routes. Its copy still describes Respirology / Child Psychiatry referrals and needs updating before it is re-published.
 > **Purpose:** ship the essentials now (what it is + the action patients/providers need), with full content later.
 
 ## Template

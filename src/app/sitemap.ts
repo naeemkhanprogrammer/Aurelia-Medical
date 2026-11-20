@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { env } from "@/config/env";
-import { isRouteVisible, routes } from "@/config/routes";
+import { isRouteListed, routes } from "@/config/routes";
 import {
   communityProgramsPageContent,
   newPatientsPageContent,
@@ -51,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...[...STATIC_PAGES, ...published]
-      .filter((page) => isRouteVisible(page.path))
+      .filter((page) => isRouteListed(page.path))
       .map((page) => ({
         url: url(page.path),
         priority: page.priority,

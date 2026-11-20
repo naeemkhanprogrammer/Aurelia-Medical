@@ -35,7 +35,7 @@ Section headings labelled; `BreadcrumbList` JSON-LD; title `<Service> in Red Dee
 
 ## Redirects
 
-`booking` with `service=<slug>`; the referral-info link to `/referrals` only shows while that route is visible (currently hidden).
+`booking` with `service=<slug>`; the referral-info link to `/referrals` only shows while that route is listed (currently unlisted).
 
 ## Content (client feedback, 20 Nov 2026)
 

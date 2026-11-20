@@ -6,7 +6,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { FeatureCard } from "@/components/shared/feature-card";
 import { JsonLd } from "@/components/shared/json-ld";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { isRouteVisible, routes } from "@/config/routes";
+import { isRouteListed, routes } from "@/config/routes";
 import { patientResourcesPageContent as content } from "@/data/pages/patient-resources";
 import { getExternalResources, getResourceDocuments } from "@/features/resources/api";
 import { DocumentList } from "@/features/resources/components/document-list";
@@ -33,7 +33,7 @@ export default async function PatientResourcesPage() {
           </h2>
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
             {content.quickLinks.items
-              .filter((item) => isRouteVisible(item.link.href))
+              .filter((item) => isRouteListed(item.link.href))
               .map((item) => (
                 <li key={item.title}>
                   <FeatureCard

@@ -7,12 +7,13 @@ const PAGES = [
   "/insurance",
   "/patient-resources",
   "/privacy-policy",
+  "/referrals",
   "/new-patients",
   "/telemedicine",
 ];
 
 /** Switched off via `hiddenRoutes` (client feedback, 20 Nov 2026). */
-const HIDDEN_PAGES = ["/careers", "/referrals", "/community-programs"];
+const HIDDEN_PAGES = ["/careers", "/community-programs"];
 
 for (const path of PAGES) {
   test(`${path} renders with a single h1 and no console errors`, async ({ page }) => {
@@ -35,6 +36,15 @@ for (const path of HIDDEN_PAGES) {
     expect(response?.status()).toBe(404);
   });
 }
+
+test("referrals page is live but unlisted (noindex, no links to it)", async ({ page }) => {
+  await page.goto("/referrals");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  for (const path of ["/", "/patient-resources", "/services/internal-medicine"]) {
+    await page.goto(path);
+    await expect(page.locator('a[href="/referrals"]')).toHaveCount(0);
+  }
+});
 
 test("progressive pages are noindex until published", async ({ page }) => {
   await page.goto("/new-patients");

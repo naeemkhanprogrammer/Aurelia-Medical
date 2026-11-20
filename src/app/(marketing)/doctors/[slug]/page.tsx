@@ -16,7 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
-import { isRouteVisible, routes } from "@/config/routes";
+import { isRouteListed, routes } from "@/config/routes";
 import { uiStrings } from "@/data/common";
 import { doctorsPageContent } from "@/data/pages/doctors";
 import { getDoctorBySlug, getDoctorSlugs } from "@/features/doctors/api";
@@ -173,7 +173,7 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
                   <Info aria-hidden className="size-4 shrink-0 text-accent" />
                   <span>
                     {t.referralNote}
-                    {isRouteVisible(t.referralHref) && (
+                    {isRouteListed(t.referralHref) && (
                       <>
                         {" "}
                         <Link

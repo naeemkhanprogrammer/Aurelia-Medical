@@ -12,7 +12,8 @@
 | `/about` `/insurance` `/patient-resources` `/contact` `/faqs` `/privacy-policy` | Phase 1 pages                                 | ✅                            |
 | `/careers`                                                                      | Careers                                       | 🙈 hidden (404)               |
 | `/new-patients` `/telemedicine`                                                 | Progressive pages (noindex until `published`) | ✅                            |
-| `/referrals` `/community-programs`                                              | Progressive pages                             | 🙈 hidden (404)               |
+| `/referrals`                                                                    | Progressive page                              | 🔕 unlisted (live, noindex)   |
+| `/community-programs`                                                           | Progressive page                              | 🙈 hidden (404)               |
 | Blog / News                                                                     | —                                             | Future phase (not scaffolded) |
 
 ## Layouts
@@ -39,10 +40,14 @@ Every page exports `metadata` / `generateMetadata` built with `buildMetadata()` 
 
 ## Hidden routes
 
-`hiddenRoutes` in `src/config/routes.ts` switches whole pages off (client feedback, 20 Nov 2026: Careers, Referrals, Community Programs). A hidden route:
+`hiddenRoutes` in `src/config/routes.ts` switches whole pages off (client feedback, 20 Nov 2026: Careers, Community Programs). A hidden route:
 
 - returns the 404 page (`notFound()` at the top of the page, so Next adds `noindex`),
 - is filtered out of every nav list (`config/navigation.ts`), content card lists that link to it, and the sitemap,
 - hides in-page links to it (e.g. the "referral information" link on service / doctor pages).
 
 Re-enable a page by removing it from `hiddenRoutes` — no component changes. Check with `isRouteVisible(href)`.
+
+### Unlisted routes
+
+`unlistedRoutes` keeps a page **live** (200, `noindex` while its content is unpublished) but removes every way to reach it from the site: nav, footer, content cards, in-page links and the sitemap. Used for **Referrals** (client: keep it unpublished so it can be re-enabled later). Links use `isRouteListed(href)` (= visible and not unlisted); pages use `isRouteVisible` for the 404 check. To publish Referrals: remove it from `unlistedRoutes`, set `published: true`, and add it back to the nav lists.

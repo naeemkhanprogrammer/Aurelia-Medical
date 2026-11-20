@@ -18,7 +18,7 @@ import { StepList } from "@/components/shared/step-list";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
-import { isRouteVisible, routes } from "@/config/routes";
+import { isRouteListed, routes } from "@/config/routes";
 import { uiStrings } from "@/data/common";
 import { homeContent } from "@/data/pages/home";
 import { servicesPageContent } from "@/data/pages/services";
@@ -137,7 +137,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
                   className={cn(buttonVariants({ variant: "outline-inverse" }), "w-full")}
                 />
               </div>
-              {service.referralRequired && isRouteVisible(t.referralHref) && (
+              {service.referralRequired && isRouteListed(t.referralHref) && (
                 <Link
                   href={t.referralHref}
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-soft underline-offset-4 hover:underline"
