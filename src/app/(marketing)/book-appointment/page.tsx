@@ -33,7 +33,7 @@ export default async function BookAppointmentPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs}>
+      <PageHero intro={content.hero}>
         <BookingLink variant="accent" label={content.continueLabel} />
       </PageHero>
 

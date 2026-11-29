@@ -24,7 +24,7 @@ export default async function PatientResourcesPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs} />
+      <PageHero intro={content.hero} />
 
       <Section aria-labelledby="quick-links-heading" spacing="sm">
         <Container>

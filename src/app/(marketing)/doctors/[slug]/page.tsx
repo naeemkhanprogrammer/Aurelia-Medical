@@ -68,8 +68,7 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
     <>
       <JsonLd data={[providerJsonLd(doctor, services), breadcrumbJsonLd(breadcrumbs)]} />
       <PageHero
-        breadcrumbs={breadcrumbs}
-        intro={{ eyebrow: doctor.title, title: doctor.name, description: doctor.shortBio }}
+        intro={{ title: doctor.name, description: doctor.shortBio }}
         aside={
           <DoctorAvatar
             doctor={doctor}
@@ -79,6 +78,7 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
           />
         }
       >
+        <Badge variant="accent">{doctor.title}</Badge>
         {doctor.credentials && <Badge variant="inverse">{doctor.credentials}</Badge>}
         {t.display.yearsOfExperience && doctor.yearsOfExperience !== undefined && (
           <Badge variant="inverse">{uiStrings.yearsExperience(doctor.yearsOfExperience)}</Badge>

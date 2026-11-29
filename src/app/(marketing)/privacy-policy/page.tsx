@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs} />
+      <PageHero intro={content.hero} />
       <LegalDocument
         sections={content.sections}
         tocLabel={content.tocLabel}

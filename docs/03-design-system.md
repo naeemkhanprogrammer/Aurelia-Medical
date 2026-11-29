@@ -77,9 +77,11 @@ Weights (`font-normal/medium/semibold/bold`) and line-heights (`leading-none/tig
 | Accordion                              | `ui/accordion.tsx` | native `<details>`, optional exclusive group                                                |
 | Icon                                   | `ui/icon.tsx`      | name-based registry (`constants/icons.ts`)                                                  |
 
-Shared: `Logo`/`LogoMark` (placeholder), `ExternalLink`, `BookingLink`, `PhoneLink`, `SectionHeading`, `FeatureCard`, `Carousel`, `Reveal`, `ProgressRing`, `Breadcrumbs`, `StepList`, `CheckList`, `EmergencyNotice`, `ProseBlock`, `JsonLd`.
+Shared: `Logo`/`LogoMark` (placeholder), `ExternalLink`, `BookingLink`, `PhoneLink`, `SectionHeading`, `FeatureCard`, `Carousel`, `Reveal`, `ProgressRing`, `StepList`, `CheckList`, `EmergencyNotice`, `ProseBlock`, `JsonLd`.
 Also: `CtaButton` (renders a content-defined `CtaLink`), `InfoCard`.
 Sections: `PageHero`, `SplitSection`, `CtaBand`, `ProgressivePage`, `LegalDocument`.
+
+**Inner-page hero (`PageHero`)** — one shared design for every inner page: navy panel with **title (`text-h1`) + paragraph (`text-lead`) only**. No visual breadcrumb and no eyebrow (client feedback round 2); `intro.eyebrow` in page data is ignored here. Optional `children` (CTA buttons / badges) and `aside` (e.g. doctor avatar). On a team profile the role (e.g. "Family Physician") moves into the badge row.
 
 ## Buttons — one standard size
 

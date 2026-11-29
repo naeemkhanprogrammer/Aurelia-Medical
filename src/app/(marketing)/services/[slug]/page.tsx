@@ -67,7 +67,6 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <PageHero
-        breadcrumbs={breadcrumbs}
         intro={{
           eyebrow: servicesPageContent.hero.eyebrow,
           title: service.name,

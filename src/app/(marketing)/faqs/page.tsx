@@ -24,7 +24,7 @@ export default async function FaqsPage() {
   return (
     <>
       <JsonLd data={[faqPageJsonLd(categories), breadcrumbJsonLd(breadcrumbs)]} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs} />
+      <PageHero intro={content.hero} />
       <Section>
         <Container className="grid gap-12 lg:grid-cols-[16rem_1fr]">
           <nav aria-label={content.jumpToLabel} className="lg:sticky lg:top-28 lg:self-start">

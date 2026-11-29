@@ -26,7 +26,7 @@ export default function InsurancePage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs} />
+      <PageHero intro={content.hero} />
 
       <Section aria-labelledby="covered-heading">
         <Container className="grid gap-10 lg:grid-cols-[1fr_24rem] lg:items-start">

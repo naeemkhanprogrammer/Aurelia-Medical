@@ -30,7 +30,7 @@ export default async function CareersPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs}>
+      <PageHero intro={content.hero}>
         <a href="#openings" className={buttonVariants({ variant: "accent" })}>
           {content.openings.title}
           <ArrowDown aria-hidden />

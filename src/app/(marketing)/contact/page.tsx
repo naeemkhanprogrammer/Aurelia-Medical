@@ -60,7 +60,7 @@ export default function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs} />
+      <PageHero intro={content.hero} />
 
       <Section>
         {/* Source order (methods → hours → map) is the mobile order; on desktop the aside spans both rows. */}

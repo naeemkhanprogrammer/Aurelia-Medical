@@ -1,23 +1,26 @@
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/layout/container";
-import { Breadcrumbs, type BreadcrumbItem } from "@/components/shared/breadcrumbs";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { LogoMark } from "@/components/shared/logo";
 import { cn } from "@/lib/cn";
 import type { SectionIntro } from "@/types/common";
 
 export interface PageHeroProps {
+  /** Only `title`, `highlight` and `description` are shown (no eyebrow, by design). */
   intro: Omit<SectionIntro, "cta">;
-  breadcrumbs: readonly BreadcrumbItem[];
   children?: ReactNode;
   /** Optional right-hand visual (e.g. doctor avatar). */
   aside?: ReactNode;
   className?: string;
 }
 
-/** Hero banner for inner pages — navy panel with breadcrumbs and the page H1. */
-export function PageHero({ intro, breadcrumbs, children, aside, className }: PageHeroProps) {
+/**
+ * Hero banner for every inner page — navy panel with the page H1 + paragraph only (no breadcrumb
+ * or eyebrow; breadcrumbs stay in JSON-LD). See docs/03-design-system.md.
+ */
+export function PageHero({ intro, children, aside, className }: PageHeroProps) {
+  const { title, highlight, description } = intro;
   return (
     <div className={cn("pt-4 sm:pt-6", className)}>
       <Container>
@@ -25,8 +28,12 @@ export function PageHero({ intro, breadcrumbs, children, aside, className }: Pag
           <LogoMark className="pointer-events-none absolute -right-16 -bottom-24 -z-10 size-96 opacity-[0.07]" />
           <div className={cn("grid items-center gap-10", aside && "lg:grid-cols-[1fr_auto]")}>
             <div>
-              <Breadcrumbs items={breadcrumbs} tone="inverse" className="mb-8" />
-              <SectionHeading intro={intro} as="h1" size="h1" tone="inverse" />
+              <SectionHeading
+                intro={{ title, highlight, description }}
+                as="h1"
+                size="h1"
+                tone="inverse"
+              />
               {children && <div className="mt-8 flex flex-wrap gap-3">{children}</div>}
             </div>
             {aside}

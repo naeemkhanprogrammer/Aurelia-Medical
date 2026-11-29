@@ -24,7 +24,7 @@ export default async function ServicesPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs} />
+      <PageHero intro={content.hero} />
       <Section aria-label={content.seo.title}>
         <Container>
           <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">

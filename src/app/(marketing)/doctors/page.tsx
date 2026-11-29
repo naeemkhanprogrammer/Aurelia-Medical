@@ -29,7 +29,7 @@ export default async function DoctorsPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs} />
+      <PageHero intro={content.hero} />
       <Section aria-label={content.seo.title}>
         <Container>
           <DoctorDirectory doctors={doctors} specialties={specialties} />

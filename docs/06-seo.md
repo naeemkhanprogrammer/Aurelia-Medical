@@ -10,7 +10,7 @@
   - Home: `MedicalClinic` (address, geo, hours, specialties, services, `@id` anchor).
   - Doctor profile: `Physician` (+ `parentOrganization` → clinic `@id`), `BreadcrumbList`.
   - FAQs: `FAQPage`.
-  - All inner pages: `BreadcrumbList` (built with `lib/breadcrumbs.ts` so visual + structured breadcrumbs match).
+  - All inner pages: `BreadcrumbList` JSON-LD (built with `lib/breadcrumbs.ts`). Breadcrumbs are **not shown visually** any more (client feedback round 2) — search engines still get the trail.
   - Specialties use schema.org's `MedicalSpecialty` enumeration (`service.schemaSpecialties`).
 - **Semantics:** one `h1` per page, logical heading order, landmarks, descriptive link text.
 - **Local SEO TODO:** confirm Google Business Profile, NAP consistency (name/address/phone identical to `config/contact.ts`), add OG image once branding is final.

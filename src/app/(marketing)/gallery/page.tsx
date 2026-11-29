@@ -25,7 +25,7 @@ export default async function GalleryPage() {
       <JsonLd
         data={[imageGalleryJsonLd(content.seo.title, images), breadcrumbJsonLd(breadcrumbs)]}
       />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs} />
+      <PageHero intro={content.hero} />
       <Section aria-label={content.seo.title}>
         <Container>
           <GalleryBrowser images={images} categories={categories} />

@@ -30,7 +30,7 @@ export default async function AboutPage() {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs} />
+      <PageHero intro={content.hero} />
 
       {/* Story */}
       <Section aria-labelledby="story-heading">

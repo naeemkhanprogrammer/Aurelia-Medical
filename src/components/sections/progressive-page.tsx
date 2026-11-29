@@ -2,7 +2,6 @@ import { Info, Sparkles } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { Section } from "@/components/layout/section";
-import { type BreadcrumbItem } from "@/components/shared/breadcrumbs";
 import { CtaButton } from "@/components/shared/cta-button";
 import { EmergencyNotice } from "@/components/shared/emergency-notice";
 import { InfoCard } from "@/components/shared/info-card";
@@ -16,7 +15,8 @@ import { PageHero } from "./page-hero";
 
 export interface ProgressivePageProps {
   content: ProgressivePageContent;
-  breadcrumbs: readonly BreadcrumbItem[];
+  /** Used for BreadcrumbList JSON-LD only (not shown). */
+  breadcrumbs: readonly { name: string; path: string }[];
 }
 
 /**
@@ -29,7 +29,7 @@ export function ProgressivePage({ content, breadcrumbs }: ProgressivePageProps) 
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
-      <PageHero intro={content.hero} breadcrumbs={breadcrumbs}>
+      <PageHero intro={content.hero}>
         {primary && <CtaButton cta={primary} variant="accent" />}
         {secondary.map((cta) => (
           <CtaButton key={cta.label} cta={cta} variant="outline-inverse" />
