@@ -35,7 +35,7 @@ Build trust & credibility · strong local SEO · showcase doctors & services · 
 
 ## Placeholder inventory (replace before launch)
 
-Full status of the 20 Nov 2026 client feedback (done / pending / blockers): [11-client-feedback-2026-11-20.md](11-client-feedback-2026-11-20.md).
+Full status of the 20 Nov 2026 client feedback (done / pending / blockers): [11-client-feedback-2026-11-20.md](11-client-feedback-2026-11-20.md). Round 2 (design system, logo, heroes, hours, scroll): [12-client-feedback-round-2.md](12-client-feedback-round-2.md).
 
 | Item                                                                          | Location                                                                               |
 | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |

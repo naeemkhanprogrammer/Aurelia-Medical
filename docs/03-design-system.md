@@ -55,6 +55,8 @@ Multiple themes later: add `[data-theme="x"] { --brand-primary: …; }` overridi
 | `text-micro`    | Tiny pill labels ("Today")                                |
 | `text-monogram` | Avatar initials                                           |
 
+`tests/e2e/design-system.spec.ts` fails if any visible text on a page uses a size outside this scale, or a standard button deviates from the button tokens.
+
 Weights (`font-normal/medium/semibold/bold`) and line-heights (`leading-none/tight/snug/normal/relaxed`) map to `--type-weight-*` / `--type-leading-*` tokens. Base styles give h1–h4 and `<body>` their scale sizes even without a class. Highlight words render in italic accent (`<HighlightedText>`).
 
 ## Spacing, radii, elevation, layout
