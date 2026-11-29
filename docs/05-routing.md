@@ -51,3 +51,7 @@ Re-enable a page by removing it from `hiddenRoutes` — no component changes. Ch
 ### Unlisted routes
 
 `unlistedRoutes` keeps a page **live** (200, `noindex` while its content is unpublished) but removes every way to reach it from the site: nav, footer, content cards, in-page links and the sitemap. Used for **Referrals** (client: keep it unpublished so it can be re-enabled later). Links use `isRouteListed(href)` (= visible and not unlisted); pages use `isRouteVisible` for the 404 check. To publish Referrals: remove it from `unlistedRoutes`, set `published: true`, and add it back to the nav lists.
+
+## Scroll position on navigation
+
+Every route change opens the new page **at the top** (hero + navbar visible). `globals.css` sets `scroll-behavior: smooth` (for in-page `#anchor` links), and since Next 16 the router no longer disables it during navigation: the reset to the top was animated and could stop mid-page (reported by the client: About → Home landed on the clinic-hours card). Fix: `<html data-scroll-behavior="smooth">` in `app/layout.tsx` — Next then switches to instant scrolling for route transitions only (see `node_modules/next/dist/docs/01-app/02-guides/upgrading/version-16.md`). Covered by e2e tests (`navigation.spec.ts` § scroll position), including under the mobile menu.

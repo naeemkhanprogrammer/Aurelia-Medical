@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={siteConfig.language} className={fontVariables}>
+    <html lang={siteConfig.language} className={fontVariables} data-scroll-behavior="smooth">
       <head>
         {/* Without JS, scroll-reveal content must still be visible. */}
         <noscript>
