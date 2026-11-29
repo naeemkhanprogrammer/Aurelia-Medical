@@ -57,3 +57,10 @@ Absolute title with location keywords; `MedicalClinic` JSON-LD.
 ## Content (client feedback, 20 Nov 2026)
 
 Hero headline "Compassionate care for every stage of life" (highlight "every stage"); hero description unchanged; trust points: Multidisciplinary team · Comprehensive care · Conveniently local. Hero badges no longer name hidden services.
+
+## Hero layout (client feedback round 2, Nov 2026)
+
+- Headline sits on **two lines** on desktop (`titleLines`, `text-display`; each line stays on one line from `lg`, the text column is wider than the visual).
+- Sub-paragraph uses `text-body` (smaller than the lead used before).
+- Right-hand graphic = the vector `LogoMark` of the new logo inside the rings.
+- **Mobile:** the graphic and its info badges are hidden below `sm` and the headline also fits on two lines (`--type-display` minimum), so the hero is much shorter and more content shows on the first screen.

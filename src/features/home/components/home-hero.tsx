@@ -13,12 +13,12 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
   return (
     <section aria-labelledby="hero-heading" className="pt-4 sm:pt-6">
       <Container>
-        <div className="relative isolate overflow-hidden rounded-2xl bg-inverse-glow px-6 pt-12 pb-24 sm:px-12 sm:pt-16 lg:px-16 lg:pt-20 lg:pb-32">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+        <div className="relative isolate overflow-hidden rounded-2xl bg-inverse-glow px-6 pt-10 pb-24 sm:px-12 sm:pt-16 lg:px-16 lg:pt-20 lg:pb-32">
+          <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-[1.5fr_1fr]">
             <div>
               <h1 id="hero-heading" className="text-display text-inverse-foreground">
                 {hero.titleLines.map((line) => (
-                  <span key={line} className="block">
+                  <span key={line} className="block lg:whitespace-nowrap">
                     <HighlightedText
                       text={line}
                       highlight={hero.highlight}
@@ -27,7 +27,7 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
                   </span>
                 ))}
               </h1>
-              <p className="mt-6 max-w-lg text-lead text-inverse-muted">{hero.description}</p>
+              <p className="mt-6 max-w-lg text-body text-inverse-muted">{hero.description}</p>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <BookingLink variant="accent" label={hero.primaryCtaLabel} />

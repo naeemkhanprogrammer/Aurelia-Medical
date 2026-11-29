@@ -28,16 +28,19 @@ export function HeroVisual({ hero }: { hero: HeroContent }) {
   const [first, second] = hero.visualBadges;
 
   return (
-    <div aria-hidden className="relative mx-auto aspect-square w-full max-w-md">
+    <div
+      aria-hidden
+      className="relative mx-auto hidden aspect-square w-full max-w-sm sm:block lg:max-w-md"
+    >
       <div className="absolute inset-0 rounded-full border border-inverse-border" />
       <div className="absolute inset-[11%] rounded-full border border-inverse-border" />
       <div className="absolute inset-[22%] rounded-full border border-accent/30 bg-inverse-raised/40" />
-      <div className="absolute inset-[30%] grid place-items-center">
+      <div className="absolute inset-[26%] grid place-items-center">
         <LogoMark className="size-full drop-shadow-[0_0_40px_color-mix(in_srgb,var(--brand-accent)_35%,transparent)]" />
       </div>
 
       {first && (
-        <div className="absolute top-[8%] -left-2 flex max-w-[15rem] items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:-left-6">
+        <div className="absolute top-[8%] -left-2 hidden max-w-[15rem] items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:-left-6 sm:flex">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
             <Icon name={first.icon} className="size-5" />
           </span>
@@ -50,7 +53,7 @@ export function HeroVisual({ hero }: { hero: HeroContent }) {
         </div>
       )}
       {second && (
-        <div className="absolute -right-2 bottom-[10%] flex max-w-[16rem] items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:-right-6">
+        <div className="absolute -right-2 bottom-[10%] hidden max-w-[16rem] items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:-right-6 sm:flex">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-foreground">
             <Icon name={second.icon} className="size-5" />
           </span>
