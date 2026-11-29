@@ -4,15 +4,15 @@ import { siteConfig } from "./site";
 
 /**
  * Brand assets. Swap a file here and every usage (header, footer, mobile menu) updates.
- * ⚠️ INTERIM: horizontal logo cropped from the client's brand-guidelines board (navy background,
- * medium resolution). Replace with the real transparent SVG/PNG + favicon package when supplied.
+ * Logo: the client's primary logo JPEG (26 Nov 2026). ⚠️ Navy background, no transparency —
+ * replace with the real horizontal SVG / transparent PNG + favicon package when supplied.
  */
 export const brandAssets = {
   logo: {
-    src: "/images/brand/logo-horizontal.png",
+    src: "/images/brand/logo.jpeg",
     alt: siteConfig.name,
-    width: 582,
-    height: 152,
+    width: 518,
+    height: 323,
   },
 } as const satisfies Record<string, ImageAsset>;
 
@@ -20,4 +20,20 @@ export const brandAssets = {
 export const brandWordmark = {
   primary: "AURELIA",
   secondary: "MEDICAL AND WALK-IN CLINIC",
+} as const;
+
+/**
+ * Vector geometry of the logo mark (serif A, heartbeat baseline, open arc), drawn to match the
+ * client's logo. Single source for `<LogoMark>` (hero graphic, watermarks) and the OG image.
+ * Replace with the client's real icon SVG when supplied.
+ */
+export const logoMark = {
+  viewBox: "0 0 132 105",
+  arc: "M21.4 77.2A52.4 52.4 0 1 1 117.6 77.2",
+  arcWidth: 1.7,
+  letter: "M67 15h4.4L104 94H91L69 38 45.5 94H40Z",
+  serifs: "M24.5 93.6h24v3.2h-24ZM84 93.6h29v3.2H84Z",
+  baseline: "M10 81 54 80.3v1.4ZM81 80.3l42 .7-42 .7Z",
+  pulse: "M53 81h1.5l3-5 3 6.5 7-25.5 2.5 41 6-24.5 3 9.5 2-2h2",
+  pulseWidth: 2,
 } as const;

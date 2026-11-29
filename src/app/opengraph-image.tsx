@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { brandWordmark } from "@/config/brand";
+import { brandWordmark, logoMark } from "@/config/brand";
 import { siteConfig } from "@/config/site";
 import { themeMeta } from "@/config/theme";
 
@@ -23,24 +23,20 @@ export default function OpenGraphImage() {
         color: themeMeta.canvas,
       }}
     >
-      <svg width="220" height="220" viewBox="0 0 64 64" fill="none">
+      <svg width="260" height="207" viewBox={logoMark.viewBox} fill="none">
         <path
-          d="M13 40A21 21 0 1 1 51 40"
+          d={logoMark.arc}
           stroke={themeMeta.accent}
-          strokeWidth="2.25"
+          strokeWidth={logoMark.arcWidth}
           strokeLinecap="round"
         />
-        <path d="M32 13 45.5 50H41l-9-25.5L23 50h-4.5L32 13Z" fill={themeMeta.accent} />
+        <path d={logoMark.letter} fill={themeMeta.accent} />
+        <path d={logoMark.serifs} fill={themeMeta.accent} />
+        <path d={logoMark.baseline} fill={themeMeta.accent} />
         <path
-          d="M15 50h11M38 50h11"
+          d={logoMark.pulse}
           stroke={themeMeta.accent}
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M7 38h17.5l2.5-5 2.5 10 3-14 2.5 12 2-3h20"
-          stroke={themeMeta.accent}
-          strokeWidth="2"
+          strokeWidth={logoMark.pulseWidth}
           strokeLinecap="round"
           strokeLinejoin="round"
         />
