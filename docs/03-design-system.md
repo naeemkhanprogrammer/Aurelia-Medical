@@ -62,13 +62,14 @@ Weights (`font-normal/medium/semibold/bold`) and line-heights (`leading-none/tig
 ## Spacing, radii, elevation, layout
 
 - Spacing: Tailwind's 0.25rem scale for component internals. **Vertical page rhythm is token-driven** (`tokens.css` § 6 Spacing) — change one value and every page follows:
-  | Token                                                                                                  | Utility                                   | Used by                                                 |
-  | ------------------------------------------------------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------- |
-  | `--space-section`                                                                                      | `section-y` (`<Section>` default)         | every standard section (~40 px mobile → ~62 px desktop) |
-  | `--space-section-sm`                                                                                   | `section-y-sm` (`<Section spacing="sm">`) | compact bands (stats, CTA band)                         |
-  | `--space-hero-y`                                                                                       | `py-hero-y` / `pt-hero-y`                 | inner-page hero panel and home hero top                 |
-  | `--space-hero-overlap`                                                                                 | `-mt-hero-overlap`                        | how far the home clinic-hours card overlaps the hero    |
-  | `--space-hero-gap`                                                                                     | (in `pb-hero-bottom`)                     | gap between hero content and the overlapping card       |
+  | Token                                                                                                  | Utility                                   | Used by                                                            |
+  | ------------------------------------------------------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------------ |
+  | `--space-section`                                                                                      | `section-y` (`<Section>` default)         | every standard section (~40 px mobile → ~62 px desktop)            |
+  | `--space-section-sm`                                                                                   | `section-y-sm` (`<Section spacing="sm">`) | compact bands (stats, CTA band)                                    |
+  | `--space-hero-y`                                                                                       | `py-hero-y` / `pt-hero-y`                 | home hero top padding and the CTA band                             |
+  | `--space-hero-inner-y`                                                                                 | `py-hero-inner-y`                         | inner-page hero panel (`PageHero`, ~24 px mobile → ~29 px desktop) |
+  | `--space-hero-overlap`                                                                                 | `-mt-hero-overlap`                        | how far the home clinic-hours card overlaps the hero               |
+  | `--space-hero-gap`                                                                                     | (in `pb-hero-bottom`)                     | gap between hero content and the overlapping card                  |
   | Home hero bottom padding = overlap + gap (`pb-hero-bottom`), so there is no empty band above the card. |
 - Container: `container-site` (max 80rem, fluid gutters).
 - Radii: `rounded-sm/md/lg/xl/2xl` (0.5 → 2rem). Cards `xl`, hero panels `2xl`, buttons `full`.

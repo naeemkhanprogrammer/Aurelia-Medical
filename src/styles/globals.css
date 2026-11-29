@@ -135,6 +135,7 @@
 
   /* Vertical rhythm → tokens.css § 6 */
   --spacing-hero-y: var(--space-hero-y);
+  --spacing-hero-inner-y: var(--space-hero-inner-y);
   --spacing-hero-overlap: var(--space-hero-overlap);
   --spacing-hero-bottom: calc(var(--space-hero-overlap) + var(--space-hero-gap));
 

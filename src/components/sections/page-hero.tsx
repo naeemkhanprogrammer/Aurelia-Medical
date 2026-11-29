@@ -24,7 +24,7 @@ export function PageHero({ intro, children, aside, className }: PageHeroProps) {
   return (
     <div className={cn("pt-4 sm:pt-6", className)}>
       <Container>
-        <div className="relative isolate overflow-hidden rounded-2xl bg-inverse-glow px-6 py-hero-y sm:px-12 lg:px-16">
+        <div className="relative isolate overflow-hidden rounded-2xl bg-inverse-glow px-6 py-hero-inner-y sm:px-12 lg:px-16">
           <LogoMark className="pointer-events-none absolute -right-16 -bottom-24 -z-10 size-96 opacity-[0.07]" />
           <div className={cn("grid items-center gap-10", aside && "lg:grid-cols-[1fr_auto]")}>
             <div>
