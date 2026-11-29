@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getOpenStatus } from "@/lib/opening-hours";
+import { expandHoursByDay, getOpenStatus, hoursForView } from "@/lib/opening-hours";
 import type { OpeningHours } from "@/types/site";
 
 const hours: OpeningHours[] = [
@@ -54,5 +54,33 @@ describe("getOpenStatus", () => {
       state: "open",
       closes: "18:00",
     });
+  });
+});
+
+describe("hours views", () => {
+  it("expands grouped rows into one row per weekday, Monday first", () => {
+    const daily = expandHoursByDay(hours);
+    expect(daily.map((row) => row.label)).toEqual([
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ]);
+    expect(daily[0]).toEqual({
+      label: "Monday",
+      days: ["Monday"],
+      opens: "08:00",
+      closes: "18:00",
+    });
+    expect(daily[4]).toMatchObject({ opens: "08:00", closes: "16:00" });
+    expect(daily[6]).toEqual({ label: "Sunday", days: ["Sunday"] });
+  });
+
+  it("returns the configured rows for the grouped view", () => {
+    expect(hoursForView(hours, "grouped")).toBe(hours);
+    expect(hoursForView(hours, "daily")).toHaveLength(7);
   });
 });

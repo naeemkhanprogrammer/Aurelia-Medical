@@ -4,9 +4,10 @@
 
 ## Zustand stores (`src/store/`)
 
-| Store         | State                                            | Why global                                                                                             |
-| ------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| `ui-store.ts` | `isMobileNavOpen` + `open/close/toggleMobileNav` | The toggle (in the header bar) and the drawer (`MobileNav`) are siblings; route changes also close it. |
+| Store         | State                                            | Why global                                                                                              |
+| ------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `ui-store.ts` | `isMobileNavOpen` + `open/close/toggleMobileNav` | The toggle (in the header bar) and the drawer (`MobileNav`) are siblings; route changes also close it.  |
+| `ui-store.ts` | `hoursView` + `setHoursView` (temporary)         | Grouped vs per-day clinic hours: the home card, footer, Contact and Booking lists must switch together. |
 
 Components subscribe through **atomic selectors** (`selectIsMobileNavOpen`, …) so they re-render only for the slice they read.
 

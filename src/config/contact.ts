@@ -33,8 +33,8 @@ export const contactConfig: ContactConfig = {
     },
     { label: "Saturday", days: ["Saturday"], opens: "09:00", closes: "13:00" },
     { label: "Sunday", days: ["Sunday"] },
-    { label: "Stat holidays", days: [] },
   ],
+  holidayNote: "Closed on statutory holidays",
   // TODO(clinic): are walk-in hours different from booked-appointment hours? None given yet,
   // so no separate walk-in hours are shown (decision 7, 20 Nov 2026).
   hoursNote: "Urgent care by phone during clinic hours",

@@ -16,11 +16,28 @@ test("home clinic-hours panel shows live status, weekly hours and actions", asyn
     has: page.getByRole("heading", { name: "Clinic hours" }),
   });
   await expect(panel.getByRole("status")).toHaveText(/Open now|Closed now/);
-  await expect(panel.getByRole("listitem")).toHaveCount(4);
+  await expect(panel.getByRole("listitem")).toHaveCount(3);
   await expect(panel.locator('[aria-current="date"]')).toHaveCount(1);
   await expect(panel.getByRole("link", { name: /Book Appointment/ })).toHaveAttribute(
     "target",
     "_blank",
   );
   await expect(panel.getByRole("link", { name: /Call/ })).toHaveAttribute("href", /^tel:/);
+});
+
+test("hours view toggle switches the home card and the footer together", async ({ page }) => {
+  await page.goto("/");
+  const panel = page.locator("section", {
+    has: page.getByRole("heading", { name: "Clinic hours" }),
+  });
+  const footerHours = page.locator("footer dl").first();
+  await expect(footerHours.locator("dt")).toHaveCount(3);
+
+  await panel.getByRole("button", { name: "Each day" }).click();
+  await expect(panel.getByRole("listitem")).toHaveCount(7);
+  await expect(footerHours.locator("dt")).toHaveCount(7);
+  await expect(footerHours.locator("dt").first()).toHaveText("Monday");
+
+  await panel.getByRole("button", { name: "Mon – Fri" }).click();
+  await expect(panel.getByRole("listitem")).toHaveCount(3);
 });

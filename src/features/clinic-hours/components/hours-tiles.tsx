@@ -5,7 +5,8 @@ import { uiStrings } from "@/data/common";
 import { useCurrentMinute } from "@/hooks/use-current-minute";
 import { cn } from "@/lib/cn";
 import { formatTime } from "@/lib/format";
-import { getZonedNow } from "@/lib/opening-hours";
+import { getZonedNow, hoursForView } from "@/lib/opening-hours";
+import { selectHoursView, useUiStore } from "@/store/ui-store";
 import type { OpeningHours } from "@/types/site";
 
 export interface HoursTilesProps {
@@ -14,22 +15,26 @@ export interface HoursTilesProps {
   className?: string;
 }
 
+/** Grid per view: grouped rows (3 today) vs one tile per weekday (7). */
+const gridByView = {
+  grouped: "grid-cols-2 sm:grid-cols-3",
+  daily: "grid-cols-2 sm:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4",
+} as const;
+
 /**
- * Opening hours as tiles. After hydration, today's tile is highlighted (in the
- * clinic's time zone). Only colours change, so there is no layout shift.
+ * Opening hours as tiles, in the grouped or per-day view chosen in the shared store. After
+ * hydration, today's tile is highlighted (in the clinic's time zone). Only colours change, so
+ * there is no layout shift.
  */
 export function HoursTiles({ hours, timeZone, className }: HoursTilesProps) {
   const now = useCurrentMinute();
   const today = now ? getZonedNow(now, timeZone).day : null;
+  const view = useUiStore(selectHoursView);
+  const rows = hoursForView(hours, view);
 
   return (
-    <ul
-      className={cn(
-        "grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4",
-        className,
-      )}
-    >
-      {hours.map((entry) => {
+    <ul className={cn("grid gap-3", gridByView[view], className)}>
+      {rows.map((entry) => {
         const isToday = today !== null && entry.days.includes(today);
         const isOpenDay = Boolean(entry.opens && entry.closes);
         return (

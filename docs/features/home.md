@@ -64,3 +64,10 @@ Hero headline "Compassionate care for every stage of life" (highlight "every sta
 - Sub-paragraph uses `text-body` (smaller than the lead used before).
 - Right-hand graphic = the vector `LogoMark` of the new logo inside the rings.
 - **Mobile:** the graphic and its info badges are hidden below `sm` and the headline also fits on two lines (`--type-display` minimum), so the hero is much shorter and more content shows on the first screen.
+
+## Clinic hours — grouped vs per-day view (client feedback round 2)
+
+- **Data:** `config/contact.ts#hours` (grouped rows, e.g. Mon – Fri). Stat holidays are no longer a row/card; `holidayNote` ("Closed on statutory holidays") is shown with the hours instead.
+- **Per-day view:** `expandHoursByDay()` (`lib/opening-hours.ts`, unit-tested) derives Monday…Sunday from the same data, so per-day differences only need data edits (add one row per day).
+- **Shared components** (`features/clinic-hours`): `HoursTiles` (home card), `HoursList` (footer, Contact page, Booking page) and `HoursViewToggle`. All read the view from `useUiStore#hoursView`, so every instance switches together.
+- **Temporary toggle:** `config/hours-display.ts` — `defaultView: "grouped" | "daily"` and `showViewToggle`. When the client picks a view: set `defaultView` to it and `showViewToggle: false` (one line each; the toggle disappears everywhere).

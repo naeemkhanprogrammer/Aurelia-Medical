@@ -6,4 +6,7 @@ export const clinicHoursContent = {
   closesAt: (time: string) => `Closes ${time}`,
   today: "Today",
   timeZoneNote: "Times shown in Mountain Time (Red Deer).",
+  /** Temporary view toggle (client preview). */
+  viewToggleLabel: "Hours layout",
+  viewOptions: { grouped: "Mon – Fri", daily: "Each day" },
 } as const;

@@ -40,7 +40,7 @@ BreadcrumbList; NAP matches `MedicalClinic` JSON-LD (single source: `config/cont
 
 ## Hours & visit info (client feedback, 20 Nov 2026)
 
-- **Hours:** Mon–Fri 9:00 a.m.–4:00 p.m. · Saturday 9:00 a.m.–1:00 p.m. · Sunday closed · **Statutory holidays closed**. The stat-holiday row is an `OpeningHours` entry with `days: []` — it renders as "Closed" everywhere hours are listed, is skipped by JSON-LD, and does not affect the live Open/Closed pill (which does not know the holiday calendar).
+- **Hours:** Mon–Fri 9:00 a.m.–4:00 p.m. · Saturday 9:00 a.m.–1:00 p.m. · Sunday closed. **Statutory holidays closed** is shown as `holidayNote` under the hours (no longer a row/card — round 2). The live Open/Closed pill does not know the holiday calendar.
 - **Hours note:** "Urgent care by phone during clinic hours" (`hoursNote`).
 - **Visit info:** `visitInfo` items take a `description` and/or an `items` list. Parking: free on-site, front and back. Accessibility: step-free entrance, accessible washrooms and parking. Transit: three nearby stops rendered as a list.
 - **Social links** are hidden (empty `socialLinks`); the footer omits the list when it is empty.
@@ -48,3 +48,7 @@ BreadcrumbList; NAP matches `MedicalClinic` JSON-LD (single source: `config/cont
 ## TODO
 
 ⏳ Real phone/fax/email — **one** placeholder number in `config/contact.ts`, never hardcoded in copy. The client must pick between 403-222-5555 (in their FAQ draft) and 403-356-0222 (external listing). ⏳ Real Google Maps embed URL / Google Business Profile link.
+
+## Hours view
+
+The Contact page uses the shared `HoursList` + temporary `HoursViewToggle` — see docs/features/home.md § Clinic hours.

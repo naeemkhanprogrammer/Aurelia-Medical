@@ -14,7 +14,6 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
-import { contactConfig } from "@/config/contact";
 import { routes } from "@/config/routes";
 import { uiStrings } from "@/data/common";
 import { bookingPageContent as content } from "@/data/pages/booking";
@@ -22,7 +21,7 @@ import { getServices } from "@/features/services/api";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { formatHours } from "@/lib/format";
+import { HoursList } from "@/features/clinic-hours";
 
 export const metadata: Metadata = buildMetadata({ ...content.seo, path: routes.bookAppointment });
 
@@ -97,14 +96,7 @@ export default async function BookAppointmentPage() {
               <h2 className="text-h3 text-inverse-foreground">{content.phone.title}</h2>
               <p className="mt-2 text-body-sm text-inverse-muted">{content.phone.description}</p>
               <PhoneLink className={`${buttonVariants({ variant: "accent" })} mt-6 w-full`} />
-              <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-body-sm text-inverse-muted">
-                {contactConfig.hours.map((entry) => (
-                  <div key={entry.label} className="contents">
-                    <dt className="text-inverse-foreground">{entry.label}</dt>
-                    <dd>{formatHours(entry, uiStrings.closed)}</dd>
-                  </div>
-                ))}
-              </dl>
+              <HoursList tone="inverse" className="mt-6" />
             </Card>
             <Card>
               <h2 className="text-h4">{content.newPatients.title}</h2>

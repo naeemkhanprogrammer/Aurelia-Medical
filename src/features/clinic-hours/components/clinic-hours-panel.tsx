@@ -10,6 +10,7 @@ import { formatAddressLines } from "@/lib/format";
 import type { ClinicHoursPanelContent } from "@/types/content";
 
 import { HoursTiles } from "./hours-tiles";
+import { HoursViewToggle } from "./hours-view-toggle";
 import { OpenStatus } from "./open-status";
 import { TimeZoneNote } from "./time-zone-note";
 
@@ -19,7 +20,7 @@ import { TimeZoneNote } from "./time-zone-note";
  * Reserved as the future slot for the clinic's third-party booking / wait-time widget.
  */
 export function ClinicHoursPanel({ content }: { content: ClinicHoursPanelContent }) {
-  const { hours, timeZone, hoursNote, address, map } = contactConfig;
+  const { hours, timeZone, hoursNote, holidayNote, address, map } = contactConfig;
   const [street, city] = formatAddressLines(address);
 
   return (
@@ -44,12 +45,15 @@ export function ClinicHoursPanel({ content }: { content: ClinicHoursPanelContent
 
           <HoursTiles hours={hours} timeZone={timeZone} />
 
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <BookingLink label={content.bookLabel} className="w-full" />
-            <PhoneLink
-              prefix={content.callPrefix}
-              className={cn(buttonVariants({ variant: "outline" }), "w-full")}
-            />
+          <div className="flex flex-col gap-4">
+            <HoursViewToggle className="lg:justify-end" />
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+              <BookingLink label={content.bookLabel} className="w-full" />
+              <PhoneLink
+                prefix={content.callPrefix}
+                className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+              />
+            </div>
           </div>
         </div>
 
@@ -70,7 +74,13 @@ export function ClinicHoursPanel({ content }: { content: ClinicHoursPanelContent
               </ExternalLink>
             </span>
           </p>
-          <p className="text-muted-foreground">{hoursNote}</p>
+          <p className="text-muted-foreground">
+            {holidayNote}
+            <span className="mx-2 text-border-strong" aria-hidden>
+              ·
+            </span>
+            {hoursNote}
+          </p>
         </div>
       </div>
     </section>

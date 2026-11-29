@@ -18,6 +18,9 @@ export interface PhoneNumber {
 export type Weekday =
   "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday";
 
+/** Grouped rows as configured (e.g. Mon – Fri) or one row per weekday. */
+export type HoursView = "grouped" | "daily";
+
 export interface OpeningHours {
   /** Label shown to users, e.g. "Mon – Fri" */
   label: string;
@@ -58,6 +61,8 @@ export interface ContactConfig {
   timeZone: string;
   hours: readonly OpeningHours[];
   hoursNote: string;
+  /** Shown with the hours (stat holidays are a note, not a row). */
+  holidayNote: string;
   /** Practical visit information (parking, accessibility, transit). */
   visitInfo: readonly VisitInfoItem[];
   map: {

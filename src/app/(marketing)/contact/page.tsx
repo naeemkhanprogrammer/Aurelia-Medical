@@ -14,12 +14,11 @@ import { contactConfig } from "@/config/contact";
 import { externalLinks } from "@/config/external-links";
 import { features } from "@/config/features";
 import { routes } from "@/config/routes";
-import { uiStrings } from "@/data/common";
 import { contactPageContent as content } from "@/data/pages/contact";
 import { MapEmbed } from "@/features/contact/components/map-embed";
-import { OpenStatus, TimeZoneNote } from "@/features/clinic-hours";
+import { HoursList, HoursViewToggle, OpenStatus, TimeZoneNote } from "@/features/clinic-hours";
 import { buildBreadcrumbs } from "@/lib/breadcrumbs";
-import { formatAddressLines, formatHours } from "@/lib/format";
+import { formatAddressLines } from "@/lib/format";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { buildMetadata } from "@/lib/seo/metadata";
 
@@ -52,7 +51,7 @@ const valueLink =
   "text-lead font-semibold text-heading underline-offset-4 hover:underline break-words";
 
 export default function ContactPage() {
-  const { phone, fax, email, address, hours, hoursNote, visitInfo } = contactConfig;
+  const { phone, fax, email, address, hoursNote, visitInfo } = contactConfig;
   const [line1, line2] = formatAddressLines(address);
   const m = content.methods;
   const breadcrumbs = buildBreadcrumbs({ name: content.seo.title, path: routes.contact });
@@ -131,16 +130,8 @@ export default function ContactPage() {
               <h2 className="text-h3">{content.hours.title}</h2>
               <OpenStatus className="mt-3 min-h-7" />
               <TimeZoneNote className="mt-2" />
-              <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-body-sm">
-                {hours.map((entry) => (
-                  <div key={entry.label} className="contents">
-                    <dt className="font-medium text-heading">{entry.label}</dt>
-                    <dd className="text-muted-foreground">
-                      {formatHours(entry, uiStrings.closed)}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <HoursViewToggle className="mt-5" />
+              <HoursList className="mt-5" />
               <p className="mt-4 text-caption text-muted-foreground">{hoursNote}</p>
             </Card>
 

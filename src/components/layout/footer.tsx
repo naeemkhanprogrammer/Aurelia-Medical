@@ -12,7 +12,8 @@ import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 import { uiStrings } from "@/data/common";
 import { cn } from "@/lib/cn";
-import { formatAddressLines, formatHours } from "@/lib/format";
+import { HoursList, HoursViewToggle } from "@/features/clinic-hours";
+import { formatAddressLines } from "@/lib/format";
 
 import { Container } from "./container";
 
@@ -20,7 +21,7 @@ const headingClass = "font-sans text-label text-inverse-foreground";
 const linkClass = "text-body-sm text-inverse-muted transition-colors hover:text-accent-soft";
 
 export function Footer() {
-  const { phone, email, address, hours, hoursNote } = contactConfig;
+  const { phone, email, address, hoursNote } = contactConfig;
   const [addressLine1, addressLine2] = formatAddressLines(address);
   const t = uiStrings.footer;
   const year = new Date().getFullYear();
@@ -108,14 +109,8 @@ export function Footer() {
         {/* Hours */}
         <div className="lg:col-span-3">
           <h2 className={headingClass}>{t.hoursTitle}</h2>
-          <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-body-sm">
-            {hours.map((entry) => (
-              <div key={entry.label} className="contents">
-                <dt className="text-inverse-foreground">{entry.label}</dt>
-                <dd>{formatHours(entry, uiStrings.closed)}</dd>
-              </div>
-            ))}
-          </dl>
+          <HoursViewToggle tone="inverse" className="mt-4" />
+          <HoursList tone="inverse" className="mt-5" />
           <p className="mt-4 flex items-center gap-2 text-caption">
             <Clock aria-hidden className="size-3.5 text-accent" />
             {hoursNote}

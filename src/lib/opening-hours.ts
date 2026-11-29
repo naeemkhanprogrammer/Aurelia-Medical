@@ -1,4 +1,4 @@
-import type { OpeningHours, Weekday } from "@/types/site";
+import type { HoursView, OpeningHours, Weekday } from "@/types/site";
 
 export type OpenStatus =
   | { state: "open"; closes: string }
@@ -29,6 +29,24 @@ export function getZonedNow(date: Date, timeZone: string): { day: Weekday; time:
 
 const hoursFor = (hours: readonly OpeningHours[], day: Weekday) =>
   hours.find((entry) => entry.days.includes(day));
+
+/** One row per weekday (Monday → Sunday) derived from grouped rows; days without a row are closed. */
+export function expandHoursByDay(hours: readonly OpeningHours[]): OpeningHours[] {
+  return WEEKDAYS.map((day) => {
+    const entry = hoursFor(hours, day);
+    return entry?.opens && entry.closes
+      ? { label: day, days: [day], opens: entry.opens, closes: entry.closes }
+      : { label: day, days: [day] };
+  });
+}
+
+/** Rows for the chosen view. */
+export function hoursForView(
+  hours: readonly OpeningHours[],
+  view: HoursView,
+): readonly OpeningHours[] {
+  return view === "daily" ? expandHoursByDay(hours) : hours;
+}
 
 /** Pure function: is the clinic open at `date`, and when does it next open? */
 export function getOpenStatus(
