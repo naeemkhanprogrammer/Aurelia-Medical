@@ -30,7 +30,7 @@ export function HeroVisual({ hero }: { hero: HeroContent }) {
   return (
     <div
       aria-hidden
-      className="relative mx-auto hidden aspect-square w-full max-w-sm sm:block lg:max-w-md"
+      className="relative mx-auto hidden aspect-square w-full max-w-xs sm:block lg:max-w-88"
     >
       <div className="absolute inset-0 rounded-full border border-inverse-border" />
       <div className="absolute inset-[11%] rounded-full border border-inverse-border" />
@@ -40,7 +40,7 @@ export function HeroVisual({ hero }: { hero: HeroContent }) {
       </div>
 
       {first && (
-        <div className="absolute top-[8%] -left-2 hidden max-w-[15rem] items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:-left-6 sm:flex">
+        <div className="absolute -top-[4%] -left-2 hidden max-w-[15rem] items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:-left-6 sm:flex">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
             <Icon name={first.icon} className="size-5" />
           </span>
@@ -53,7 +53,7 @@ export function HeroVisual({ hero }: { hero: HeroContent }) {
         </div>
       )}
       {second && (
-        <div className="absolute -right-2 bottom-[10%] hidden max-w-[16rem] items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:-right-6 sm:flex">
+        <div className="absolute -right-2 -bottom-[4%] hidden max-w-[16rem] items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:-right-6 sm:flex">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-foreground">
             <Icon name={second.icon} className="size-5" />
           </span>

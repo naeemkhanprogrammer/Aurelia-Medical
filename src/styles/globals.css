@@ -133,6 +133,11 @@
   --spacing-button-h: var(--button-height);
   --spacing-button-x: var(--button-padding-x);
 
+  /* Vertical rhythm → tokens.css § 6 */
+  --spacing-hero-y: var(--space-hero-y);
+  --spacing-hero-overlap: var(--space-hero-overlap);
+  --spacing-hero-bottom: calc(var(--space-hero-overlap) + var(--space-hero-gap));
+
   /* Radii */
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -163,11 +168,11 @@
 }
 
 @utility section-y {
-  padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  padding-block: var(--space-section);
 }
 
 @utility section-y-sm {
-  padding-block: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  padding-block: var(--space-section-sm);
 }
 
 /* Decorative navy backdrop used by hero / CTA panels (tokens only, no raw colours). */

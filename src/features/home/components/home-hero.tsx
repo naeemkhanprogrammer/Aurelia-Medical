@@ -13,7 +13,7 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
   return (
     <section aria-labelledby="hero-heading" className="pt-4 sm:pt-6">
       <Container>
-        <div className="relative isolate overflow-hidden rounded-2xl bg-inverse-glow px-6 pt-10 pb-24 sm:px-12 sm:pt-16 lg:px-16 lg:pt-20 lg:pb-32">
+        <div className="relative isolate overflow-hidden rounded-2xl bg-inverse-glow px-6 pt-hero-y pb-hero-bottom sm:px-12 lg:px-16">
           <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-[1.5fr_1fr]">
             <div>
               <h1 id="hero-heading" className="text-display text-inverse-foreground">

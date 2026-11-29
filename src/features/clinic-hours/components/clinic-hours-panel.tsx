@@ -24,7 +24,7 @@ export function ClinicHoursPanel({ content }: { content: ClinicHoursPanelContent
   const [street, city] = formatAddressLines(address);
 
   return (
-    <section aria-labelledby="clinic-hours-heading" className="relative z-10 -mt-16 lg:-mt-20">
+    <section aria-labelledby="clinic-hours-heading" className="relative z-10 -mt-hero-overlap">
       <div className="relative mx-auto max-w-6xl overflow-hidden rounded-xl border border-border bg-surface shadow-floating">
         {/* Gold accent rule */}
         <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-accent" />
