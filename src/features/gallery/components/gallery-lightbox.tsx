@@ -19,7 +19,7 @@ export interface GalleryLightboxProps {
 const SWIPE_THRESHOLD_PX = 50;
 
 const controlClass =
-  "grid size-11 place-items-center rounded-full bg-surface/10 text-inverse-foreground ring-1 ring-inverse-border backdrop-blur transition-colors hover:bg-surface/20";
+  "grid size-button-h place-items-center rounded-full bg-surface/10 text-inverse-foreground ring-1 ring-inverse-border backdrop-blur transition-colors hover:bg-surface/20";
 
 /**
  * Fullscreen viewer on native <dialog>: focus trap, Escape, inert background and
@@ -86,7 +86,10 @@ export function GalleryLightbox({ images, index, onClose, onNavigate }: GalleryL
           }}
         >
           <div className="flex items-center justify-between gap-4 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-2 sm:px-6">
-            <p className="text-sm font-medium text-inverse-muted tabular-nums" aria-live="polite">
+            <p
+              className="text-body-sm font-medium text-inverse-muted tabular-nums"
+              aria-live="polite"
+            >
               {t.counter((index ?? 0) + 1, total)}
             </p>
             <button

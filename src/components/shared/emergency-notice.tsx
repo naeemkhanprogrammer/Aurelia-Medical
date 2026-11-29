@@ -9,7 +9,7 @@ export function EmergencyNotice({ className }: { className?: string }) {
     <aside
       aria-label={uiStrings.emergencyLabel}
       className={cn(
-        "flex items-start gap-3 rounded-lg border border-danger/25 bg-surface p-4 text-sm",
+        "flex items-start gap-3 rounded-lg border border-danger/25 bg-surface p-4 text-body-sm",
         className,
       )}
     >

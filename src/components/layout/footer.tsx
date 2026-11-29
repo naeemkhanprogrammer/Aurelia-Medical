@@ -16,8 +16,8 @@ import { formatAddressLines, formatHours } from "@/lib/format";
 
 import { Container } from "./container";
 
-const headingClass = "font-sans text-sm font-semibold tracking-wide text-inverse-foreground";
-const linkClass = "text-sm text-inverse-muted transition-colors hover:text-accent-soft";
+const headingClass = "font-sans text-label text-inverse-foreground";
+const linkClass = "text-body-sm text-inverse-muted transition-colors hover:text-accent-soft";
 
 export function Footer() {
   const { phone, email, address, hours, hoursNote } = contactConfig;
@@ -37,7 +37,7 @@ export function Footer() {
               >
                 {t.stayConnectedTitle}
               </h2>
-              <p className="mt-2 text-sm">{t.stayConnectedText}</p>
+              <p className="mt-2 text-body-sm">{t.stayConnectedText}</p>
             </div>
             <div className="flex flex-wrap items-center gap-4">
               <ExternalLink
@@ -48,7 +48,7 @@ export function Footer() {
                 <Mail aria-hidden />
                 {t.subscribeLabel}
               </ExternalLink>
-              <p className="text-xs">{t.privacyNote}</p>
+              <p className="text-caption">{t.privacyNote}</p>
             </div>
           </Container>
         </div>
@@ -64,7 +64,7 @@ export function Footer() {
           >
             <Logo size="lg" />
           </Link>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed">{siteConfig.description}</p>
+          <p className="mt-5 max-w-xs text-body-sm leading-relaxed">{siteConfig.description}</p>
           {socialLinks.length > 0 && (
             <ul className="mt-6 flex gap-3" aria-label={t.socialTitle}>
               {socialLinks.map((social) => (
@@ -85,7 +85,7 @@ export function Footer() {
         {/* Contact */}
         <div className="lg:col-span-3">
           <h2 className={headingClass}>{t.contactTitle}</h2>
-          <address className="mt-5 flex flex-col gap-4 text-sm not-italic">
+          <address className="mt-5 flex flex-col gap-4 text-body-sm not-italic">
             <p className="flex gap-3">
               <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
               <span>
@@ -108,7 +108,7 @@ export function Footer() {
         {/* Hours */}
         <div className="lg:col-span-3">
           <h2 className={headingClass}>{t.hoursTitle}</h2>
-          <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+          <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-body-sm">
             {hours.map((entry) => (
               <div key={entry.label} className="contents">
                 <dt className="text-inverse-foreground">{entry.label}</dt>
@@ -116,7 +116,7 @@ export function Footer() {
               </div>
             ))}
           </dl>
-          <p className="mt-4 flex items-center gap-2 text-xs">
+          <p className="mt-4 flex items-center gap-2 text-caption">
             <Clock aria-hidden className="size-3.5 text-accent" />
             {hoursNote}
           </p>
@@ -160,7 +160,7 @@ export function Footer() {
       ))}
 
       <div className="border-t border-inverse-border">
-        <Container className="flex flex-col gap-3 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-3 py-6 text-caption sm:flex-row sm:items-center sm:justify-between">
           <p>{t.copyright(year, siteConfig.name)}</p>
           <ul className="flex gap-6">
             {legalNav.map((item) => (

@@ -31,7 +31,7 @@ export default async function CareersPage() {
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <PageHero intro={content.hero} breadcrumbs={breadcrumbs}>
-        <a href="#openings" className={buttonVariants({ variant: "accent", size: "lg" })}>
+        <a href="#openings" className={buttonVariants({ variant: "accent" })}>
           {content.openings.title}
           <ArrowDown aria-hidden />
         </a>
@@ -64,7 +64,7 @@ export default async function CareersPage() {
             <h2 id="openings-heading" className="text-h2">
               {content.openings.title}
             </h2>
-            <p className="mt-3 text-sm text-muted-foreground">{content.applyNote}</p>
+            <p className="mt-3 text-body-sm text-muted-foreground">{content.applyNote}</p>
           </div>
           {positions.length > 0 ? (
             <ul className="flex flex-col gap-5">
@@ -83,7 +83,7 @@ export default async function CareersPage() {
           <div className="flex flex-col gap-5 rounded-xl bg-inverse-glow p-8 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-h3 text-inverse-foreground">{content.general.title}</h2>
-              <p className="mt-2 text-sm text-inverse-muted">{content.general.description}</p>
+              <p className="mt-2 text-body-sm text-inverse-muted">{content.general.description}</p>
             </div>
             <ExternalLink
               href={externalLinks.careers.url}
@@ -94,7 +94,7 @@ export default async function CareersPage() {
               <ArrowUpRight aria-hidden />
             </ExternalLink>
           </div>
-          <p className="text-xs text-muted-foreground">{content.equalOpportunity}</p>
+          <p className="text-caption text-muted-foreground">{content.equalOpportunity}</p>
         </Container>
       </Section>
     </>

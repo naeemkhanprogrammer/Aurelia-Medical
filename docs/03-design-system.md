@@ -28,14 +28,34 @@ Multiple themes later: add `[data-theme="x"] { --brand-primary: …; }` overridi
 - Gold on navy ≈ 6.7:1 ✓ — fine for text/buttons on inverse surfaces.
 - Button pairs: `primary` (navy/ivory), `accent` (gold/navy).
 
-## Typography
+## Typography — one shared type scale
 
 | Role            | Font                   | Utility                               |
 | --------------- | ---------------------- | ------------------------------------- |
 | Headings / logo | Cormorant Garamond 600 | automatic on h1–h4, or `font-heading` |
 | Body / UI       | Montserrat             | `font-sans` (default)                 |
 
-Fluid scale (`clamp`): `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-h4`, `text-lead`, `text-eyebrow`. Highlight words render in italic accent (`<HighlightedText>`).
+**Every font size, line-height, weight and letter-spacing comes from `src/styles/tokens.css` § Typography** (`--type-*`). `globals.css` resets Tailwind's default `text-*`, `font-weight-*` and `leading-*` scales and maps only these tokens, so ad-hoc sizes (`text-sm`, `text-[13px]`) don't exist. Change a token → the whole site updates.
+
+| Utility         | Use                                                       |
+| --------------- | --------------------------------------------------------- |
+| `text-display`  | Home hero headline only                                   |
+| `text-h1`       | Inner-page hero titles (one per page)                     |
+| `text-h2`       | Section headings                                          |
+| `text-h3`       | Card / sub-section headings (serif)                       |
+| `text-h4`       | Small serif headings (doctor card names)                  |
+| `text-title`    | Sans card titles (feature cards, steps, values, contacts) |
+| `text-lead`     | Section intros, inner-hero paragraphs, contact values     |
+| `text-body`     | Default paragraph (also the `<body>` default)             |
+| `text-body-sm`  | Secondary text, nav links, card descriptions, lists       |
+| `text-caption`  | Fine print, meta, notes                                   |
+| `text-label`    | Small uppercase labels (pair with `uppercase`)            |
+| `text-eyebrow`  | Section eyebrows                                          |
+| `text-button`   | Buttons (via `buttonVariants`)                            |
+| `text-micro`    | Tiny pill labels ("Today")                                |
+| `text-monogram` | Avatar initials                                           |
+
+Weights (`font-normal/medium/semibold/bold`) and line-heights (`leading-none/tight/snug/normal/relaxed`) map to `--type-weight-*` / `--type-leading-*` tokens. Base styles give h1–h4 and `<body>` their scale sizes even without a class. Highlight words render in italic accent (`<HighlightedText>`).
 
 ## Spacing, radii, elevation, layout
 
@@ -47,19 +67,23 @@ Fluid scale (`clamp`): `text-display`, `text-h1`, `text-h2`, `text-h3`, `text-h4
 
 ## Components
 
-| Primitive                              | File               | Variants                                                                     |
-| -------------------------------------- | ------------------ | ---------------------------------------------------------------------------- |
-| Button / ButtonLink / `buttonVariants` | `ui/button.tsx`    | primary, accent, outline, outline-inverse, soft, ghost, link · sm/md/lg/icon |
-| Card                                   | `ui/card.tsx`      | default, flat, muted, inverse · interactive · padding                        |
-| Badge                                  | `ui/badge.tsx`     | accent, primary, success, inverse, neutral                                   |
-| Eyebrow                                | `ui/eyebrow.tsx`   | default, inverse                                                             |
-| Select                                 | `ui/select.tsx`    | native select, styled                                                        |
-| Accordion                              | `ui/accordion.tsx` | native `<details>`, optional exclusive group                                 |
-| Icon                                   | `ui/icon.tsx`      | name-based registry (`constants/icons.ts`)                                   |
+| Primitive                              | File               | Variants                                                                                    |
+| -------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------- |
+| Button / ButtonLink / `buttonVariants` | `ui/button.tsx`    | primary, accent, outline, outline-inverse, soft, ghost, link · **one size** (`md`) + `icon` |
+| Card                                   | `ui/card.tsx`      | default, flat, muted, inverse · interactive · padding                                       |
+| Badge                                  | `ui/badge.tsx`     | accent, primary, success, inverse, neutral                                                  |
+| Eyebrow                                | `ui/eyebrow.tsx`   | default, inverse                                                                            |
+| Select                                 | `ui/select.tsx`    | native select, styled                                                                       |
+| Accordion                              | `ui/accordion.tsx` | native `<details>`, optional exclusive group                                                |
+| Icon                                   | `ui/icon.tsx`      | name-based registry (`constants/icons.ts`)                                                  |
 
 Shared: `Logo`/`LogoMark` (placeholder), `ExternalLink`, `BookingLink`, `PhoneLink`, `SectionHeading`, `FeatureCard`, `Carousel`, `Reveal`, `ProgressRing`, `Breadcrumbs`, `StepList`, `CheckList`, `EmergencyNotice`, `ProseBlock`, `JsonLd`.
 Also: `CtaButton` (renders a content-defined `CtaLink`), `InfoCard`.
 Sections: `PageHero`, `SplitSection`, `CtaBand`, `ProgressivePage`, `LegalDocument`.
+
+## Buttons — one standard size
+
+All buttons (actions, links styled as buttons, external hand-offs, CTAs, carousel arrows) use `buttonVariants`. There is **one size**, modelled on the navbar "Book Appointment" button: height `--button-height`, horizontal padding `--button-padding-x`, type `text-button` (all in `tokens.css`). `size="icon"` is a square of the same height. Only colour variants differ. Don't add per-call-site heights, paddings or font sizes.
 
 ## Logo
 

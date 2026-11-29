@@ -40,7 +40,7 @@ export default function InsurancePage() {
           <Card variant="inverse" padding="lg">
             <MapPinned aria-hidden className="size-7 text-accent" />
             <h2 className="mt-4 text-h3 text-inverse-foreground">{content.outOfProvince.title}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-inverse-muted">
+            <p className="mt-3 text-body-sm leading-relaxed text-inverse-muted">
               {content.outOfProvince.description}
             </p>
           </Card>
@@ -54,7 +54,7 @@ export default function InsurancePage() {
           </h2>
           <p className="mt-4 max-w-prose text-muted-foreground">{uninsured.description}</p>
           <div className="mt-8 overflow-x-auto rounded-xl border border-border">
-            <table className="w-full min-w-[28rem] text-left text-sm">
+            <table className="w-full min-w-[28rem] text-left text-body-sm">
               <caption className="sr-only">{uninsured.title}</caption>
               <thead className="bg-surface-muted text-heading">
                 <tr>
@@ -72,7 +72,7 @@ export default function InsurancePage() {
                     <th
                       scope="colgroup"
                       colSpan={2}
-                      className="px-5 py-3 text-xs font-semibold tracking-wide text-accent-ink uppercase"
+                      className="px-5 py-3 text-label text-accent-ink uppercase"
                     >
                       {group.title}
                     </th>
@@ -82,7 +82,7 @@ export default function InsurancePage() {
                       <th scope="row" className="px-5 py-4 font-normal text-foreground">
                         {item.service}
                         {item.detail && (
-                          <span className="mt-0.5 block text-xs text-muted-foreground">
+                          <span className="mt-0.5 block text-caption text-muted-foreground">
                             {item.detail}
                           </span>
                         )}
@@ -96,7 +96,7 @@ export default function InsurancePage() {
               ))}
             </table>
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">{uninsured.footnote}</p>
+          <p className="mt-3 text-caption text-muted-foreground">{uninsured.footnote}</p>
         </Container>
       </Section>
 
@@ -112,12 +112,16 @@ export default function InsurancePage() {
             <Card>
               <CreditCard aria-hidden className="size-6 text-accent-ink" />
               <h2 className="mt-3 text-h4">{content.payment.title}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{content.payment.description}</p>
+              <p className="mt-2 text-body-sm text-muted-foreground">
+                {content.payment.description}
+              </p>
             </Card>
             <Card>
               <h2 className="text-h4">{content.questions.title}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{content.questions.description}</p>
-              <PhoneLink className={`${buttonVariants({ variant: "outline", size: "sm" })} mt-4`} />
+              <p className="mt-2 text-body-sm text-muted-foreground">
+                {content.questions.description}
+              </p>
+              <PhoneLink className={`${buttonVariants({ variant: "outline" })} mt-4`} />
             </Card>
           </div>
         </Container>

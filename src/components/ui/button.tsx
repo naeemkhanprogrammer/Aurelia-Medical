@@ -5,8 +5,9 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Shared button styling. Use with <Button> (actions), <ButtonLink> (internal
- * navigation) or pass `buttonVariants()` to <ExternalLink> (third-party hand-off).
+ * Shared button styling — the ONLY way to style a button. Use with <Button> (actions), <ButtonLink>
+ * (internal navigation) or pass `buttonVariants()` to <ExternalLink> (third-party hand-off).
+ * Sizing is standardised (see docs/03-design-system.md § Buttons): only colour variants differ.
  */
 export const buttonVariants = cva(
   [
@@ -29,12 +30,10 @@ export const buttonVariants = cva(
         ghost: "text-heading hover:bg-primary-100",
         link: "h-auto rounded-sm px-0 text-heading underline-offset-4 hover:underline",
       },
+      /** One standard size for every button (tokens: --button-height, --button-padding-x, text-button). */
       size: {
-        sm: "h-9 px-4 text-sm",
-        md: "h-11 px-6 text-sm",
-        lg: "h-13 px-7 text-base",
-        icon: "size-11 p-0",
-        "icon-sm": "size-9 p-0",
+        md: "h-button-h px-button-x text-button",
+        icon: "size-button-h p-0",
       },
     },
     compoundVariants: [{ variant: "link", className: "h-auto px-0" }],

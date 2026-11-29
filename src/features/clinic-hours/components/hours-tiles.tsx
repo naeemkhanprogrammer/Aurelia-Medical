@@ -44,13 +44,13 @@ export function HoursTiles({ hours, timeZone, className }: HoursTilesProps) {
             )}
           >
             {isToday && (
-              <span className="absolute -top-2.5 right-3 rounded-full bg-accent px-2.5 py-0.5 text-[0.625rem] font-bold tracking-wider text-accent-foreground uppercase shadow-xs ring-2 ring-surface">
+              <span className="absolute -top-2.5 right-3 rounded-full bg-accent px-2.5 py-0.5 text-micro text-accent-foreground uppercase shadow-xs ring-2 ring-surface">
                 {t.today}
               </span>
             )}
             <span
               className={cn(
-                "text-xs font-semibold tracking-wide uppercase",
+                "text-label uppercase",
                 isToday ? "text-accent-soft" : "text-accent-ink",
               )}
             >
@@ -59,7 +59,7 @@ export function HoursTiles({ hours, timeZone, className }: HoursTilesProps) {
             {isOpenDay && entry.opens && entry.closes ? (
               <span
                 className={cn(
-                  "mt-1.5 text-sm font-semibold",
+                  "mt-1.5 text-body-sm font-semibold",
                   isToday ? "text-inverse-foreground" : "text-heading",
                 )}
               >
@@ -71,7 +71,7 @@ export function HoursTiles({ hours, timeZone, className }: HoursTilesProps) {
             ) : (
               <span
                 className={cn(
-                  "mt-1.5 text-sm font-medium",
+                  "mt-1.5 text-body-sm font-medium",
                   isToday ? "text-inverse-muted" : "text-muted-foreground",
                 )}
               >

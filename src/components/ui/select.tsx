@@ -11,7 +11,7 @@ export function Select({ className, children, ...props }: SelectProps) {
     <div className="relative">
       <select
         className={cn(
-          "h-12 w-full appearance-none rounded-md border border-border-strong bg-surface pr-10 pl-4 text-sm text-foreground",
+          "h-12 w-full appearance-none rounded-md border border-border-strong bg-surface pr-10 pl-4 text-body-sm text-foreground",
           "transition-colors hover:border-primary-400 focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
           className,
         )}

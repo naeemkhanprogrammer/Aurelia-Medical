@@ -31,17 +31,12 @@ export function InfoCard({ item, tone = "default", className }: InfoCardProps) {
       >
         <Icon name={item.icon} className="size-6" />
       </span>
-      <h3
-        className={cn(
-          "mt-5 font-sans text-base font-semibold",
-          inverse && "text-inverse-foreground",
-        )}
-      >
+      <h3 className={cn("mt-5 font-sans text-title", inverse && "text-inverse-foreground")}>
         {item.title}
       </h3>
       <p
         className={cn(
-          "mt-2 text-sm leading-relaxed",
+          "mt-2 text-body-sm leading-relaxed",
           inverse ? "text-inverse-muted" : "text-muted-foreground",
         )}
       >

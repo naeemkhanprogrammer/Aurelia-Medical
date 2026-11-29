@@ -23,7 +23,7 @@ export function StatsBand({ title, stats }: StatsBandProps) {
             {stats.map((stat) => (
               <div key={stat.id} className="flex flex-col items-center">
                 {/* dt precedes dd in the DOM (valid <dl>); CSS reorders it visually below the ring. */}
-                <dt className="order-last mt-3 max-w-[12rem] text-center text-sm font-medium text-muted-foreground">
+                <dt className="order-last mt-3 max-w-[12rem] text-center text-body-sm font-medium text-muted-foreground">
                   {stat.label}
                 </dt>
                 <dd>
@@ -33,7 +33,9 @@ export function StatsBand({ title, stats }: StatsBandProps) {
                       {numberFormatter.format(stat.value)}
                       {stat.suffix}
                       {stat.unit && (
-                        <span className="ml-1 font-sans text-sm font-semibold">{stat.unit}</span>
+                        <span className="ml-1 font-sans text-body-sm font-semibold">
+                          {stat.unit}
+                        </span>
                       )}
                     </span>
                   </ProgressRing>

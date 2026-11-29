@@ -12,9 +12,7 @@ export function ExternalResourceList({ resources }: { resources: readonly Extern
             href={resource.href}
             className="group flex h-full flex-col rounded-xl border border-border bg-surface p-6 shadow-card transition-[border-color,box-shadow] hover:border-accent-300 hover:shadow-raised"
           >
-            <span className="text-xs font-semibold tracking-wide text-accent-ink uppercase">
-              {resource.organization}
-            </span>
+            <span className="text-label text-accent-ink uppercase">{resource.organization}</span>
             <span className="mt-2 inline-flex items-center gap-1.5 font-semibold text-heading">
               {resource.title}
               <ArrowUpRight
@@ -22,7 +20,7 @@ export function ExternalResourceList({ resources }: { resources: readonly Extern
                 className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </span>
-            <span className="mt-2 text-sm text-muted-foreground">{resource.description}</span>
+            <span className="mt-2 text-body-sm text-muted-foreground">{resource.description}</span>
           </ExternalLink>
         </li>
       ))}

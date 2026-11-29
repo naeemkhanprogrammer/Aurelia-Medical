@@ -90,7 +90,7 @@ export function Carousel({ label, children, itemClassName, className }: Carousel
         <div className="mt-6 flex justify-end gap-2 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2 lg:justify-between">
           <Button
             variant="outline"
-            size="icon-sm"
+            size="icon"
             onClick={() => scrollByItem(-1)}
             disabled={edges.atStart}
             aria-label={uiStrings.previous}
@@ -100,7 +100,7 @@ export function Carousel({ label, children, itemClassName, className }: Carousel
           </Button>
           <Button
             variant="outline"
-            size="icon-sm"
+            size="icon"
             onClick={() => scrollByItem(1)}
             disabled={edges.atEnd}
             aria-label={uiStrings.next}

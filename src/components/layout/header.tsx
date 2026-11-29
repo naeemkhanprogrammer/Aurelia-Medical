@@ -25,7 +25,7 @@ export function Header() {
         </Link>
         <DesktopNav items={mainNav} />
         <div className="flex items-center gap-2">
-          <BookingLink size="md" className="hidden sm:inline-flex" />
+          <BookingLink className="hidden sm:inline-flex" />
           <MobileNavToggle />
         </div>
       </Container>

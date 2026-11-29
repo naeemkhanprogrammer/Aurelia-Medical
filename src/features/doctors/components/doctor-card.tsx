@@ -40,12 +40,12 @@ export function DoctorCard({ doctor, headingLevel: Heading = "h3", className }: 
             {doctor.name}
           </Link>
         </Heading>
-        <p className="mt-1 text-sm font-semibold text-accent-ink">{doctor.title}</p>
+        <p className="mt-1 text-body-sm font-semibold text-accent-ink">{doctor.title}</p>
         {doctor.credentials && (
-          <p className="mt-3 text-xs text-muted-foreground">{doctor.credentials}</p>
+          <p className="mt-3 text-caption text-muted-foreground">{doctor.credentials}</p>
         )}
         {display.yearsOfExperience && doctor.yearsOfExperience !== undefined && (
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-caption text-muted-foreground">
             {uiStrings.yearsExperience(doctor.yearsOfExperience)}
           </p>
         )}

@@ -20,18 +20,12 @@ export function DocumentList({ documents, downloadLabel, comingSoonLabel }: Docu
             <FileText aria-hidden className="size-6" strokeWidth={1.5} />
           </span>
           <div className="flex-1">
-            <p className="text-xs font-semibold tracking-wide text-accent-ink uppercase">
-              {doc.category}
-            </p>
-            <h3 className="mt-1 font-sans text-base font-semibold">{doc.title}</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{doc.description}</p>
+            <p className="text-label text-accent-ink uppercase">{doc.category}</p>
+            <h3 className="mt-1 font-sans text-title">{doc.title}</h3>
+            <p className="mt-1 text-body-sm text-muted-foreground">{doc.description}</p>
           </div>
           {doc.file ? (
-            <a
-              href={doc.file.href}
-              download
-              className={buttonVariants({ variant: "outline", size: "sm" })}
-            >
+            <a href={doc.file.href} download className={buttonVariants({ variant: "outline" })}>
               <Download aria-hidden />
               {downloadLabel}
               <span className="text-muted-foreground">

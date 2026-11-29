@@ -36,14 +36,14 @@ export function OpenStatus({ size = "sm", className }: OpenStatusProps) {
       role="status"
       className={cn(
         "inline-flex flex-wrap items-center gap-x-2.5 gap-y-1",
-        size === "md" ? "text-base" : "text-sm",
+        size === "md" ? "text-body" : "text-body-sm",
         className,
       )}
     >
       <span
         className={cn(
           "inline-flex items-center gap-1.5 rounded-full font-semibold",
-          size === "md" ? "px-3 py-1 text-sm" : "px-2.5 py-0.5 text-xs",
+          size === "md" ? "px-3 py-1 text-body-sm" : "px-2.5 py-0.5 text-caption",
           isOpen
             ? "bg-primary-50 text-success ring-1 ring-success/30"
             : "bg-surface-muted text-muted-foreground ring-1 ring-border",

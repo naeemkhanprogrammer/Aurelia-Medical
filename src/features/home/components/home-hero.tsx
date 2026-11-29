@@ -30,14 +30,14 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
               <p className="mt-6 max-w-lg text-lead text-inverse-muted">{hero.description}</p>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <BookingLink variant="accent" size="lg" label={hero.primaryCtaLabel} />
-                <ButtonLink href={hero.secondaryCta.href} variant="outline-inverse" size="lg">
+                <BookingLink variant="accent" label={hero.primaryCtaLabel} />
+                <ButtonLink href={hero.secondaryCta.href} variant="outline-inverse">
                   <UserRound aria-hidden />
                   {hero.secondaryCta.label}
                 </ButtonLink>
               </div>
 
-              <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-inverse-muted">
+              <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-body-sm text-inverse-muted">
                 {hero.trustPoints.map((point) => (
                   <li key={point.label} className="inline-flex items-center gap-2">
                     <Icon name={point.icon} className="size-4.5 text-accent" />

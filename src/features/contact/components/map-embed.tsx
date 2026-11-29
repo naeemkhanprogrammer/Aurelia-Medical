@@ -49,20 +49,20 @@ export function MapEmbed({ enabled }: { enabled: boolean }) {
         <p className="mt-4 font-semibold text-heading">{formatAddress(address)}</p>
         {enabled && (
           <>
-            <p className="mt-3 text-sm font-semibold text-heading">{t.consentTitle}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{t.consentDescription}</p>
+            <p className="mt-3 text-body-sm font-semibold text-heading">{t.consentTitle}</p>
+            <p className="mt-1 text-caption text-muted-foreground">{t.consentDescription}</p>
           </>
         )}
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           {enabled && (
-            <Button onClick={() => setLoaded(true)} size="sm">
+            <Button onClick={() => setLoaded(true)}>
               <MapPin aria-hidden />
               {t.loadLabel}
             </Button>
           )}
           <ExternalLink
             href={map.directionsUrl}
-            className={cn(buttonVariants({ variant: enabled ? "outline" : "primary", size: "sm" }))}
+            className={cn(buttonVariants({ variant: enabled ? "outline" : "primary" }))}
           >
             <Navigation aria-hidden />
             {contactPageContent.visit.directionsLabel}

@@ -22,10 +22,8 @@ export function LegalDocument({
     <Section>
       <Container className="grid gap-12 lg:grid-cols-[16rem_1fr]">
         <nav aria-label={tocLabel} className="lg:sticky lg:top-28 lg:self-start">
-          <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-            {tocLabel}
-          </p>
-          <ol className="mt-4 flex flex-col gap-2 border-l border-border text-sm">
+          <p className="text-label text-muted-foreground uppercase">{tocLabel}</p>
+          <ol className="mt-4 flex flex-col gap-2 border-l border-border text-body-sm">
             {sections.map((section) => (
               <li key={section.id}>
                 <a
@@ -40,7 +38,7 @@ export function LegalDocument({
         </nav>
 
         <article className="max-w-prose">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-body-sm text-muted-foreground">
             {lastUpdatedLabel}:{" "}
             <time dateTime={lastUpdated}>{dateFormatter.format(new Date(lastUpdated))}</time>
           </p>

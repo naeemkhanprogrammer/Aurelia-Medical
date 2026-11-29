@@ -9,6 +9,10 @@
 @theme {
   --color-*: initial;
   --font-*: initial;
+  /* Only the design-token type scale exists (no default text-sm, leading-7, font-black…). */
+  --text-*: initial;
+  --font-weight-*: initial;
+  --leading-*: initial;
 }
 
 @theme inline {
@@ -73,21 +77,61 @@
     var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
 
-  --text-eyebrow: 0.75rem;
-  --text-eyebrow--line-height: 1.2;
-  --text-eyebrow--letter-spacing: 0.18em;
-  --text-display: clamp(2.75rem, 1.6rem + 3.6vw, 4.75rem);
-  --text-display--line-height: 1.02;
-  --text-h1: clamp(2.5rem, 1.7rem + 2.6vw, 4rem);
-  --text-h1--line-height: 1.05;
-  --text-h2: clamp(2rem, 1.5rem + 1.6vw, 3rem);
-  --text-h2--line-height: 1.1;
-  --text-h3: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
-  --text-h3--line-height: 1.2;
-  --text-h4: 1.25rem;
-  --text-h4--line-height: 1.3;
-  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --text-lead--line-height: 1.7;
+  /* Type scale → tokens.css § 4. Each utility sets size + line-height (+ weight/tracking). */
+  --font-weight-normal: var(--type-weight-regular);
+  --font-weight-medium: var(--type-weight-medium);
+  --font-weight-semibold: var(--type-weight-semibold);
+  --font-weight-bold: var(--type-weight-bold);
+
+  --leading-none: var(--type-leading-none);
+  --leading-tight: var(--type-leading-tight);
+  --leading-snug: var(--type-leading-snug);
+  --leading-normal: var(--type-leading-normal);
+  --leading-relaxed: var(--type-leading-relaxed);
+
+  --text-display: var(--type-display);
+  --text-display--line-height: var(--type-display-leading);
+  --text-h1: var(--type-h1);
+  --text-h1--line-height: var(--type-h1-leading);
+  --text-h2: var(--type-h2);
+  --text-h2--line-height: var(--type-h2-leading);
+  --text-h3: var(--type-h3);
+  --text-h3--line-height: var(--type-h3-leading);
+  --text-h4: var(--type-h4);
+  --text-h4--line-height: var(--type-h4-leading);
+  --text-title: var(--type-title);
+  --text-title--line-height: var(--type-title-leading);
+  --text-title--font-weight: var(--type-weight-semibold);
+  --text-lead: var(--type-lead);
+  --text-lead--line-height: var(--type-lead-leading);
+  --text-body: var(--type-body);
+  --text-body--line-height: var(--type-body-leading);
+  --text-body-sm: var(--type-body-sm);
+  --text-body-sm--line-height: var(--type-body-sm-leading);
+  --text-caption: var(--type-caption);
+  --text-caption--line-height: var(--type-caption-leading);
+  --text-label: var(--type-label);
+  --text-label--line-height: var(--type-label-leading);
+  --text-label--font-weight: var(--type-weight-semibold);
+  --text-label--letter-spacing: var(--type-label-tracking);
+  --text-eyebrow: var(--type-eyebrow);
+  --text-eyebrow--line-height: var(--type-eyebrow-leading);
+  --text-eyebrow--letter-spacing: var(--type-eyebrow-tracking);
+  --text-button: var(--type-button);
+  --text-button--line-height: var(--type-button-leading);
+  --text-button--font-weight: var(--type-weight-semibold);
+  --text-micro: var(--type-micro);
+  --text-micro--line-height: var(--type-leading-none);
+  --text-micro--font-weight: var(--type-weight-bold);
+  --text-micro--letter-spacing: var(--type-micro-tracking);
+  --text-monogram: var(--type-monogram);
+  --text-monogram--line-height: var(--type-leading-none);
+  --text-monogram--font-weight: var(--type-weight-semibold);
+  --text-monogram--letter-spacing: var(--type-monogram-tracking);
+
+  /* Buttons → tokens.css § 5 */
+  --spacing-button-h: var(--button-height);
+  --spacing-button-x: var(--button-padding-x);
 
   /* Radii */
   --radius-sm: 0.5rem;
@@ -158,6 +202,8 @@
     background-color: var(--canvas);
     color: var(--foreground);
     font-family: var(--font-sans);
+    font-size: var(--type-body);
+    line-height: var(--type-body-leading);
     font-feature-settings: "kern", "liga";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -168,9 +214,27 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    font-weight: 600;
+    font-weight: var(--type-weight-semibold);
     color: var(--heading);
     text-wrap: balance;
+  }
+
+  /* Scale defaults for headings without a size utility (utilities override these). */
+  h1 {
+    font-size: var(--type-h1);
+    line-height: var(--type-h1-leading);
+  }
+  h2 {
+    font-size: var(--type-h2);
+    line-height: var(--type-h2-leading);
+  }
+  h3 {
+    font-size: var(--type-h3);
+    line-height: var(--type-h3-leading);
+  }
+  h4 {
+    font-size: var(--type-h4);
+    line-height: var(--type-h4-leading);
   }
 
   p {

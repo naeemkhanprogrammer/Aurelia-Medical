@@ -40,7 +40,7 @@ export function DoctorDirectory({ doctors, specialties }: DoctorDirectoryProps) 
           onChange={setActive}
           options={options.map((option) => ({ value: option.slug, label: option.name }))}
         />
-        <p aria-live="polite" className="text-sm text-muted-foreground">
+        <p aria-live="polite" className="text-body-sm text-muted-foreground">
           {t.resultsLabel(visible.length)}
         </p>
       </div>

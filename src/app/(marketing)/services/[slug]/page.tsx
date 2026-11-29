@@ -79,7 +79,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
           </span>
         }
       >
-        <BookingLink variant="accent" size="lg" serviceSlug={service.slug} />
+        <BookingLink variant="accent" serviceSlug={service.slug} />
       </PageHero>
 
       <Section>
@@ -109,10 +109,8 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
 
           <aside className="flex flex-col gap-6">
             <Card>
-              <h2 className="font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">
-                {t.whoTitle}
-              </h2>
-              <ul className="mt-3 flex flex-col gap-2 text-sm">
+              <h2 className="font-sans text-label text-muted-foreground uppercase">{t.whoTitle}</h2>
+              <ul className="mt-3 flex flex-col gap-2 text-body-sm">
                 {service.whoItsFor.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -120,7 +118,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
             </Card>
 
             <Card variant="inverse" padding="lg">
-              <span className="flex items-center gap-2 text-sm font-semibold text-accent">
+              <span className="flex items-center gap-2 text-body-sm font-semibold text-accent">
                 {service.referralRequired ? (
                   <Info aria-hidden className="size-4" />
                 ) : (
@@ -128,7 +126,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
                 )}
                 {service.referralRequired ? t.referralTitle : t.noReferralTitle}
               </span>
-              <p className="mt-3 text-sm text-inverse-muted">
+              <p className="mt-3 text-body-sm text-inverse-muted">
                 {service.referralRequired ? t.referralDescription : t.noReferralDescription}
               </p>
               <div className="mt-6 flex flex-col gap-3">
@@ -140,7 +138,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
               {service.referralRequired && isRouteListed(t.referralHref) && (
                 <Link
                   href={t.referralHref}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-soft underline-offset-4 hover:underline"
+                  className="mt-5 inline-flex items-center gap-1.5 text-body-sm font-semibold text-accent-soft underline-offset-4 hover:underline"
                 >
                   {t.referralLinkLabel}
                   <ArrowRight aria-hidden className="size-4" />

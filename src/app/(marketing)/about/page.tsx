@@ -49,7 +49,7 @@ export default async function AboutPage() {
               <blockquote className="mt-6 font-heading text-h3 text-inverse-foreground italic">
                 <p>{content.story.quote}</p>
               </blockquote>
-              <figcaption className="mt-6 text-sm font-semibold text-accent-soft">
+              <figcaption className="mt-6 text-body-sm font-semibold text-accent-soft">
                 — {content.story.quoteAttribution}
               </figcaption>
             </figure>

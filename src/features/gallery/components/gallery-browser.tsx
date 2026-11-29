@@ -43,7 +43,7 @@ export function GalleryBrowser({ images, categories }: GalleryBrowserProps) {
           value={category}
           onChange={changeCategory}
         />
-        <p aria-live="polite" className="text-sm text-muted-foreground">
+        <p aria-live="polite" className="text-body-sm text-muted-foreground">
           {t.resultsLabel(visible.length)}
         </p>
       </div>

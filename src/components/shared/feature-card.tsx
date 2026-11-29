@@ -34,11 +34,13 @@ export function FeatureCard({
       <span className="grid size-14 place-items-center rounded-full bg-accent-50 text-accent-ink ring-1 ring-accent-200 transition-colors group-hover:bg-accent-100">
         <Icon name={icon} className="size-7" />
       </span>
-      <Heading className="mt-5 font-sans text-base font-semibold text-heading">{title}</Heading>
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+      <Heading className="mt-5 font-sans text-title text-heading">{title}</Heading>
+      <p className="mt-2 flex-1 text-body-sm leading-relaxed text-muted-foreground">
+        {description}
+      </p>
       <Link
         href={href}
-        className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-heading after:absolute after:inset-0 after:rounded-xl after:content-['']"
+        className="mt-5 inline-flex items-center gap-1.5 text-body-sm font-semibold text-heading after:absolute after:inset-0 after:rounded-xl after:content-['']"
       >
         {linkLabel}
         <span className="sr-only">: {title}</span>

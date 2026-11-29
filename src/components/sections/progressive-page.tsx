@@ -30,9 +30,9 @@ export function ProgressivePage({ content, breadcrumbs }: ProgressivePageProps) 
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <PageHero intro={content.hero} breadcrumbs={breadcrumbs}>
-        {primary && <CtaButton cta={primary} variant="accent" size="lg" />}
+        {primary && <CtaButton cta={primary} variant="accent" />}
         {secondary.map((cta) => (
-          <CtaButton key={cta.label} cta={cta} variant="outline-inverse" size="lg" />
+          <CtaButton key={cta.label} cta={cta} variant="outline-inverse" />
         ))}
       </PageHero>
 
@@ -61,7 +61,9 @@ export function ProgressivePage({ content, breadcrumbs }: ProgressivePageProps) 
             <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-accent-ink" />
             <div>
               <p className="font-semibold text-heading">{content.noticeTitle}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{content.notice}</p>
+              <p className="mt-1 text-body-sm leading-relaxed text-muted-foreground">
+                {content.notice}
+              </p>
             </div>
           </aside>
 

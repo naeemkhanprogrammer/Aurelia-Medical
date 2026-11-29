@@ -28,7 +28,7 @@ export default function NotFound() {
             .filter((item) => item.href !== routes.home)
             .map((item) => (
               <li key={item.href}>
-                <ButtonLink href={item.href} variant="soft" size="sm">
+                <ButtonLink href={item.href} variant="soft">
                   {item.label}
                 </ButtonLink>
               </li>

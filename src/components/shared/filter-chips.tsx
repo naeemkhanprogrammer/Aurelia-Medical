@@ -29,7 +29,7 @@ export function FilterChips({ options, value, onChange, label, className }: Filt
             aria-pressed={pressed}
             onClick={() => onChange(option.value)}
             className={cn(
-              "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+              "h-button-h rounded-full border px-button-x text-button transition-colors",
               pressed
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border-strong bg-surface text-muted-foreground hover:border-primary hover:text-heading",

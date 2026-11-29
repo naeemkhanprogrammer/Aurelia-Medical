@@ -42,10 +42,10 @@ export function HeroVisual({ hero }: { hero: HeroContent }) {
             <Icon name={first.icon} className="size-5" />
           </span>
           <span>
-            <span className="block text-sm font-semibold text-inverse-foreground">
+            <span className="block text-body-sm font-semibold text-inverse-foreground">
               {first.title}
             </span>
-            <span className="block text-xs text-inverse-muted">{first.caption}</span>
+            <span className="block text-caption text-inverse-muted">{first.caption}</span>
           </span>
         </div>
       )}
@@ -55,10 +55,10 @@ export function HeroVisual({ hero }: { hero: HeroContent }) {
             <Icon name={second.icon} className="size-5" />
           </span>
           <span>
-            <span className="block text-sm font-semibold text-inverse-foreground">
+            <span className="block text-body-sm font-semibold text-inverse-foreground">
               {second.title}
             </span>
-            <span className="block text-xs text-inverse-muted">{second.caption}</span>
+            <span className="block text-caption text-inverse-muted">{second.caption}</span>
           </span>
         </div>
       )}

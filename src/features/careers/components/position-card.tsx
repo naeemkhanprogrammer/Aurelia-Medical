@@ -15,7 +15,7 @@ export function PositionCard({ position }: { position: CareerPosition }) {
       <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
         <div>
           <h3 className="text-h3">{position.title}</h3>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-body-sm text-muted-foreground">
             <li className="inline-flex items-center gap-1.5">
               <Briefcase aria-hidden className="size-4 text-accent-ink" />
               {position.department}
@@ -43,23 +43,23 @@ export function PositionCard({ position }: { position: CareerPosition }) {
       </div>
 
       <details className="group mt-5 border-t border-border pt-4">
-        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm text-sm font-semibold text-heading [&::-webkit-details-marker]:hidden">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-sm text-body-sm font-semibold text-heading [&::-webkit-details-marker]:hidden">
           {t.detailsLabel}
           <span className="sr-only">: {position.title}</span>
           <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
         </summary>
         <div className="mt-5 grid gap-8 md:grid-cols-2">
           <div>
-            <h4 className="font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+            <h4 className="font-sans text-label text-muted-foreground uppercase">
               {t.responsibilitiesLabel}
             </h4>
-            <CheckList items={position.responsibilities} className="mt-3 text-sm" />
+            <CheckList items={position.responsibilities} className="mt-3 text-body-sm" />
           </div>
           <div>
-            <h4 className="font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+            <h4 className="font-sans text-label text-muted-foreground uppercase">
               {t.requirementsLabel}
             </h4>
-            <CheckList items={position.requirements} className="mt-3 text-sm" />
+            <CheckList items={position.requirements} className="mt-3 text-body-sm" />
           </div>
         </div>
       </details>

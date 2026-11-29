@@ -20,10 +20,10 @@ export function CtaBand({ content }: { content: CtaBandContent }) {
               <p className="mt-3 text-lead text-inverse-muted">{content.description}</p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-              <BookingLink variant="accent" size="lg" label={content.primaryLabel} />
+              <BookingLink variant="accent" label={content.primaryLabel} />
               <PhoneLink
                 prefix={content.phoneLabel}
-                className={buttonVariants({ variant: "outline-inverse", size: "lg" })}
+                className={buttonVariants({ variant: "outline-inverse" })}
               />
             </div>
           </div>

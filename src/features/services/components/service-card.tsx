@@ -29,7 +29,7 @@ export function ServiceCard({ service }: { service: Service }) {
       <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{service.summary}</p>
       <span
         aria-hidden
-        className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-heading"
+        className="mt-6 inline-flex items-center gap-1.5 text-body-sm font-semibold text-heading"
       >
         {uiStrings.learnMore}
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />

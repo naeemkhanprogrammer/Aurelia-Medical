@@ -41,15 +41,15 @@ function ContactMethod({
       <span className="grid size-12 place-items-center rounded-full bg-accent-50 text-accent-ink ring-1 ring-accent-200 [&_svg]:size-5">
         {icon}
       </span>
-      <h3 className="mt-5 font-sans text-base font-semibold">{label}</h3>
-      <p className="mt-1 flex-1 text-sm text-muted-foreground">{description}</p>
+      <h3 className="mt-5 font-sans text-title">{label}</h3>
+      <p className="mt-1 flex-1 text-body-sm text-muted-foreground">{description}</p>
       <div className="mt-4">{children}</div>
     </Card>
   );
 }
 
 const valueLink =
-  "text-lg font-semibold text-heading underline-offset-4 hover:underline break-words";
+  "text-lead font-semibold text-heading underline-offset-4 hover:underline break-words";
 
 export default function ContactPage() {
   const { phone, fax, email, address, hours, hoursNote, visitInfo } = contactConfig;
@@ -91,7 +91,7 @@ export default function ContactPage() {
                     <ExternalLink
                       href={externalLinks.enquiries.url}
                       isPlaceholder={externalLinks.enquiries.isPlaceholder}
-                      className={buttonVariants({ variant: "primary", size: "sm" })}
+                      className={buttonVariants({ variant: "primary" })}
                     >
                       {m.enquiry.action}
                       <ArrowUpRight aria-hidden />
@@ -116,11 +116,11 @@ export default function ContactPage() {
                   label={m.fax.label}
                   description={m.fax.description}
                 >
-                  <p className="text-lg font-semibold text-heading">{fax.display}</p>
+                  <p className="text-lead font-semibold text-heading">{fax.display}</p>
                 </ContactMethod>
               </li>
             </ul>
-            <p className="mt-5 flex items-start gap-2 text-sm text-muted-foreground">
+            <p className="mt-5 flex items-start gap-2 text-body-sm text-muted-foreground">
               <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
               {content.privacyNote}
             </p>
@@ -131,7 +131,7 @@ export default function ContactPage() {
               <h2 className="text-h3">{content.hours.title}</h2>
               <OpenStatus className="mt-3 min-h-7" />
               <TimeZoneNote className="mt-2" />
-              <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-sm">
+              <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 text-body-sm">
                 {hours.map((entry) => (
                   <div key={entry.label} className="contents">
                     <dt className="font-medium text-heading">{entry.label}</dt>
@@ -141,17 +141,17 @@ export default function ContactPage() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-4 text-xs text-muted-foreground">{hoursNote}</p>
+              <p className="mt-4 text-caption text-muted-foreground">{hoursNote}</p>
             </Card>
 
             <Card variant="inverse" padding="lg">
               <h2 className="text-h3 text-inverse-foreground">{content.visit.title}</h2>
-              <address className="mt-3 text-sm text-inverse-muted not-italic">
+              <address className="mt-3 text-body-sm text-inverse-muted not-italic">
                 {line1}
                 <br />
                 {line2}
               </address>
-              <dl className="mt-6 flex flex-col gap-4 text-sm">
+              <dl className="mt-6 flex flex-col gap-4 text-body-sm">
                 {visitInfo.map((item) => (
                   <div key={item.title}>
                     <dt className="font-semibold text-accent-soft">{item.title}</dt>

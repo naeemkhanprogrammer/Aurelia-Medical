@@ -37,7 +37,7 @@ export function DoctorAvatar({ doctor, sizes, className, preload }: DoctorAvatar
           aria-label={doctor.name}
         >
           <LogoMark className="absolute -right-6 -bottom-8 -z-10 size-40 opacity-10" />
-          <span className="font-heading text-[clamp(2.5rem,6vw,3.5rem)] font-semibold tracking-wider text-accent-soft">
+          <span className="font-heading text-monogram text-accent-soft">
             {getInitials(doctor.name)}
           </span>
         </div>

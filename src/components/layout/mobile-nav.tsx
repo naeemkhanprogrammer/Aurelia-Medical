@@ -93,7 +93,7 @@ export function MobileNav({ items, secondaryItems }: MobileNavProps) {
                 <NavLink
                   item={item}
                   onNavigate={close}
-                  className="block rounded-md px-4 py-2.5 text-sm font-medium text-muted-foreground hover:bg-primary-50 hover:text-heading"
+                  className="block rounded-md px-4 py-2.5 text-body-sm font-medium text-muted-foreground hover:bg-primary-50 hover:text-heading"
                   activeClassName="text-heading"
                 />
               </li>
@@ -102,10 +102,10 @@ export function MobileNav({ items, secondaryItems }: MobileNavProps) {
         </nav>
 
         <div className="flex flex-col gap-3 border-t border-border p-5">
-          <BookingLink variant="primary" size="lg" className="w-full" />
+          <BookingLink variant="primary" className="w-full" />
           <PhoneLink
             prefix={uiStrings.callUs}
-            className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}
+            className={cn(buttonVariants({ variant: "outline" }), "w-full")}
           />
         </div>
       </div>

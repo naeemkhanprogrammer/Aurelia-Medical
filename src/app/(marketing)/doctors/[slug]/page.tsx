@@ -27,8 +27,7 @@ import { breadcrumbJsonLd, providerJsonLd } from "@/lib/seo/json-ld";
 import { formatNameWithCredentials } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo/metadata";
 
-const asideHeading =
-  "font-sans text-sm font-semibold tracking-wide text-muted-foreground uppercase";
+const asideHeading = "font-sans text-label text-muted-foreground uppercase";
 
 /** Unknown slugs 404 instead of rendering on demand. */
 export const dynamicParams = false;
@@ -163,13 +162,13 @@ export default async function DoctorProfilePage({ params }: PageProps<"/doctors/
 
             <Card variant="inverse" padding="lg">
               <h2 className="text-h3 text-inverse-foreground">{t.bookTitle}</h2>
-              <p className="mt-2 text-sm text-inverse-muted">{t.bookDescription}</p>
+              <p className="mt-2 text-body-sm text-inverse-muted">{t.bookDescription}</p>
               <div className="mt-6 flex flex-col gap-3">
                 <BookingLink variant="accent" serviceSlug={services[0]?.slug} className="w-full" />
                 <PhoneLink className={`${buttonVariants({ variant: "outline-inverse" })} w-full`} />
               </div>
               {needsReferral && (
-                <p className="mt-5 flex gap-2 text-xs text-inverse-muted">
+                <p className="mt-5 flex gap-2 text-caption text-inverse-muted">
                   <Info aria-hidden className="size-4 shrink-0 text-accent" />
                   <span>
                     {t.referralNote}

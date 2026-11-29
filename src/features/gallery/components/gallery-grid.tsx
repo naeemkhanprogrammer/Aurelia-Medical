@@ -88,9 +88,7 @@ function GalleryTile({ image, category, onOpen, priority = false }: GalleryTileP
       <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-primary/85 via-primary/40 to-transparent p-4 pt-12 text-left transition-opacity duration-300 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-visible:opacity-100">
         <span>
           {category && (
-            <span className="block text-xs font-semibold tracking-wide text-accent-soft uppercase">
-              {category}
-            </span>
+            <span className="block text-label text-accent-soft uppercase">{category}</span>
           )}
           <span className="mt-1 block font-heading text-h4 font-semibold text-inverse-foreground">
             {image.caption}

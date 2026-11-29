@@ -21,7 +21,7 @@ export function Breadcrumbs({ items, tone = "default", className }: BreadcrumbsP
     <nav aria-label={uiStrings.breadcrumbLabel} className={className}>
       <ol
         className={cn(
-          "flex flex-wrap items-center gap-1.5 text-sm",
+          "flex flex-wrap items-center gap-1.5 text-body-sm",
           tone === "inverse" ? "text-inverse-muted" : "text-muted-foreground",
         )}
       >

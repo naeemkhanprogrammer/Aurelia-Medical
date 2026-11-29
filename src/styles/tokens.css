@@ -2,9 +2,10 @@
  * ─────────────────────────────────────────────────────────────────────────────
  * Aurelia Medical and Walk-in Clinic — Design tokens
  * ─────────────────────────────────────────────────────────────────────────────
- * SINGLE SOURCE OF TRUTH for colour. Change a value in "1. Brand primitives"
- * and every shade, surface, border, button and focus ring across the site
- * updates automatically (all other colours are derived with `color-mix`).
+ * SINGLE SOURCE OF TRUTH for colour, typography and button sizing. Change a value in
+ * "1. Brand primitives" and every shade, surface, border, button and focus ring across the
+ * site updates automatically (all other colours are derived with `color-mix`). Change a
+ * "4. Typography" or "5. Buttons" token and every heading, paragraph or button follows.
  *
  * Layers:
  *   1. Brand primitives   — the only hex values in the codebase.
@@ -96,4 +97,53 @@
   /* Elevation — tinted with the primary colour so shadows feel on-brand */
   --shadow-color: color-mix(in srgb, var(--brand-primary) 10%, transparent);
   --shadow-color-strong: color-mix(in srgb, var(--brand-primary) 18%, transparent);
+
+  /* ── 4. Typography (the ONLY type scale — see docs/03-design-system.md) ─── */
+  --type-weight-regular: 400;
+  --type-weight-medium: 500;
+  --type-weight-semibold: 600;
+  --type-weight-bold: 700;
+
+  --type-leading-none: 1;
+  --type-leading-tight: 1.2;
+  --type-leading-snug: 1.375;
+  --type-leading-normal: 1.5;
+  --type-leading-relaxed: 1.65;
+
+  --type-display: clamp(2.5rem, 1.75rem + 2.4vw, 4rem);
+  --type-display-leading: 1.05;
+  --type-h1: clamp(2.25rem, 1.75rem + 1.6vw, 3.25rem);
+  --type-h1-leading: 1.08;
+  --type-h2: clamp(1.875rem, 1.5rem + 1.2vw, 2.75rem);
+  --type-h2-leading: 1.12;
+  --type-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
+  --type-h3-leading: 1.2;
+  --type-h4: 1.25rem;
+  --type-h4-leading: 1.3;
+  --type-title: 1rem;
+  --type-title-leading: 1.4;
+  --type-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --type-lead-leading: 1.65;
+  --type-body: 1rem;
+  --type-body-leading: 1.65;
+  --type-body-sm: 0.875rem;
+  --type-body-sm-leading: 1.55;
+  --type-caption: 0.75rem;
+  --type-caption-leading: 1.45;
+  --type-label: 0.75rem;
+  --type-label-leading: 1.3;
+  --type-label-tracking: 0.08em;
+  --type-eyebrow: 0.75rem;
+  --type-eyebrow-leading: 1.2;
+  --type-eyebrow-tracking: 0.18em;
+  --type-button: 0.875rem;
+  --type-button-leading: 1;
+  --type-micro: 0.625rem;
+  --type-micro-tracking: 0.08em;
+  --type-monogram: clamp(2.5rem, 6vw, 3.5rem);
+  --type-monogram-tracking: 0.05em;
+
+  /* ── 5. Buttons (one standard size, modelled on the navbar "Book Appointment") ── */
+  --button-height: 2.75rem;
+  --button-padding-x: 1.5rem;
 }

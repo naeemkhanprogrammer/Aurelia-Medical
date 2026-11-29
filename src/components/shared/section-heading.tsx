@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
+import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { cn } from "@/lib/cn";
 import type { SectionIntro } from "@/types/common";
@@ -68,17 +69,12 @@ export function SectionHeading({
         <Link
           href={intro.cta.href}
           className={cn(
-            "group mt-2 inline-flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors",
-            inverse
-              ? "bg-inverse-raised text-inverse-foreground hover:bg-inverse-border"
-              : "bg-primary-100 text-heading hover:bg-primary-200",
+            buttonVariants({ variant: inverse ? "outline-inverse" : "soft" }),
+            "group mt-2 w-fit",
           )}
         >
           {intro.cta.label}
-          <ArrowRight
-            aria-hidden
-            className="size-4 transition-transform group-hover:translate-x-0.5"
-          />
+          <ArrowRight aria-hidden className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}
     </div>

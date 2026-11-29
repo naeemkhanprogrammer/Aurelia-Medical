@@ -28,16 +28,11 @@ export default async function FaqsPage() {
       <Section>
         <Container className="grid gap-12 lg:grid-cols-[16rem_1fr]">
           <nav aria-label={content.jumpToLabel} className="lg:sticky lg:top-28 lg:self-start">
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              {content.jumpToLabel}
-            </p>
+            <p className="text-label text-muted-foreground uppercase">{content.jumpToLabel}</p>
             <ul className="mt-4 flex flex-wrap gap-2 lg:flex-col">
               {categories.map((category) => (
                 <li key={category.id}>
-                  <a
-                    href={`#${category.id}`}
-                    className={buttonVariants({ variant: "soft", size: "sm" })}
-                  >
+                  <a href={`#${category.id}`} className={buttonVariants({ variant: "soft" })}>
                     {category.title}
                   </a>
                 </li>
@@ -54,7 +49,7 @@ export default async function FaqsPage() {
             >
               <div>
                 <h2 className="text-h3 text-inverse-foreground">{content.stillQuestions.title}</h2>
-                <p className="mt-2 text-sm text-inverse-muted">
+                <p className="mt-2 text-body-sm text-inverse-muted">
                   {content.stillQuestions.description}
                 </p>
               </div>

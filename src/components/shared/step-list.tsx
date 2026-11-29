@@ -20,8 +20,10 @@ export function StepList({ steps, className }: { steps: readonly Step[]; classNa
           >
             {index + 1}
           </span>
-          <h3 className="mt-5 font-sans text-base font-semibold">{step.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+          <h3 className="mt-5 font-sans text-title">{step.title}</h3>
+          <p className="mt-2 text-body-sm leading-relaxed text-muted-foreground">
+            {step.description}
+          </p>
         </li>
       ))}
     </ol>

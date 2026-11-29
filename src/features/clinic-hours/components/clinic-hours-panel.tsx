@@ -45,15 +45,15 @@ export function ClinicHoursPanel({ content }: { content: ClinicHoursPanelContent
           <HoursTiles hours={hours} timeZone={timeZone} />
 
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <BookingLink size="lg" label={content.bookLabel} className="w-full" />
+            <BookingLink label={content.bookLabel} className="w-full" />
             <PhoneLink
               prefix={content.callPrefix}
-              className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full")}
+              className={cn(buttonVariants({ variant: "outline" }), "w-full")}
             />
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-border bg-surface-muted px-6 py-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="flex flex-col gap-3 border-t border-border bg-surface-muted px-6 py-4 text-body-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p className="flex items-start gap-2 text-muted-foreground">
             <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-ink" />
             <span>

@@ -34,11 +34,11 @@ export default async function BookAppointmentPage() {
     <>
       <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       <PageHero intro={content.hero} breadcrumbs={breadcrumbs}>
-        <BookingLink variant="accent" size="lg" label={content.continueLabel} />
+        <BookingLink variant="accent" label={content.continueLabel} />
       </PageHero>
 
       <Container className="mt-6">
-        <p className="mx-auto flex max-w-3xl items-start justify-center gap-2 text-center text-sm text-muted-foreground">
+        <p className="mx-auto flex max-w-3xl items-start justify-center gap-2 text-center text-body-sm text-muted-foreground">
           <ShieldCheck aria-hidden className="mt-0.5 size-4 shrink-0 text-success" />
           {content.leavingNotice}
         </p>
@@ -69,8 +69,10 @@ export default async function BookAppointmentPage() {
                     <Icon name={service.icon} className="size-6" />
                   </span>
                   <div className="flex-1">
-                    <h3 className="font-sans text-base font-semibold">{service.name}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{service.shortDescription}</p>
+                    <h3 className="font-sans text-title">{service.name}</h3>
+                    <p className="mt-1 text-body-sm text-muted-foreground">
+                      {service.shortDescription}
+                    </p>
                   </div>
                   <Badge
                     variant={service.referralRequired ? "accent" : "success"}
@@ -81,7 +83,6 @@ export default async function BookAppointmentPage() {
                   <BookingLink
                     serviceSlug={service.slug}
                     variant="outline"
-                    size="sm"
                     showIcon={false}
                     label={`${uiStrings.bookAppointment}`}
                     className="w-fit"
@@ -94,9 +95,9 @@ export default async function BookAppointmentPage() {
           <aside className="flex flex-col gap-6">
             <Card variant="inverse" padding="lg">
               <h2 className="text-h3 text-inverse-foreground">{content.phone.title}</h2>
-              <p className="mt-2 text-sm text-inverse-muted">{content.phone.description}</p>
+              <p className="mt-2 text-body-sm text-inverse-muted">{content.phone.description}</p>
               <PhoneLink className={`${buttonVariants({ variant: "accent" })} mt-6 w-full`} />
-              <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm text-inverse-muted">
+              <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-body-sm text-inverse-muted">
                 {contactConfig.hours.map((entry) => (
                   <div key={entry.label} className="contents">
                     <dt className="text-inverse-foreground">{entry.label}</dt>
@@ -107,12 +108,12 @@ export default async function BookAppointmentPage() {
             </Card>
             <Card>
               <h2 className="text-h4">{content.newPatients.title}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">
+              <p className="mt-2 text-body-sm text-muted-foreground">
                 {content.newPatients.description}
               </p>
               <Link
                 href={content.newPatients.href}
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-heading underline-offset-4 hover:underline"
+                className="mt-4 inline-flex items-center gap-1.5 text-body-sm font-semibold text-heading underline-offset-4 hover:underline"
               >
                 {content.newPatients.linkLabel}
                 <ArrowRight aria-hidden className="size-4" />
