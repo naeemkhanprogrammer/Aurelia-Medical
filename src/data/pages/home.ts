@@ -165,8 +165,6 @@ export const heroCarouselContent = {
   label: "Clinic highlights",
   slideLabel: (index: number, total: number) => `${index} of ${total}`,
   goToSlide: (index: number) => `Show slide ${index}`,
-  pause: "Pause slideshow",
-  play: "Play slideshow",
   dotsLabel: "Choose a slide",
   /** Milliseconds each slide stays before autoplay advances. */
   autoplayDelay: 6000,

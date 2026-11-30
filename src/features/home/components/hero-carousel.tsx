@@ -2,12 +2,10 @@
 
 import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
-import { Pause, Play } from "lucide-react";
 import { domAnimation, LazyMotion, m } from "motion/react";
 import { useEffect, useState, type KeyboardEvent } from "react";
 
 import { HighlightedText } from "@/components/shared/highlighted-text";
-import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { heroCarouselContent as t } from "@/data/pages/home";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
@@ -28,8 +26,8 @@ const textVariants = {
 
 /**
  * Home-hero text carousel (see docs/features/home.md § Hero carousel). Embla moves the slides;
- * autoplay is driven from component state so an explicit pause, hover, focus and reduced motion
- * all win over the timer. Slides share one flex row, so the viewport always has the height of
+ * autoplay is driven from component state: hover and focus pause it, any interaction (dot, swipe,
+ * arrow key) stops it for the visit (WCAG 2.2.2 pause mechanism), reduced motion disables it. Slides share one flex row, so the viewport always has the height of
  * the tallest slide — no layout shift between slides.
  */
 export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
@@ -46,10 +44,11 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
   const [viewportRef, embla] = useEmblaCarousel({ loop: true, duration: 32 }, [autoplay]);
 
   const [selected, setSelected] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
+  /** Set by any user navigation; autoplay then stays off for the rest of the visit. */
+  const [interacted, setInteracted] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  const shouldPlay = !reduceMotion && !userPaused && !hovered && !focused;
+  const shouldPlay = !reduceMotion && !interacted && !hovered && !focused;
 
   useEffect(() => {
     if (!embla) return;
@@ -60,31 +59,36 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
     };
   }, [embla]);
 
-  // Start/stop the timer whenever the conditions change; restart it after a drag.
+  // A swipe/drag counts as interaction.
+  useEffect(() => {
+    if (!embla) return;
+    const onPointerDown = () => setInteracted(true);
+    embla.on("pointerDown", onPointerDown);
+    return () => {
+      embla.off("pointerDown", onPointerDown);
+    };
+  }, [embla]);
+
+  // Start/stop the timer whenever the conditions change.
   useEffect(() => {
     if (!embla) return;
     if (shouldPlay) autoplay.play();
     else autoplay.stop();
-    const onPointerUp = () => {
-      if (shouldPlay) autoplay.play();
-    };
-    embla.on("pointerUp", onPointerUp);
-    return () => {
-      embla.off("pointerUp", onPointerUp);
-    };
   }, [embla, autoplay, shouldPlay]);
 
   const goTo = (index: number) => {
+    setInteracted(true);
     embla?.scrollTo(index, reduceMotion);
-    autoplay.reset();
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
+      setInteracted(true);
       embla?.scrollPrev(reduceMotion);
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
+      setInteracted(true);
       embla?.scrollNext(reduceMotion);
     }
   };
@@ -151,39 +155,27 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
         </div>
       </LazyMotion>
 
-      <div className="mt-hero-stack flex items-center gap-3">
-        <Button
-          variant="outline-inverse"
-          size="icon"
-          aria-label={userPaused || reduceMotion ? t.play : t.pause}
-          aria-pressed={userPaused}
-          onClick={() => setUserPaused((paused) => !paused)}
-          disabled={reduceMotion}
-        >
-          {userPaused || reduceMotion ? <Play aria-hidden /> : <Pause aria-hidden />}
-        </Button>
-        <div role="group" aria-label={t.dotsLabel} className="flex items-center">
-          {slides.map((slide, index) => (
-            <button
-              key={slide.eyebrow}
-              type="button"
-              aria-label={t.goToSlide(index + 1)}
-              aria-current={index === selected || undefined}
-              onClick={() => goTo(index)}
-              className="group grid size-6 place-items-center rounded-full"
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "block h-1.5 rounded-full transition-[width,background-color] duration-300",
-                  index === selected
-                    ? "w-6 bg-accent"
-                    : "w-1.5 bg-inverse-muted/50 group-hover:bg-inverse-foreground",
-                )}
-              />
-            </button>
-          ))}
-        </div>
+      <div role="group" aria-label={t.dotsLabel} className="mt-hero-stack flex items-center">
+        {slides.map((slide, index) => (
+          <button
+            key={slide.eyebrow}
+            type="button"
+            aria-label={t.goToSlide(index + 1)}
+            aria-current={index === selected || undefined}
+            onClick={() => goTo(index)}
+            className="group grid size-6 place-items-center rounded-full"
+          >
+            <span
+              aria-hidden
+              className={cn(
+                "block h-1.5 rounded-full transition-[width,background-color] duration-300",
+                index === selected
+                  ? "w-6 bg-accent"
+                  : "w-1.5 bg-inverse-muted/50 group-hover:bg-inverse-foreground",
+              )}
+            />
+          </button>
+        ))}
       </div>
     </div>
   );

@@ -51,14 +51,20 @@ test.describe("home hero carousel", () => {
     await expect(slide(page, 4)).toHaveAttribute("aria-current", "true");
   });
 
-  test("pause button toggles autoplay", async ({ page }) => {
+  test("has no pause/play button (dots only)", async ({ page }) => {
     await page.goto("/");
-    const pause = page.getByRole("button", { name: "Pause slideshow" });
-    await pause.click();
-    const play = page.getByRole("button", { name: "Play slideshow" });
-    await expect(play).toHaveAttribute("aria-pressed", "true");
-    await play.click();
-    await expect(page.getByRole("button", { name: "Pause slideshow" })).toBeVisible();
+    await expect(carousel(page).getByRole("button", { name: /slideshow/i })).toHaveCount(0);
+    await expect(carousel(page).getByRole("button", { name: /Show slide/ })).toHaveCount(4);
+  });
+
+  test("any interaction stops autoplay for the visit", async ({ page, isMobile }) => {
+    test.skip(isMobile, "timing test runs once (desktop)");
+    await page.goto("/");
+    await page.getByRole("button", { name: "Show slide 2" }).click();
+    await page.mouse.move(0, 0);
+    await page.locator("body").focus();
+    await page.waitForTimeout(7000);
+    await expect(slide(page, 2)).toHaveAttribute("aria-current", "true");
   });
 
   test("autoplay advances when idle", async ({ page, isMobile }) => {
@@ -73,7 +79,6 @@ test.describe("home hero carousel", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
     await page.mouse.move(0, 0);
-    await expect(page.getByRole("button", { name: "Play slideshow" })).toBeDisabled();
     await page.waitForTimeout(7000);
     await expect(slide(page, 1)).toHaveAttribute("aria-current", "true");
   });
