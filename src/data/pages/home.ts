@@ -4,10 +4,37 @@ import type { HomeContent } from "@/types/content";
 /** Home page copy. Hero + trust points confirmed by the clinic (20 Nov 2026). */
 export const homeContent: HomeContent = {
   hero: {
-    titleLines: ["Compassionate care", "for every stage of life"],
-    highlight: "every stage",
-    description:
-      "Premium, evidence-based, patient-centred care for you and your family in Red Deer, Alberta.",
+    // Slide 1 = confirmed hero copy. ⚠️ Slides 2–4: placeholder copy drawn from confirmed site
+    // content — clinic to review/approve (same as other medical copy).
+    slides: [
+      {
+        eyebrow: "Welcome to Aurelia",
+        titleLines: ["Compassionate care", "for every stage of life"],
+        highlight: "every stage",
+        description:
+          "Premium, evidence-based, patient-centred care for you and your family in Red Deer, Alberta.",
+      },
+      {
+        eyebrow: "Our services",
+        titleLines: ["Specialist and family", "care, under one roof"],
+        highlight: "under one roof",
+        description:
+          "Family medicine, internal medicine and allied health, coordinated so nothing falls through the cracks.",
+      },
+      {
+        eyebrow: "Our team",
+        titleLines: ["A team that", "knows you"],
+        highlight: "knows you",
+        description:
+          "Experienced family physicians and a nurse practitioner, now accepting new patients in Red Deer.",
+      },
+      {
+        eyebrow: "Access to care",
+        titleLines: ["Care that fits", "your life"],
+        highlight: "your life",
+        description: "Book online or call us — thoughtful, unhurried appointments close to home.",
+      },
+    ],
     primaryCtaLabel: "Book Appointment",
     secondaryCta: { label: "Meet our team", href: routes.doctors },
     trustPoints: [
@@ -129,3 +156,18 @@ export const homeContent: HomeContent = {
     phoneLabel: "Or call",
   },
 };
+
+/**
+ * Hero carousel labels. Imported directly by the client component (contains formatter
+ * functions, which can't be passed from Server to Client Components).
+ */
+export const heroCarouselContent = {
+  label: "Clinic highlights",
+  slideLabel: (index: number, total: number) => `${index} of ${total}`,
+  goToSlide: (index: number) => `Show slide ${index}`,
+  pause: "Pause slideshow",
+  play: "Play slideshow",
+  dotsLabel: "Choose a slide",
+  /** Milliseconds each slide stays before autoplay advances. */
+  autoplayDelay: 6000,
+} as const;

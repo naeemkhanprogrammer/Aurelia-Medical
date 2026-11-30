@@ -120,10 +120,19 @@ export interface TrustPoint {
   label: string;
 }
 
-export interface HeroContent {
+/** One slide of the home-hero text carousel. */
+export interface HeroSlide {
+  eyebrow: string;
+  /** Rendered one per line from `lg` up — keep each line short enough to fit. */
   titleLines: readonly string[];
+  /** Words within the title shown in italic gold. */
   highlight: string;
   description: string;
+}
+
+export interface HeroContent {
+  /** Text carousel; slide 1's title is the page's <h1>. */
+  slides: readonly HeroSlide[];
   primaryCtaLabel: string;
   secondaryCta: InternalLink;
   trustPoints: readonly TrustPoint[];

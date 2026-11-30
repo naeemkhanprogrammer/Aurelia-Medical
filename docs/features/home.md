@@ -71,3 +71,14 @@ Hero headline "Compassionate care for every stage of life" (highlight "every sta
 - **Per-day view:** `expandHoursByDay()` (`lib/opening-hours.ts`, unit-tested) derives Monday…Sunday from the same data, so per-day differences only need data edits (add one row per day).
 - **Shared components** (`features/clinic-hours`): `HoursTiles` (home card), `HoursList` (footer, Contact page, Booking page) and `HoursViewToggle`. All read the view from `useUiStore#hoursView`, so every instance switches together.
 - **Temporary toggle:** `config/hours-display.ts` — `defaultView: "grouped" | "daily"` and `showViewToggle`. When the client picks a view: set `defaultView` to it and `showViewToggle: false` (one line each; the toggle disappears everywhere).
+
+## Hero carousel (Nov 2026)
+
+The hero **text** (eyebrow, title with gold highlight, description) is a 4-slide carousel; the CTA buttons, trust points, logo graphic and info badges stay fixed.
+
+- **Data:** `data/pages/home.ts#hero.slides` (`HeroSlide`: `eyebrow`, `titleLines`, `highlight`, `description`) + `heroCarouselContent` (labels). Slide 1 = the confirmed hero copy; ⚠️ slides 2–4 are placeholder copy drawn from confirmed site content — **clinic to review/approve**.
+- **Component:** `features/home/components/hero-carousel.tsx` (client). Embla (`embla-carousel-react` + `embla-carousel-autoplay`, pinned 8.6.0) moves the slides (loop, swipe/drag on touch and mouse); `motion` fades/lifts the title and paragraph of the slide that becomes active.
+- **Autoplay:** every 6 s; pauses while hovered, while focus is inside, after the user presses pause, and when the tab is hidden; resumes when hover/focus leave. A pause/play button (standard icon button) controls it. **Reduced motion:** no autoplay and no text animation.
+- **A11y:** `role="region"` + `aria-roledescription="carousel"`, each slide `role="group"` + `aria-roledescription="slide"` + "n of 4"; slide text is `aria-live="polite"` only while paused; dots are buttons ("Show slide n", `aria-current` on the active one, 24 px targets); ←/→ keys move between slides when focus is in the carousel. Slide 1's title is the page's only `<h1>`; other slide titles are styled `<p>`.
+- **No layout shift:** slides sit side by side in a flex row, so the viewport always has the height of the tallest slide (inactive slides stay in layout, just invisible). The first slide renders without an entrance animation (good LCP).
+- **Tests:** `tests/e2e/hero-carousel.spec.ts` (dots, pause/play, keyboard, stable height, reduced motion).

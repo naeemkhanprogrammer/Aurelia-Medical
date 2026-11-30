@@ -2,11 +2,11 @@ import { UserRound } from "lucide-react";
 
 import { Container } from "@/components/layout/container";
 import { BookingLink } from "@/components/shared/booking-link";
-import { HighlightedText } from "@/components/shared/highlighted-text";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import type { HeroContent } from "@/types/content";
 
+import { HeroCarousel } from "./hero-carousel";
 import { HeroVisual } from "./hero-visual";
 
 export function HomeHero({ hero }: { hero: HeroContent }) {
@@ -15,19 +15,9 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
       <Container>
         <div className="relative isolate overflow-hidden rounded-2xl bg-inverse-glow px-6 pt-hero-y pb-hero-bottom sm:px-12 lg:px-16">
           <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-[1.5fr_1fr]">
-            <div>
-              <h1 id="hero-heading" className="text-display text-inverse-foreground">
-                {hero.titleLines.map((line) => (
-                  <span key={line} className="block lg:whitespace-nowrap">
-                    <HighlightedText
-                      text={line}
-                      highlight={hero.highlight}
-                      highlightClassName="text-accent"
-                    />
-                  </span>
-                ))}
-              </h1>
-              <p className="mt-6 max-w-lg text-body text-inverse-muted">{hero.description}</p>
+            {/* min-w-0: the carousel track (4 slides side by side) must not widen the column. */}
+            <div className="min-w-0">
+              <HeroCarousel slides={hero.slides} />
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <BookingLink variant="accent" label={hero.primaryCtaLabel} />
