@@ -77,4 +77,17 @@ test.describe("home hero carousel", () => {
     await page.waitForTimeout(7000);
     await expect(slide(page, 1)).toHaveAttribute("aria-current", "true");
   });
+
+  test("hero + clinic-hours card fit the first screen at 1440×900", async ({ page, isMobile }) => {
+    test.skip(isMobile, "desktop viewport");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const cardBottom = await page.evaluate(
+      () =>
+        document
+          .querySelector("section[aria-labelledby=clinic-hours-heading] > div")!
+          .getBoundingClientRect().bottom,
+    );
+    expect(cardBottom).toBeLessThanOrEqual(900);
+  });
 });

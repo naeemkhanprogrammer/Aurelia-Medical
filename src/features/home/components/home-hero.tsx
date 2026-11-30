@@ -13,13 +13,13 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
   return (
     <section aria-labelledby="hero-heading" className="pt-4 sm:pt-6">
       <Container>
-        <div className="relative isolate overflow-hidden rounded-2xl bg-inverse-glow px-6 pt-hero-y pb-hero-bottom sm:px-12 lg:px-16">
+        <div className="relative isolate overflow-hidden rounded-2xl bg-inverse-glow px-6 pt-hero-top pb-hero-bottom sm:px-12 lg:px-16">
           <div className="grid items-center gap-8 sm:gap-12 lg:grid-cols-[1.5fr_1fr]">
             {/* min-w-0: the carousel track (4 slides side by side) must not widen the column. */}
             <div className="min-w-0">
               <HeroCarousel slides={hero.slides} />
 
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-hero-stack flex flex-col gap-3 sm:flex-row">
                 <BookingLink variant="accent" label={hero.primaryCtaLabel} />
                 <ButtonLink href={hero.secondaryCta.href} variant="outline-inverse">
                   <UserRound aria-hidden />
@@ -27,7 +27,7 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
                 </ButtonLink>
               </div>
 
-              <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-body-sm text-inverse-muted">
+              <ul className="mt-hero-stack flex flex-wrap gap-x-7 gap-y-3 text-body-sm text-inverse-muted">
                 {hero.trustPoints.map((point) => (
                   <li key={point.label} className="inline-flex items-center gap-2">
                     <Icon name={point.icon} className="size-4.5 text-accent" />

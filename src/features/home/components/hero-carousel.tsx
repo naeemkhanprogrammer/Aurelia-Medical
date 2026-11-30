@@ -122,7 +122,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
                   <m.div initial={false} animate={state} variants={textVariants} custom={0}>
                     <Title
                       id={index === 0 ? "hero-heading" : undefined}
-                      className="mt-4 font-heading text-display font-semibold text-inverse-foreground"
+                      className="mt-3 font-heading text-display font-semibold text-inverse-foreground"
                     >
                       {slide.titleLines.map((line) => (
                         <span key={line} className="block lg:whitespace-nowrap">
@@ -140,7 +140,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
                     animate={state}
                     variants={textVariants}
                     custom={0.12}
-                    className="mt-6 max-w-lg text-body text-inverse-muted"
+                    className="mt-hero-stack max-w-lg text-body text-inverse-muted"
                   >
                     {slide.description}
                   </m.p>
@@ -151,7 +151,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
         </div>
       </LazyMotion>
 
-      <div className="mt-6 flex items-center gap-3">
+      <div className="mt-hero-stack flex items-center gap-3">
         <Button
           variant="outline-inverse"
           size="icon"

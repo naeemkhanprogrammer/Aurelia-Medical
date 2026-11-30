@@ -82,3 +82,7 @@ The hero **text** (eyebrow, title with gold highlight, description) is a 4-slide
 - **A11y:** `role="region"` + `aria-roledescription="carousel"`, each slide `role="group"` + `aria-roledescription="slide"` + "n of 4"; slide text is `aria-live="polite"` only while paused; dots are buttons ("Show slide n", `aria-current` on the active one, 24 px targets); ←/→ keys move between slides when focus is in the carousel. Slide 1's title is the page's only `<h1>`; other slide titles are styled `<p>`.
 - **No layout shift:** slides sit side by side in a flex row, so the viewport always has the height of the tallest slide (inactive slides stay in layout, just invisible). The first slide renders without an entrance animation (good LCP).
 - **Tests:** `tests/e2e/hero-carousel.spec.ts` (dots, pause/play, keyboard, stable height, reduced motion).
+
+## First-screen fit (Nov 2026)
+
+At 1440×900 the hero **and** the whole clinic-hours card are visible without scrolling (card ends at ~838 px; e2e-tested). Achieved with tokens only: `--type-display` max 3.25 rem (~51 px at 1440), `--space-hero-top`, `--space-hero-stack` and a smaller `--space-hero-gap` — hero panel 619 → 518 px. Also fits 1536×864 and 1920×1080. Shorter laptops still scroll a little (1280×800: card 26 px below the fold; 1366×768: 64 px) because the logo graphic (352 px) and the hours card (285 px) are kept at their current size.
