@@ -14,6 +14,8 @@ Source: client review of the preview (home hero, about hero and clinic-hours scr
 
 ## Waiting on the client
 
+- **Hero carousel copy (slides 2–4)** in `data/pages/home.ts#hero.slides` — placeholder copy drawn from confirmed site content; needs the clinic's approval like other medical copy (docs/features/home.md § Hero carousel).
+
 - **Pick an hours layout** (grouped "Mon – Fri" or "Each day"). Then: `config/hours-display.ts` → `defaultView: <choice>`, `showViewToggle: false`.
 - **Logo files.** The JPEG works but has no transparency, its navy (`#021B37`) is darker than the brand navy (visible box on the footer), and the stacked layout makes "Medical and Walk-in Clinic" tiny in the header. Needed: horizontal logo as **SVG** (or transparent PNG @2×), gold/white version; icon SVG; favicon package. `LogoMark` is traced by eye — swap in the real icon SVG when supplied.
 
