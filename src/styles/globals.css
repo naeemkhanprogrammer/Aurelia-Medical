@@ -277,3 +277,11 @@
     }
   }
 }
+
+/*
+ * The first section after an inner-page hero sits closer to it (tokens.css § 6). Unlayered so it
+ * overrides the `section-y` / `section-y-sm` utilities; the home page has no PageHero.
+ */
+[data-page-hero] + :is(.section-y, .section-y-sm) {
+  padding-top: var(--space-after-hero);
+}

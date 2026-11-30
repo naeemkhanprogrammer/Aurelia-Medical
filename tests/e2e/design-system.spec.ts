@@ -87,3 +87,21 @@ for (const path of PAGES) {
     expect(result.offButtons).toEqual([]);
   });
 }
+
+test("the first section after an inner-page hero uses the after-hero spacing token", async ({
+  page,
+}) => {
+  for (const path of PAGES.filter((p) => p !== "/" && p !== "/book-appointment")) {
+    await page.goto(path);
+    const { actual, expected } = await page.evaluate(() => {
+      const section = document.querySelector("[data-page-hero] + section");
+      const probe = document.createElement("div");
+      probe.style.paddingTop = "var(--space-after-hero)";
+      document.body.append(probe);
+      const expected = getComputedStyle(probe).paddingTop;
+      probe.remove();
+      return { actual: section && getComputedStyle(section).paddingTop, expected };
+    });
+    expect(actual, path).toBe(expected);
+  }
+});
