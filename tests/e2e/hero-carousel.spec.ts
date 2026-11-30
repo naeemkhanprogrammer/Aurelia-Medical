@@ -78,16 +78,25 @@ test.describe("home hero carousel", () => {
     await expect(slide(page, 1)).toHaveAttribute("aria-current", "true");
   });
 
-  test("hero + clinic-hours card fit the first screen at 1440×900", async ({ page, isMobile }) => {
-    test.skip(isMobile, "desktop viewport");
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/");
-    const cardBottom = await page.evaluate(
-      () =>
-        document
-          .querySelector("section[aria-labelledby=clinic-hours-heading] > div")!
-          .getBoundingClientRect().bottom,
-    );
-    expect(cardBottom).toBeLessThanOrEqual(900);
-  });
+  for (const [width, height] of [
+    [1440, 900],
+    [1366, 768],
+    [1280, 800],
+  ] as const) {
+    test(`hero + clinic-hours card fit the first screen at ${width}×${height}`, async ({
+      page,
+      isMobile,
+    }) => {
+      test.skip(isMobile, "desktop viewport");
+      await page.setViewportSize({ width, height });
+      await page.goto("/");
+      const cardBottom = await page.evaluate(
+        () =>
+          document
+            .querySelector("section[aria-labelledby=clinic-hours-heading] > div")!
+            .getBoundingClientRect().bottom,
+      );
+      expect(cardBottom).toBeLessThanOrEqual(height);
+    });
+  }
 });

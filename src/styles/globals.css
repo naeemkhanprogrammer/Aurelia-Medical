@@ -157,6 +157,7 @@
   /* Layout */
   --container-site: 80rem;
   --container-prose: 44rem;
+  --container-hero-visual: var(--hero-visual-size);
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);

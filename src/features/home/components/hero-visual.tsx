@@ -30,7 +30,7 @@ export function HeroVisual({ hero }: { hero: HeroContent }) {
   return (
     <div
       aria-hidden
-      className="relative mx-auto hidden aspect-square w-full max-w-xs sm:block lg:max-w-88"
+      className="relative mx-auto hidden aspect-square w-full max-w-xs sm:block lg:max-w-hero-visual"
     >
       <div className="absolute inset-0 rounded-full border border-inverse-border" />
       <div className="absolute inset-[11%] rounded-full border border-inverse-border" />

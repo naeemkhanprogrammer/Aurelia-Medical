@@ -161,4 +161,21 @@
   ); /* inner hero → first section below it */
   --space-hero-overlap: clamp(4rem, 3.5rem + 1vw, 5rem); /* home clinic-hours card over the hero */
   --space-hero-gap: clamp(1.25rem, 1rem + 0.6vw, 1.5rem); /* hero content → overlapping card */
+  --hero-visual-size: 22rem; /* home hero logo graphic (desktop) */
+}
+
+/*
+ * Short desktop screens (≤ 800 px tall, e.g. 1366×768, 1280×800): compact the home hero so the
+ * clinic-hours card is fully visible on the first screen. The text column sets the hero height
+ * there, so its spacing/title tighten and the logo graphic shrinks to stay below it.
+ * Screens 900 px+ tall (e.g. 1440×900) are unaffected.
+ */
+@media (min-width: 64rem) and (max-height: 50rem) {
+  :root {
+    --type-display: 2.5rem;
+    --space-hero-top: 1.5rem;
+    --space-hero-stack: 0.75rem;
+    --space-hero-gap: 1rem;
+    --hero-visual-size: 18.5rem;
+  }
 }
