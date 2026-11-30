@@ -5,11 +5,11 @@
 
 ## Sections & components
 
-| Section           | Component                                          |
-| ----------------- | -------------------------------------------------- |
-| Quick links       | `FeatureCard` (links to hidden routes are dropped) |
-| Forms & documents | `DocumentList` (`features/resources/components`)   |
-| Trusted resources | `ExternalResourceList` (external links, new tab)   |
+| Section           | Component                                                                                                  |
+| ----------------- | ---------------------------------------------------------------------------------------------------------- |
+| Quick links       | `FeatureCard` in the shared `card-grid` (fills the row, max 4 per row; links to hidden routes are dropped) |
+| Forms & documents | `DocumentList` (`features/resources/components`)                                                           |
+| Trusted resources | `ExternalResourceList` (external links, new tab)                                                           |
 
 ## Data
 

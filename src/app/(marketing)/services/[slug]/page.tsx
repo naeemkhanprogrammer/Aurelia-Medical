@@ -171,7 +171,7 @@ export default async function ServiceDetailPage({ params }: PageProps<"/services
           <h2 id="other-services-heading" className="text-h2">
             {t.otherServicesTitle}
           </h2>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 card-grid">
             {otherServices.map((item) => (
               <li key={item.slug}>
                 <FeatureCard

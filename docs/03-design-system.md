@@ -78,7 +78,7 @@ Weights (`font-normal/medium/semibold/bold`) and line-heights (`leading-none/tig
 
   Home hero bottom padding = overlap + gap (`pb-hero-bottom`), so there is no empty band above the card. A `(min-width: 64rem) and (max-height: 50rem)` block in `tokens.css` overrides the home-hero tokens on short desktop screens (see docs/features/home.md § First-screen fit).
 
-- **Card grid** (`card-grid` utility, tokens `--card-grid-max-cols` 4, `--card-grid-min` 10 rem, `--card-grid-gap`): at most 4 cards per row, and the columns always stretch to the full width — 3 cards share the row in thirds, 4 make one full row, a 5th wraps to the next row. Narrow screens fall back to fewer columns (2 on phones). Used by the home Services and Patient Resources sections.
+- **Card grid** (`card-grid` utility, tokens `--card-grid-max-cols` 4, `--card-grid-min` 10 rem, `--card-grid-gap`): at most 4 cards per row, and the columns always stretch to the full width — 3 cards share the row in thirds, 4 make one full row, a 5th wraps to the next row. Narrow screens fall back to fewer columns (2 on phones). Used by every `FeatureCard` grid: home Services and Patient Resources sections, the Patient Resources page's Quick links and the "Other services" list on service pages. (Profile/photo grids such as the team directory keep fixed columns, so a single card never stretches full width.)
 - Container: `container-site` (max 80rem, fluid gutters).
 - Radii: `rounded-sm/md/lg/xl/2xl` (0.5 → 2rem). Cards `xl`, hero panels `2xl`, buttons `full`.
 - Shadows (navy-tinted): `shadow-xs`, `shadow-card`, `shadow-raised`, `shadow-floating`.

@@ -31,7 +31,7 @@ export default async function PatientResourcesPage() {
           <h2 id="quick-links-heading" className="text-h2">
             {content.quickLinks.title}
           </h2>
-          <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+          <ul className="mt-8 card-grid">
             {content.quickLinks.items
               .filter((item) => isRouteListed(item.link.href))
               .map((item) => (
