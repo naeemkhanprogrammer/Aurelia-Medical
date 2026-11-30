@@ -105,3 +105,30 @@ test("the first section after an inner-page hero uses the after-hero spacing tok
     expect(actual, path).toBe(expected);
   }
 });
+
+test("home card grids fill the row and never exceed 4 cards per row", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "desktop layout");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  for (const id of ["services", "resources"]) {
+    const result = await page.evaluate((sectionId) => {
+      const grid = document.querySelector(`#${sectionId} .card-grid`)!;
+      const rowsOf = () => {
+        const tops = [...grid.children].map((el) => Math.round(el.getBoundingClientRect().top));
+        return [...new Set(tops)].map((top) => tops.filter((t) => t === top).length);
+      };
+      const last = grid.lastElementChild!.getBoundingClientRect();
+      const fills = Math.abs(last.right - grid.getBoundingClientRect().right) < 2;
+      const now = rowsOf();
+      // Simulate future content: 7 cards must wrap as 4 + 3.
+      while (grid.children.length < 7) grid.append(grid.firstElementChild!.cloneNode(true));
+      return { fills, now, seven: rowsOf() };
+    }, id);
+    expect(result.fills, id).toBe(true);
+    expect(result.now.length, id).toBe(1);
+    expect(result.seven, id).toEqual([4, 3]);
+  }
+});

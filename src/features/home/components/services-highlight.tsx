@@ -14,7 +14,7 @@ export interface ServicesHighlightProps {
 export function ServicesHighlight({ intro, services }: ServicesHighlightProps) {
   return (
     <SplitSection id="services" intro={intro}>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
+      <ul className="card-grid">
         {services.map((service, index) => (
           <li key={service.slug}>
             <Reveal delay={index * 0.06} className="h-full">

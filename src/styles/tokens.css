@@ -162,6 +162,11 @@
   --space-hero-overlap: clamp(4rem, 3.5rem + 1vw, 5rem); /* home clinic-hours card over the hero */
   --space-hero-gap: clamp(1.25rem, 1rem + 0.6vw, 1.5rem); /* hero content → overlapping card */
   --hero-visual-size: 22rem; /* home hero logo graphic (desktop) */
+
+  /* Card grid (home Services / Patient resources): max columns, min card width, gap */
+  --card-grid-max-cols: 4;
+  --card-grid-min: 10rem;
+  --card-grid-gap: clamp(0.75rem, 0.5rem + 0.6vw, 1rem);
 }
 
 /*

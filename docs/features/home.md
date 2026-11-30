@@ -86,3 +86,7 @@ The hero **text** (eyebrow, title with gold highlight, description) is a 4-slide
 ## First-screen fit (Nov 2026)
 
 At 1440×900 the hero **and** the whole clinic-hours card are visible without scrolling (card ends at ~838 px; e2e-tested). Achieved with tokens only: `--type-display` max 3.25 rem (~51 px at 1440), `--space-hero-top`, `--space-hero-stack` and a smaller `--space-hero-gap` — hero panel 619 → 518 px. Also fits 1536×864 and 1920×1080. **Short desktop screens (≤ 800 px tall, ≥ 1024 px wide — e.g. 1366×768, 1280×800):** a height media query in `tokens.css` compacts the hero (title 2.5 rem, tighter `--space-hero-top/stack/gap`) and shrinks the logo graphic (`--hero-visual-size` 22 → 18.5 rem) so the card ends at ~763 px. The graphic alone couldn't do it — at those sizes the text column, not the graphic, sets the hero height. Screens 900 px+ tall are unaffected. Pure CSS, so no layout jump. e2e-tested at 1440×900, 1366×768 and 1280×800.
+
+## Services & Patient resources cards
+
+Both sections use the shared `card-grid` utility (docs/03 § Spacing, layout): max 4 cards per row, columns stretch to fill the full width whatever the count (3 services today → three equal columns; more services wrap after 4). No per-count code — add a service or resource in data and the grid adapts.

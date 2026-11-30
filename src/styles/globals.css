@@ -195,6 +195,29 @@
     );
 }
 
+/*
+ * Responsive card grid: at most --card-grid-max-cols per row; columns always stretch to fill the
+ * row (auto-fit collapses unused tracks), so 3 cards share the full width. Fewer columns on
+ * narrow screens once a card would drop below --card-grid-min.
+ */
+@utility card-grid {
+  display: grid;
+  gap: var(--card-grid-gap);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      max(
+        min(var(--card-grid-min), 100%),
+        calc(
+          (100% - (var(--card-grid-max-cols) - 1) * var(--card-grid-gap)) /
+            var(--card-grid-max-cols)
+        )
+      ),
+      1fr
+    )
+  );
+}
+
 @utility text-balance-safe {
   text-wrap: balance;
 }
