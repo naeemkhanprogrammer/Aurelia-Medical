@@ -167,5 +167,5 @@ export const heroCarouselContent = {
   goToSlide: (index: number) => `Show slide ${index}`,
   dotsLabel: "Choose a slide",
   /** Milliseconds each slide stays before autoplay advances. */
-  autoplayDelay: 6000,
+  autoplayDelay: 4000,
 } as const;
