@@ -13,8 +13,6 @@ import { cn } from "@/lib/cn";
 import type { HeroSlide } from "@/types/content";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-/** Text fade-and-lift length (s); Embla `duration` below is tuned to finish in about the same time. */
-const TEXT_DURATION = 0.3;
 
 /** Title + paragraph lift in as their slide becomes active (skipped for reduced motion). */
 const textVariants = {
@@ -22,7 +20,7 @@ const textVariants = {
   shown: (delay: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: TEXT_DURATION, delay, ease: EASE },
+    transition: { duration: 0.6, delay, ease: EASE },
   }),
 };
 
@@ -43,7 +41,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
       stopOnMouseEnter: false,
     }),
   );
-  const [viewportRef, embla] = useEmblaCarousel({ loop: true, duration: 18 }, [autoplay]);
+  const [viewportRef, embla] = useEmblaCarousel({ loop: true, duration: 32 }, [autoplay]);
 
   const [selected, setSelected] = useState(0);
   /** Set by any user navigation; autoplay then stays off for the rest of the visit. */
@@ -145,7 +143,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
                     initial={false}
                     animate={state}
                     variants={textVariants}
-                    custom={0.05}
+                    custom={0.12}
                     className="mt-hero-stack max-w-lg text-body text-inverse-muted"
                   >
                     {slide.description}
