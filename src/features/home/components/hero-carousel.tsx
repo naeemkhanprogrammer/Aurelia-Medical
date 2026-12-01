@@ -144,7 +144,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
                     animate={state}
                     variants={textVariants}
                     custom={0.12}
-                    className="mt-hero-stack max-w-lg text-body text-inverse-muted"
+                    className="mt-hero-stack max-w-lg text-body-sm text-inverse-muted sm:text-body"
                   >
                     {slide.description}
                   </m.p>

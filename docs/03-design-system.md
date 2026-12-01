@@ -121,6 +121,7 @@ All buttons (actions, links styled as buttons, external hand-offs, CTAs, carouse
 - **No background.** Colours by surface (`tone`): `default` (white header, mobile menu) — gold mark/rules, navy wordmark, dark-gold (`accent-ink`) tagline for legibility on white; `inverse` (navy footer) — all gold, as on the board.
 - **Tokens** (`tokens.css` § 7 Logo): `--logo-size-sm/md/lg` (wordmark size per placement: mobile menu / header / footer), `--logo-mark-ratio`, `--logo-wordmark-ratio` ("AURELIA" size, 0.72), `--logo-tagline-ratio`, `--logo-tagline-min` (tagline never below ~9.5 px), `--logo-tagline-tracking`, `--logo-wordmark-tracking`. Styles: `.logo-lockup` in `globals.css`.
 - Accessible: the lockup is `role="img"` with the clinic name; its letters are hidden from screen readers.
+- **Phones** (`tokens.css` mobile blocks): 384–639 px the header/menu lockup shrinks to 1.75 rem and the footer one to 2 rem; **below 384 px the tagline is hidden** (mark + "AURELIA" only, wordmark ratio 0.9) so the header fits down to 320 px with no horizontal scroll (e2e-checked at 320/360/390).
 - Header fit: the lockup is ~300 px wide (the JPEG was ~100 px), so the desktop nav links use `px-2.5` / `gap-0.5` (`2xl:gap-2`) and the header row `gap-4`. That leaves ~15 px of slack in the 1280 px header container; `design-system.spec.ts` fails if the logo + nav + Book button stop fitting.
 - It is a recreation, not the designer's artwork: letterforms and the mark may differ slightly. Swap to the real SVG via `logoSource = "image"` + `brandAssets.logo` when supplied.
 

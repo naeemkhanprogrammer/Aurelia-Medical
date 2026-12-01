@@ -195,3 +195,28 @@
     --hero-visual-size: 18.5rem;
   }
 }
+
+/*
+ * Phones (< 640 px): compact home hero so the clinic-hours card shows on the first screen, and a
+ * smaller header/menu logo lockup. Tablet and desktop are unaffected.
+ */
+@media (max-width: 39.99rem) {
+  :root {
+    --type-display: 1.75rem;
+    --space-hero-top: 1.5rem;
+    --space-hero-stack: 0.75rem;
+    --space-hero-gap: 1rem;
+    --logo-size-md: 1.75rem;
+    --logo-size-lg: 2rem;
+  }
+}
+
+/* Very narrow phones (< 384 px): the logo drops its tagline (see .logo-lockup in globals.css). */
+@media (max-width: 23.99rem) {
+  :root {
+    --logo-size-md: 1.5rem;
+    --logo-size-sm: 1.5rem;
+    --logo-size-lg: 1.75rem;
+    --logo-wordmark-ratio: 0.9;
+  }
+}

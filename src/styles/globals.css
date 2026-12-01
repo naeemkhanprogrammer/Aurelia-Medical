@@ -282,6 +282,12 @@
     letter-spacing: var(--logo-tagline-tracking);
     color: var(--logo-tagline);
   }
+  /* Very narrow phones: mark + "AURELIA" only (tokens.css narrow-phone block). */
+  @media (max-width: 23.99rem) {
+    .logo-lockup__tagline {
+      display: none;
+    }
+  }
   .logo-lockup__tagline::before,
   .logo-lockup__tagline::after {
     content: "";

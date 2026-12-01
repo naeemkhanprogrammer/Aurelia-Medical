@@ -29,7 +29,7 @@ export function ClinicHoursPanel({ content }: { content: ClinicHoursPanelContent
         {/* Gold accent rule */}
         <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-accent" />
 
-        <div className="grid gap-6 p-6 pt-7 sm:p-8 sm:pt-9 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] lg:items-center lg:gap-8">
+        <div className="grid gap-4 p-5 pt-6 sm:gap-6 sm:p-8 sm:pt-9 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] lg:items-center lg:gap-8">
           <div>
             <div className="flex items-center gap-3">
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-accent">
@@ -39,14 +39,16 @@ export function ClinicHoursPanel({ content }: { content: ClinicHoursPanelContent
                 {content.title}
               </h2>
             </div>
-            <OpenStatus className="mt-4 min-h-7" />
+            <OpenStatus className="mt-3 min-h-7 sm:mt-4" />
             <TimeZoneNote className="mt-2" />
+            {/* Phones: toggle sits under the status so it is on the first screen (same shared state). */}
+            <HoursViewToggle className="mt-3 sm:hidden" />
           </div>
 
           <HoursTiles hours={hours} timeZone={timeZone} />
 
           <div className="flex flex-col gap-4">
-            <HoursViewToggle className="lg:justify-end" />
+            <HoursViewToggle className="hidden sm:flex lg:justify-end" />
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <BookingLink label={content.bookLabel} className="w-full" />
               <PhoneLink

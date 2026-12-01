@@ -27,7 +27,7 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
                 </ButtonLink>
               </div>
 
-              <ul className="mt-hero-stack flex flex-wrap gap-x-7 gap-y-3 text-body-sm text-inverse-muted">
+              <ul className="mt-hero-stack hidden flex-wrap gap-x-7 gap-y-3 text-body-sm text-inverse-muted sm:flex">
                 {hero.trustPoints.map((point) => (
                   <li key={point.label} className="inline-flex items-center gap-2">
                     <Icon name={point.icon} className="size-4.5 text-accent" />

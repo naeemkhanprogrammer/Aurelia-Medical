@@ -90,3 +90,9 @@ At 1440×900 the hero **and** the whole clinic-hours card are visible without sc
 ## Services & Patient resources cards
 
 Both sections use the shared `card-grid` utility (docs/03 § Spacing, layout): max 4 cards per row, columns stretch to fill the full width whatever the count (3 services today → three equal columns; more services wrap after 4). No per-count code — add a service or resource in data and the grid adapts.
+
+## Mobile hero & clinic-hours card (phones, < 640 px)
+
+- Mobile tokens in `tokens.css`: `--type-display` 1.75 rem, tighter `--space-hero-top/stack/gap`; description `text-body-sm`; the trust-points row is hidden below `sm` (shown from tablet up). The clinic-hours card therefore starts ~450 px from the top on a 390 px phone (was ~615 px).
+- Hours card on phones: slightly tighter padding/gaps, and the view toggle sits under the open/closed status (a second `HoursViewToggle`, `sm:hidden`; the tablet/desktop one in the right column is `hidden sm:flex` — same shared state, the hidden one is out of the accessibility tree), so heading, status and toggle show on the first screen.
+- Tablet and desktop are unchanged.
