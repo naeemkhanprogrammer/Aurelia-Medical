@@ -29,7 +29,7 @@ test.describe("phones", () => {
     });
   }
 
-  test("clinic-hours card starts on the first screen at 390×660", async ({ page }) => {
+  test("clinic-hours card and first day tile on the first screen at 390×660", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 660 });
     await page.goto("/");
     const toggleBottom = await page
@@ -37,5 +37,20 @@ test.describe("phones", () => {
       .getByRole("button", { name: "Each day" })
       .boundingBox();
     expect(toggleBottom!.y + toggleBottom!.height).toBeLessThanOrEqual(660);
+    // The first day tile's label ("MON – FRI") is on the first screen too.
+    const firstTile = await page
+      .locator("section[aria-labelledby=clinic-hours-heading] li")
+      .first()
+      .boundingBox();
+    expect(firstTile!.y + 30).toBeLessThanOrEqual(660);
+  });
+
+  test("hero hides the secondary CTA on phones only", async ({ page }) => {
+    const meet = page.getByRole("link", { name: "Meet our team" });
+    await page.setViewportSize({ width: 390, height: 660 });
+    await page.goto("/");
+    await expect(meet).toBeHidden();
+    await page.setViewportSize({ width: 768, height: 900 });
+    await expect(meet).toBeVisible();
   });
 });

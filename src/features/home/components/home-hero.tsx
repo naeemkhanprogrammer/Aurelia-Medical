@@ -21,7 +21,11 @@ export function HomeHero({ hero }: { hero: HeroContent }) {
 
               <div className="mt-hero-stack flex flex-col gap-3 sm:flex-row">
                 <BookingLink variant="accent" label={hero.primaryCtaLabel} />
-                <ButtonLink href={hero.secondaryCta.href} variant="outline-inverse">
+                <ButtonLink
+                  href={hero.secondaryCta.href}
+                  variant="outline-inverse"
+                  className="hidden sm:inline-flex"
+                >
                   <UserRound aria-hidden />
                   {hero.secondaryCta.label}
                 </ButtonLink>
