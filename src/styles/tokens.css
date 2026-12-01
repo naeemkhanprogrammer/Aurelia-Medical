@@ -167,6 +167,17 @@
   --card-grid-max-cols: 4;
   --card-grid-min: 10rem;
   --card-grid-gap: clamp(0.75rem, 0.5rem + 0.6vw, 1rem);
+
+  /* ── 7. Logo lockup (code-built horizontal logo — brand board "03 Horizontal logo") ── */
+  --logo-size-sm: 1.875rem; /* "AURELIA" size: mobile menu */
+  --logo-size-md: 2rem; /* header */
+  --logo-size-lg: 2.625rem; /* footer */
+  --logo-mark-ratio: 1.55; /* mark height, in logo-size ems */
+  --logo-wordmark-ratio: 0.72; /* "AURELIA" size, in logo-size ems */
+  --logo-tagline-ratio: 0.28; /* tagline size, in wordmark ems */
+  --logo-tagline-min: 0.59375rem; /* tagline never smaller than ~9.5 px */
+  --logo-tagline-tracking: 0.1em;
+  --logo-wordmark-tracking: 0.14em; /* gap between "AURELIA" letters (centred above the tagline) */
 }
 
 /*

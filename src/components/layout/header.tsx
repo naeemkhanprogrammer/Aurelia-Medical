@@ -15,7 +15,7 @@ import { MobileNavToggle } from "./mobile-nav-toggle";
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-surface/85 backdrop-blur-md supports-[backdrop-filter]:bg-surface/75">
-      <Container className="flex h-20 items-center justify-between gap-6">
+      <Container className="flex h-20 items-center justify-between gap-4">
         <Link
           href={routes.home}
           aria-label={uiStrings.homeLinkLabel}

@@ -222,6 +222,76 @@
   text-wrap: balance;
 }
 
+/* ── Logo lockup (tokens.css § 7) — see components/shared/logo.tsx ──────────── */
+@layer components {
+  .logo-lockup {
+    --logo-size: var(--logo-size-md);
+    --logo-mark: var(--accent);
+    --logo-word: var(--heading);
+    --logo-tagline: var(--accent-ink);
+    --logo-rule: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: var(--logo-size);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .logo-lockup[data-size="sm"] {
+    --logo-size: var(--logo-size-sm);
+  }
+  .logo-lockup[data-size="lg"] {
+    --logo-size: var(--logo-size-lg);
+  }
+  .logo-lockup[data-tone="inverse"] {
+    --logo-word: var(--accent);
+    --logo-tagline: var(--accent);
+  }
+  .logo-lockup__mark {
+    height: calc(var(--logo-mark-ratio) * 1em);
+    width: auto;
+    color: var(--logo-mark);
+  }
+  .logo-lockup__divider {
+    align-self: stretch;
+    width: 1px;
+    margin-block: 0.1em;
+    background-color: var(--logo-rule);
+    opacity: 0.7;
+  }
+  .logo-lockup__text {
+    display: inline-grid;
+    row-gap: 0.22em;
+  }
+  .logo-lockup__wordmark {
+    display: flex;
+    justify-content: center;
+    gap: var(--logo-wordmark-tracking);
+    font-family: var(--font-heading);
+    font-size: calc(var(--logo-wordmark-ratio) * 1em);
+    font-weight: var(--type-weight-semibold);
+    color: var(--logo-word);
+  }
+  .logo-lockup__tagline {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--font-sans);
+    font-size: max(var(--logo-tagline-min), calc(var(--logo-tagline-ratio) * 1em));
+    font-weight: var(--type-weight-medium);
+    letter-spacing: var(--logo-tagline-tracking);
+    color: var(--logo-tagline);
+  }
+  .logo-lockup__tagline::before,
+  .logo-lockup__tagline::after {
+    content: "";
+    flex: 1 1 0.9em;
+    min-width: 0.9em;
+    height: 1px;
+    background-color: var(--logo-rule);
+  }
+}
+
 /* ── Base ─────────────────────────────────────────────────────────────────── */
 @layer base {
   html {

@@ -16,7 +16,14 @@ export const brandAssets = {
   },
 } as const satisfies Record<string, ImageAsset>;
 
-/** Text lockup used where the raster logo can't be (generated OG image). */
+/**
+ * Which logo the site renders — ONE LINE to switch:
+ *  - "lockup": code-built horizontal logo (vector mark + live text, transparent, token colours)
+ *  - "image":  the file in `brandAssets.logo` (logo.jpeg today; the designer's horizontal SVG later)
+ */
+export const logoSource: "lockup" | "image" = "lockup";
+
+/** Wordmark text — used by the code-built logo lockup and the generated OG image. */
 export const brandWordmark = {
   primary: "AURELIA",
   secondary: "MEDICAL AND WALK-IN CLINIC",

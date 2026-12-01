@@ -63,7 +63,7 @@ export function Footer() {
             aria-label={uiStrings.homeLinkLabel}
             className="inline-block rounded-md"
           >
-            <Logo size="lg" />
+            <Logo size="lg" tone="inverse" />
           </Link>
           <p className="mt-5 max-w-xs text-body-sm leading-relaxed">{siteConfig.description}</p>
           {socialLinks.length > 0 && (

@@ -138,3 +138,23 @@ test("feature-card grids fill the row and never exceed 4 cards per row", async (
     expect(result.seven, id).toEqual([4, 3]);
   }
 });
+
+test("header logo, nav and Book button fit the row with room to spare", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "desktop nav");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const slack = await page.evaluate(() => {
+    const row = document.querySelector("header a[aria-label]")!.parentElement!;
+    const style = getComputedStyle(row);
+    const inner = row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const items = [...row.children].filter((el) => getComputedStyle(el).display !== "none");
+    const used =
+      items.reduce((sum, el) => sum + el.getBoundingClientRect().width, 0) +
+      (items.length - 1) * parseFloat(style.columnGap);
+    return inner - used;
+  });
+  expect(slack).toBeGreaterThanOrEqual(8);
+});

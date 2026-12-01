@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { brandAssets, logoMark } from "@/config/brand";
+import { brandAssets, brandWordmark, logoMark, logoSource } from "@/config/brand";
 import { cn } from "@/lib/cn";
 
 /**
@@ -39,26 +39,29 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 export interface LogoProps {
-  /** Visual size; the image keeps its aspect ratio. */
+  /** Placement size: `sm` mobile menu, `md` header, `lg` footer. */
   size?: "sm" | "md" | "lg";
-  /** Load eagerly (use for the above-the-fold header logo only). */
+  /** `inverse` on navy surfaces (footer). Only affects the code-built lockup. */
+  tone?: "default" | "inverse";
+  /** Load eagerly (use for the above-the-fold header logo only). Image logo only. */
   preload?: boolean;
   className?: string;
 }
 
-/** Height classes + matching `sizes` hints (rendered width = height × aspect ratio 1.6). */
-const sizeConfig: Record<NonNullable<LogoProps["size"]>, { className: string; sizes: string }> = {
+/** Image-logo height classes + matching `sizes` hints (rendered width = height × aspect ratio 1.6). */
+const imageSize: Record<NonNullable<LogoProps["size"]>, { className: string; sizes: string }> = {
   sm: { className: "h-14", sizes: "90px" },
   md: { className: "h-14 sm:h-16", sizes: "(min-width: 640px) 103px, 90px" },
   lg: { className: "h-24", sizes: "154px" },
 };
 
 /**
- * Brand logo (client JPEG with a navy background — see config/brand.ts). Rendered with
- * next/image so it is served as AVIF/WebP at the exact size needed. Rounded so it sits as a
- * badge on light surfaces.
+ * Site logo. `logoSource` in config/brand.ts picks the code-built horizontal lockup or the
+ * image file (`brandAssets.logo`) — a one-line switch (docs/03-design-system.md § Logo).
  */
-export function Logo({ size = "md", preload, className }: LogoProps) {
+export function Logo({ size = "md", tone = "default", preload, className }: LogoProps) {
+  if (logoSource === "lockup") return <LogoLockup size={size} tone={tone} className={className} />;
+
   const { logo } = brandAssets;
   return (
     <Image
@@ -67,8 +70,42 @@ export function Logo({ size = "md", preload, className }: LogoProps) {
       width={logo.width}
       height={logo.height}
       preload={preload}
-      sizes={sizeConfig[size].sizes}
-      className={cn("w-auto rounded-md", sizeConfig[size].className, className)}
+      sizes={imageSize[size].sizes}
+      className={cn("w-auto rounded-md", imageSize[size].className, className)}
     />
+  );
+}
+
+/**
+ * Horizontal logo built from the vector mark + live text (brand board "03 Horizontal logo"):
+ * mark · divider · AURELIA over the tagline. Sizes/colours come from tokens (tokens.css § 7,
+ * `.logo-lockup` in globals.css); no background, so it works on light and navy surfaces.
+ */
+function LogoLockup({
+  size,
+  tone,
+  className,
+}: Required<Pick<LogoProps, "size" | "tone">> & {
+  className?: string;
+}) {
+  return (
+    <span
+      role="img"
+      aria-label={brandAssets.logo.alt}
+      data-size={size}
+      data-tone={tone}
+      className={cn("logo-lockup", className)}
+    >
+      <LogoMark className="logo-lockup__mark" />
+      <span aria-hidden className="logo-lockup__divider" />
+      <span aria-hidden className="logo-lockup__text">
+        <span className="logo-lockup__wordmark">
+          {[...brandWordmark.primary].map((letter, index) => (
+            <span key={index}>{letter}</span>
+          ))}
+        </span>
+        <span className="logo-lockup__tagline">{brandWordmark.secondary}</span>
+      </span>
+    </span>
   );
 }

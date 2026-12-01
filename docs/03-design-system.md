@@ -108,14 +108,23 @@ All buttons (actions, links styled as buttons, external hand-offs, CTAs, carouse
 
 ## Logo
 
-- **Current logo (client file, 26 Nov 2026):** `public/images/brand/logo.jpeg` — the stacked **primary logo** ("Aurelia — Medical and Walk-in Clinic"), 518 × 323 JPEG on a navy background. Configured in `src/config/brand.ts` (`brandAssets.logo`, alt = `siteConfig.name`) and rendered by `<Logo size="sm|md|lg">` with `next/image` (AVIF/WebP, preloaded in the header) in the header (`md`), mobile menu (`sm`) and footer (`lg`). Heights are set in `components/shared/logo.tsx`.
-- ⚠️ **Known limitations of the JPEG** (flagged to the client):
-  - No transparency — it renders as a rounded navy badge on the light header.
-  - Its navy (`#021B37`) is darker than the brand navy (`#0B2346`), so on the navy footer the badge edge is visible as a slightly darker rectangle.
-  - Stacked layout + 518 px width: at header height the "Medical and Walk-in Clinic" line is very small.
-  - **Ask:** the horizontal logo as SVG (or transparent PNG @2×) in the gold/white version, plus the icon (SVG) and favicon package.
-- **`LogoMark`** (`components/shared/logo.tsx`) is a hand-drawn **vector** of the new mark (serif A, heartbeat baseline, open arc) that follows design tokens (`currentColor`). It is the home-hero graphic and all decorative watermarks; the OG image uses the same paths. It was traced by eye from the JPEG — replace it with the client's real icon SVG when supplied (`src/app/icon.svg` is still the old favicon approximation).
-- The site name is **"Aurelia Medical and Walk-in Clinic"** (`siteConfig.name`); the OG image wordmark comes from `brandWordmark` in `src/config/brand.ts`.
+**Which logo renders is one line:** `logoSource` in `src/config/brand.ts`.
+
+| `logoSource`         | Renders                                                                                                                                |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `"lockup"` (current) | Code-built **horizontal logo** (`LogoLockup` in `components/shared/logo.tsx`)                                                          |
+| `"image"`            | The file in `brandAssets.logo` — today `public/images/brand/logo.jpeg` (stacked, navy background); later the designer's horizontal SVG |
+
+**Horizontal lockup** (client feedback, Nov 2026 — the JPEG's tagline rendered ~2–3 px tall in the header):
+
+- Vector `LogoMark` · thin gold divider · "AURELIA" in Cormorant Garamond SemiBold over "— MEDICAL AND WALK-IN CLINIC —" in Montserrat with gold rules, following the brand board's "03 Horizontal logo". "AURELIA" (~23 px in the header, `--logo-wordmark-ratio` 0.72) is centred above the tagline with fixed tracking (`--logo-wordmark-tracking`) — not stretched to the tagline width (client: the stretched version looked too airy). Text comes from `brandWordmark`.
+- **No background.** Colours by surface (`tone`): `default` (white header, mobile menu) — gold mark/rules, navy wordmark, dark-gold (`accent-ink`) tagline for legibility on white; `inverse` (navy footer) — all gold, as on the board.
+- **Tokens** (`tokens.css` § 7 Logo): `--logo-size-sm/md/lg` (wordmark size per placement: mobile menu / header / footer), `--logo-mark-ratio`, `--logo-wordmark-ratio` ("AURELIA" size, 0.72), `--logo-tagline-ratio`, `--logo-tagline-min` (tagline never below ~9.5 px), `--logo-tagline-tracking`, `--logo-wordmark-tracking`. Styles: `.logo-lockup` in `globals.css`.
+- Accessible: the lockup is `role="img"` with the clinic name; its letters are hidden from screen readers.
+- Header fit: the lockup is ~300 px wide (the JPEG was ~100 px), so the desktop nav links use `px-2.5` / `gap-0.5` (`2xl:gap-2`) and the header row `gap-4`. That leaves ~15 px of slack in the 1280 px header container; `design-system.spec.ts` fails if the logo + nav + Book button stop fitting.
+- It is a recreation, not the designer's artwork: letterforms and the mark may differ slightly. Swap to the real SVG via `logoSource = "image"` + `brandAssets.logo` when supplied.
+
+**`LogoMark`** (vector of the mark, geometry in `brandAssets`'s neighbour `logoMark`) is also the home-hero graphic, the watermarks and the OG image. `src/app/icon.svg` is still the old favicon approximation. Still needed from the client: horizontal logo SVG, icon SVG, favicon package.
 
 ## Imagery
 
