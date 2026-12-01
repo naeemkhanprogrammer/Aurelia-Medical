@@ -94,5 +94,5 @@ Both sections use the shared `card-grid` utility (docs/03 § Spacing, layout): m
 ## Mobile hero & clinic-hours card (phones, < 640 px)
 
 - Mobile tokens in `tokens.css`: `--type-display` 1.75 rem, tighter `--space-hero-top/stack/gap`; description `text-body-sm`; the trust-points row and the secondary "Meet our team" button are hidden below `sm` (shown from tablet up; the hours card right below has its own Book + Call buttons). The clinic-hours card therefore starts ~450 px from the top on a 390 px phone (was ~615 px).
-- Hours card on phones: slightly tighter padding/gaps, and the view toggle sits under the open/closed status (a second `HoursViewToggle`, `sm:hidden`; the tablet/desktop one in the right column is `hidden sm:flex` — same shared state, the hidden one is out of the accessibility tree), so heading, status and toggle show on the first screen.
+- Hours card on phones: tighter padding/gaps (and tiles `py-3`) so the first day tile with its full times shows at 390×660, and the view toggle sits under the open/closed status (a second `HoursViewToggle`, `sm:hidden`; the tablet/desktop one in the right column is `hidden sm:flex` — same shared state, the hidden one is out of the accessibility tree), so heading, status and toggle show on the first screen.
 - Tablet and desktop are unchanged.

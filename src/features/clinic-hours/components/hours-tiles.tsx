@@ -42,7 +42,7 @@ export function HoursTiles({ hours, timeZone, className }: HoursTilesProps) {
             key={entry.label}
             aria-current={isToday ? "date" : undefined}
             className={cn(
-              "relative flex flex-col rounded-lg border px-4 py-3.5 transition-colors duration-300",
+              "relative flex flex-col rounded-lg border px-4 py-3 transition-colors duration-300 sm:py-3.5",
               isToday
                 ? "border-primary bg-primary text-primary-foreground shadow-raised"
                 : "border-border bg-canvas",

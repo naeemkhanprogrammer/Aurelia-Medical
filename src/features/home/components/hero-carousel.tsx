@@ -126,7 +126,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
                   <m.div initial={false} animate={state} variants={textVariants} custom={0}>
                     <Title
                       id={index === 0 ? "hero-heading" : undefined}
-                      className="mt-3 font-heading text-display font-semibold text-inverse-foreground"
+                      className="mt-2 font-heading text-display font-semibold text-inverse-foreground sm:mt-3"
                     >
                       {slide.titleLines.map((line) => (
                         <span key={line} className="block lg:whitespace-nowrap">

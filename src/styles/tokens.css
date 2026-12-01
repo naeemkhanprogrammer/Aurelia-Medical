@@ -203,9 +203,9 @@
 @media (max-width: 39.99rem) {
   :root {
     --type-display: 1.75rem;
-    --space-hero-top: 1.5rem;
-    --space-hero-stack: 0.75rem;
-    --space-hero-gap: 1rem;
+    --space-hero-top: 1rem;
+    --space-hero-stack: 0.5rem;
+    --space-hero-gap: 0.5rem;
     --logo-size-md: 1.75rem;
     --logo-size-lg: 2rem;
   }

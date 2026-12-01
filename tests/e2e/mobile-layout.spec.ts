@@ -37,12 +37,12 @@ test.describe("phones", () => {
       .getByRole("button", { name: "Each day" })
       .boundingBox();
     expect(toggleBottom!.y + toggleBottom!.height).toBeLessThanOrEqual(660);
-    // The first day tile's label ("MON – FRI") is on the first screen too.
+    // The whole first day tile (label + full times) is on the first screen too.
     const firstTile = await page
       .locator("section[aria-labelledby=clinic-hours-heading] li")
       .first()
       .boundingBox();
-    expect(firstTile!.y + 30).toBeLessThanOrEqual(660);
+    expect(firstTile!.y + firstTile!.height).toBeLessThanOrEqual(660);
   });
 
   test("hero hides the secondary CTA on phones only", async ({ page }) => {
