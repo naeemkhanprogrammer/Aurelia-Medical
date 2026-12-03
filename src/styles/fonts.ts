@@ -10,8 +10,9 @@ import { Cormorant_Garamond, Montserrat } from "next/font/google";
  */
 export const fontHeading = Cormorant_Garamond({
   subsets: ["latin"],
-  // Only the weight the design uses (SemiBold, per brand guide) — every extra weight is another font file.
-  weight: "600",
+  // SemiBold (headings, per brand guide) + Bold (logo wordmark, to match the approved artwork).
+  // Every extra weight is another font file — add weights only when the design uses them.
+  weight: ["600", "700"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
   display: "swap",

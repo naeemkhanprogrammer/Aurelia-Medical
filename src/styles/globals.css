@@ -271,7 +271,7 @@
     gap: var(--logo-wordmark-tracking);
     font-family: var(--font-heading);
     font-size: calc(var(--logo-wordmark-ratio) * 1em);
-    font-weight: var(--type-weight-semibold);
+    font-weight: var(--logo-wordmark-weight);
     color: var(--logo-word);
   }
   .logo-lockup__tagline {
