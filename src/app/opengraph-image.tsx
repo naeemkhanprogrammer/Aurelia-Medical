@@ -24,18 +24,32 @@ export default function OpenGraphImage() {
       }}
     >
       <svg width="260" height="207" viewBox={logoMark.viewBox} fill="none">
+        <defs>
+          <linearGradient
+            id="og-gold"
+            gradientUnits="userSpaceOnUse"
+            x1={logoMark.gradient.x1}
+            y1={logoMark.gradient.y1}
+            x2={logoMark.gradient.x2}
+            y2={logoMark.gradient.y2}
+          >
+            <stop offset={logoMark.gradient.stops[0]} stopColor={themeMeta.accentSoft} />
+            <stop offset={logoMark.gradient.stops[1]} stopColor={themeMeta.accent} />
+            <stop offset={logoMark.gradient.stops[2]} stopColor={themeMeta.accentDeep} />
+          </linearGradient>
+        </defs>
         <path
           d={logoMark.arc}
-          stroke={themeMeta.accent}
+          stroke="url(#og-gold)"
           strokeWidth={logoMark.arcWidth}
           strokeLinecap="round"
         />
-        <path d={logoMark.letter} fill={themeMeta.accent} />
-        <path d={logoMark.serifs} fill={themeMeta.accent} />
-        <path d={logoMark.baseline} fill={themeMeta.accent} />
+        <path d={logoMark.letter} fill="url(#og-gold)" />
+        <path d={logoMark.serifs} fill="url(#og-gold)" />
+        <path d={logoMark.baseline} fill="url(#og-gold)" />
         <path
           d={logoMark.pulse}
-          stroke={themeMeta.accent}
+          stroke="url(#og-gold)"
           strokeWidth={logoMark.pulseWidth}
           strokeLinecap="round"
           strokeLinejoin="round"

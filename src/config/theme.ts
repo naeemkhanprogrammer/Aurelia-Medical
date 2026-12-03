@@ -7,5 +7,6 @@ export const themeMeta = {
   primary: "#0B2346",
   accent: "#C9A14A",
   accentSoft: "#E6D3A3",
+  accentDeep: "#9A7B2E",
   canvas: "#F8F7F3",
 } as const;

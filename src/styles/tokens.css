@@ -24,6 +24,7 @@
   --brand-primary: #0b2346; /* Midnight Navy */
   --brand-accent: #c9a14a; /* Royal Gold */
   --brand-accent-soft: #e6d3a3; /* Champagne Gold */
+  --brand-accent-deep: #9a7b2e; /* Deep gold — shadow end of the logo's metallic gradient */
   --brand-canvas: #f8f7f3; /* Soft Ivory */
 
   --brand-white: #ffffff;
@@ -175,6 +176,10 @@
   --card-grid-gap: clamp(0.75rem, 0.5rem + 0.6vw, 1rem);
 
   /* ── 7. Logo lockup (code-built horizontal logo — brand board "03 Horizontal logo") ── */
+  /* Metallic gold gradient on the logo mark (approved artwork): highlight → gold → shadow. */
+  --logo-gold-highlight: var(--brand-accent-soft);
+  --logo-gold: var(--brand-accent);
+  --logo-gold-shadow: var(--brand-accent-deep);
   --logo-size-sm: 1.875rem; /* "AURELIA" size: mobile menu */
   --logo-size-md: 2rem; /* header */
   --logo-size-lg: 2.625rem; /* footer */

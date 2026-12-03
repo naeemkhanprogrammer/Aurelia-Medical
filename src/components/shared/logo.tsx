@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useId } from "react";
 
 import { brandAssets, brandWordmark, logoMark, logoSource } from "@/config/brand";
 import { cn } from "@/lib/cn";
@@ -6,9 +7,15 @@ import { cn } from "@/lib/cn";
 /**
  * `LogoMark` — vector of the brand mark (geometry in config/brand.ts#logoMark), used for the
  * home-hero graphic and decorative watermarks (hero/CTA backgrounds, avatars, 404). Follows
- * design tokens via `currentColor`. The full logo (`Logo`) is the client's raster file.
+ * design tokens (metallic gold gradient: --logo-gold-highlight → --logo-gold → --logo-gold-shadow). The full logo (`Logo`) is the client's raster file.
  */
 export function LogoMark({ className }: { className?: string }) {
+  // One gradient per instance (the mark appears several times per page); ids must be unique.
+  const gradientId = `logo-gold-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const paint = `url(#${gradientId})`;
+  const { gradient } = logoMark;
+  const stopColors = ["var(--logo-gold-highlight)", "var(--logo-gold)", "var(--logo-gold-shadow)"];
+
   return (
     <svg
       viewBox={logoMark.viewBox}
@@ -16,20 +23,29 @@ export function LogoMark({ className }: { className?: string }) {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden
       focusable="false"
-      className={cn("text-accent", className)}
+      className={className}
     >
-      <path
-        d={logoMark.arc}
-        stroke="currentColor"
-        strokeWidth={logoMark.arcWidth}
-        strokeLinecap="round"
-      />
-      <path d={logoMark.letter} fill="currentColor" />
-      <path d={logoMark.serifs} fill="currentColor" />
-      <path d={logoMark.baseline} fill="currentColor" />
+      <defs>
+        <linearGradient
+          id={gradientId}
+          gradientUnits="userSpaceOnUse"
+          x1={gradient.x1}
+          y1={gradient.y1}
+          x2={gradient.x2}
+          y2={gradient.y2}
+        >
+          {gradient.stops.map((offset, index) => (
+            <stop key={offset} offset={offset} style={{ stopColor: stopColors[index] }} />
+          ))}
+        </linearGradient>
+      </defs>
+      <path d={logoMark.arc} stroke={paint} strokeWidth={logoMark.arcWidth} strokeLinecap="round" />
+      <path d={logoMark.letter} fill={paint} />
+      <path d={logoMark.serifs} fill={paint} />
+      <path d={logoMark.baseline} fill={paint} />
       <path
         d={logoMark.pulse}
-        stroke="currentColor"
+        stroke={paint}
         strokeWidth={logoMark.pulseWidth}
         strokeLinecap="round"
         strokeLinejoin="round"

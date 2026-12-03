@@ -128,6 +128,8 @@ All buttons (actions, links styled as buttons, external hand-offs, CTAs, carouse
 - Header fit: the lockup is ~300 px wide (the JPEG was ~100 px), so the desktop nav links use `px-2.5` / `gap-0.5` (`2xl:gap-2`) and the header row `gap-4`. That leaves ~15 px of slack in the 1280 px header container; `design-system.spec.ts` fails if the logo + nav + Book button stop fitting.
 - It is a recreation, not the designer's artwork: letterforms and the mark may differ slightly. Swap to the real SVG via `logoSource = "image"` + `brandAssets.logo` when supplied.
 
+**Metallic gold gradient (client feedback, Dec 2026):** `LogoMark` paints its fills and strokes with an SVG `<linearGradient>` (diagonal, champagne `--logo-gold-highlight` → royal gold `--logo-gold` → deep gold `--logo-gold-shadow` = `--brand-accent-deep` #9A7B2E), approximating the approved artwork. Each instance gets a unique gradient id (`useId`). The A's left leg was thickened to match the artwork's weight. The OG image uses the same gradient (`themeMeta.accentDeep`, kept in sync).
+
 **`LogoMark`** (vector of the mark, geometry in `brandAssets`'s neighbour `logoMark`) is also the home-hero graphic, the watermarks and the OG image. `src/app/icon.svg` is still the old favicon approximation. Still needed from the client: horizontal logo SVG, icon SVG, favicon package.
 
 ## Imagery
