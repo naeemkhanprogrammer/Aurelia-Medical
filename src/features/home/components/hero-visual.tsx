@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { LogoMark } from "@/components/shared/logo";
 import { Icon } from "@/components/ui/icon";
+import { cn } from "@/lib/cn";
 import type { HeroContent } from "@/types/content";
 
 /**
@@ -35,36 +36,53 @@ export function HeroVisual({ hero }: { hero: HeroContent }) {
       <div className="absolute inset-0 rounded-full border border-inverse-border" />
       <div className="absolute inset-[11%] rounded-full border border-inverse-border" />
       <div className="absolute inset-[22%] rounded-full border border-accent/30 bg-inverse-raised/40" />
-      <div className="absolute inset-[26%] grid place-items-center">
+      <div className="absolute inset-[28%] grid place-items-center">
         <LogoMark className="size-full drop-shadow-[0_0_40px_color-mix(in_srgb,var(--brand-accent)_35%,transparent)]" />
       </div>
 
-      {first && (
-        <div className="absolute -top-[4%] -left-2 hidden max-w-[15rem] items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:-left-6 sm:flex">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
-            <Icon name={first.icon} className="size-5" />
-          </span>
-          <span>
-            <span className="block text-body-sm font-semibold text-inverse-foreground">
-              {first.title}
-            </span>
-            <span className="block text-caption text-inverse-muted">{first.caption}</span>
-          </span>
-        </div>
-      )}
+      {first && <VisualBadge badge={first} iconClassName="bg-accent" className="top-0 -left-6" />}
       {second && (
-        <div className="absolute -right-2 -bottom-[4%] hidden max-w-[16rem] items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:-right-6 sm:flex">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent-soft text-accent-foreground">
-            <Icon name={second.icon} className="size-5" />
-          </span>
-          <span>
-            <span className="block text-body-sm font-semibold text-inverse-foreground">
-              {second.title}
-            </span>
-            <span className="block text-caption text-inverse-muted">{second.caption}</span>
-          </span>
-        </div>
+        <VisualBadge badge={second} iconClassName="bg-accent-soft" className="-right-6 bottom-0" />
       )}
+    </div>
+  );
+}
+
+/**
+ * Floating info card on the hero visual. Both cards share one fixed width so they are the same
+ * size, and sit inside the graphic (top-left / bottom-right) so neither collides with the
+ * clinic-hours card below the hero.
+ */
+function VisualBadge({
+  badge,
+  iconClassName,
+  className,
+}: {
+  badge: HeroContent["visualBadges"][number];
+  iconClassName: string;
+  className: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "absolute hidden w-64 items-center gap-3 rounded-lg border border-inverse-border bg-inverse-raised/80 p-3.5 shadow-floating backdrop-blur sm:flex",
+        className,
+      )}
+    >
+      <span
+        className={cn(
+          "grid size-10 shrink-0 place-items-center rounded-full text-accent-foreground",
+          iconClassName,
+        )}
+      >
+        <Icon name={badge.icon} className="size-5" />
+      </span>
+      <span>
+        <span className="block text-body-sm font-semibold text-inverse-foreground">
+          {badge.title}
+        </span>
+        <span className="block text-caption text-inverse-muted">{badge.caption}</span>
+      </span>
     </div>
   );
 }

@@ -107,3 +107,7 @@ All clinic times read **"9:00 AM"** (uppercase AM/PM, no periods): day tiles, th
 - **Right — wait-time widget slot** (`features/clinic-hours/components/wait-time-widget.tsx`), driven by `src/config/wait-time-widget.ts`: `mode: "placeholder"` (tidy "coming soon" panel, copy in `data/clinic-hours.ts#waitTimes`), `"embed"` (renders the provider's iframe, e.g. Medimap, from `embedUrl`) or `"hidden"` (hours span the full card). To go live: set `embedUrl`, `mode: "embed"` and add the provider's origin to `frame-src` in `next.config.ts` (CSP).
 - The card no longer has a "Book Appointment" button (it is in the hero, header and CTA band).
 - Phones: the widget slot stacks below the hours; the first day tile stays on the first screen (e2e).
+
+## Hero visual badges
+
+The two floating info cards on the hero graphic (`VisualBadge` in `hero-visual.tsx`) share one fixed width (`w-64`), so they are the same size, and sit inside the graphic (top-left / bottom-right, symmetric) so the lower one never overlaps the clinic-hours card (client feedback, Dec 2026).
