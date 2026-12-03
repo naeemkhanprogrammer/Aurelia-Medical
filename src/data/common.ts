@@ -24,6 +24,8 @@ export const uiStrings = {
   orCall: "Or call",
   emailUs: "Email",
   closed: "Closed",
+  /** Clock suffixes: times read "9:00 AM" (client preference — no periods). */
+  timeSuffix: { am: "AM", pm: "PM" },
   getDirections: "Get directions",
   breadcrumbLabel: "Breadcrumb",
   breadcrumbHome: "Home",

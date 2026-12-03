@@ -1,17 +1,12 @@
+import { uiStrings } from "@/data/common";
 import type { OpeningHours, PostalAddress } from "@/types/site";
 
-const timeFormatter = new Intl.DateTimeFormat("en-CA", {
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-  timeZone: "UTC",
-});
-
-/** "08:00" → "8:00 a.m." */
+/** "08:00" → "8:00 AM", "16:30" → "4:30 PM" (12-hour clock, labels from uiStrings). */
 export function formatTime(hhmm: string): string {
   const [h = "0", m = "0"] = hhmm.split(":");
-  const date = new Date(Date.UTC(1970, 0, 1, Number(h), Number(m)));
-  return timeFormatter.format(date);
+  const hours = Number(h);
+  const suffix = hours >= 12 ? uiStrings.timeSuffix.pm : uiStrings.timeSuffix.am;
+  return `${hours % 12 || 12}:${m.padStart(2, "0")} ${suffix}`;
 }
 
 export function formatHours(entry: OpeningHours, closedLabel: string): string {

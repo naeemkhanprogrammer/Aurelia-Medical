@@ -96,3 +96,7 @@ Both sections use the shared `card-grid` utility (docs/03 § Spacing, layout): m
 - Mobile tokens in `tokens.css`: `--type-display` 1.75 rem, tighter `--space-hero-top/stack/gap`; description `text-body-sm`; the trust-points row and the secondary "Meet our team" button are hidden below `sm` (shown from tablet up; the hours card right below has its own Book + Call buttons). The clinic-hours card therefore starts ~450 px from the top on a 390 px phone (was ~615 px).
 - Hours card on phones: tighter padding/gaps (and tiles `py-3`) so the first day tile with its full times shows at 390×660, and the view toggle sits under the open/closed status (a second `HoursViewToggle`, `sm:hidden`; the tablet/desktop one in the right column is `hidden sm:flex` — same shared state, the hidden one is out of the accessibility tree), so heading, status and toggle show on the first screen.
 - Tablet and desktop are unchanged.
+
+## Time format (client feedback, Dec 2026)
+
+All clinic times read **"9:00 AM"** (uppercase AM/PM, no periods): day tiles, the "Opens … / Closes …" status, footer, Contact and Booking lists. One formatter (`formatTime` in `lib/format.ts`, labels `uiStrings.timeSuffix`); ranges read "9:00 AM – 4:00 PM" (tiles keep a screen-reader-only "to").

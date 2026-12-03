@@ -9,9 +9,11 @@ import {
 } from "@/lib/format";
 
 describe("format helpers", () => {
-  it("formats 24h times for en-CA", () => {
-    expect(formatTime("08:00")).toMatch(/^8:00\sa\.m\.$/);
-    expect(formatTime("18:30")).toMatch(/^6:30\sp\.m\.$/);
+  it("formats 24h times as 9:00 AM / 4:00 PM", () => {
+    expect(formatTime("08:00")).toBe("8:00 AM");
+    expect(formatTime("18:30")).toBe("6:30 PM");
+    expect(formatTime("12:00")).toBe("12:00 PM");
+    expect(formatTime("00:15")).toBe("12:15 AM");
   });
 
   it("formats closed days with the provided label", () => {
