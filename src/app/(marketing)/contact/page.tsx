@@ -62,13 +62,16 @@ export default function ContactPage() {
       <PageHero intro={content.hero} />
 
       <Section>
-        {/* Source order (methods → hours → map) is the mobile order; on desktop the aside spans both rows. */}
-        <Container className="grid gap-10 lg:grid-cols-[1fr_22rem]">
-          <section aria-labelledby="methods-heading">
-            <h2 id="methods-heading" className="text-h2">
-              {m.title}
-            </h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+        {/*
+          Source order (heading → methods → hours → map) is the mobile order. On desktop the heading
+          spans both columns, so the contact cards and the Clinic hours card start on the same row.
+        */}
+        <Container className="grid gap-x-10 gap-y-8 lg:grid-cols-[1fr_22rem]">
+          <h2 id="methods-heading" className="text-h2 lg:col-span-2">
+            {m.title}
+          </h2>
+          <section aria-labelledby="methods-heading" className="lg:col-start-1 lg:row-start-2">
+            <ul className="grid gap-4 sm:grid-cols-2">
               <li>
                 <ContactMethod
                   icon={<Phone aria-hidden />}
@@ -125,7 +128,7 @@ export default function ContactPage() {
             </p>
           </section>
 
-          <aside className="flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <aside className="flex flex-col gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-2">
             <Card padding="lg">
               <h2 className="text-h3">{content.hours.title}</h2>
               <OpenStatus className="mt-3 min-h-7" />
@@ -163,7 +166,7 @@ export default function ContactPage() {
             <EmergencyNotice />
           </aside>
 
-          <section aria-labelledby="map-heading" className="lg:col-start-1">
+          <section aria-labelledby="map-heading" className="mt-2 lg:col-start-1 lg:row-start-3">
             <h2 id="map-heading" className="text-h2">
               {content.map.title}
             </h2>

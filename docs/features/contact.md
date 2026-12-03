@@ -13,7 +13,7 @@
 | Map             | `MapEmbed` (client)                                     | click-to-load facade, behind `FEATURE_MAP_EMBED`                                         |
 | Emergency       | `EmergencyNotice`                                       |                                                                                          |
 
-Source order is methods → hours/visit → map (the mobile order); on desktop the sidebar spans both rows.
+Source order is heading → methods → hours/visit → map (the mobile order). On desktop the "Get in touch" heading spans the full width on its own row, so the contact cards (left) and the Clinic hours card (right) start on the same row with aligned tops; the sidebar then spans the methods + map rows (client feedback, Dec 2026).
 
 ## Data / config
 
