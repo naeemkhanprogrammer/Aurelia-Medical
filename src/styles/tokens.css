@@ -128,6 +128,9 @@
   --type-body-leading: 1.65;
   /* Content paragraphs on every page (section intros, prose); one step below the hero text. */
   --type-prose: var(--type-body);
+  /* Paragraph alignment site-wide (client: justified edges; hyphens avoid gaps in narrow columns). */
+  --paragraph-align: justify;
+  --paragraph-hyphens: auto;
   --type-prose-leading: var(--type-body-leading);
   --type-body-sm: 0.875rem;
   --type-body-sm-leading: 1.55;
@@ -210,6 +213,9 @@
     --space-hero-stack: 0.5rem;
     --space-hero-gap: 0.5rem;
     --logo-size-md: 1.75rem;
+    /* Justified text leaves big gaps in ~300 px columns: left-align on phones. */
+    --paragraph-align: start;
+    --paragraph-hyphens: manual;
     --logo-size-lg: 2rem;
   }
 }

@@ -22,7 +22,7 @@ export function DocumentList({ documents, downloadLabel, comingSoonLabel }: Docu
           <div className="flex-1">
             <p className="text-label text-accent-ink uppercase">{doc.category}</p>
             <h3 className="mt-1 font-sans text-title">{doc.title}</h3>
-            <p className="mt-1 text-body-sm text-muted-foreground">{doc.description}</p>
+            <p className="mt-1 text-start text-body-sm text-muted-foreground">{doc.description}</p>
           </div>
           {doc.file ? (
             <a href={doc.file.href} download className={buttonVariants({ variant: "outline" })}>

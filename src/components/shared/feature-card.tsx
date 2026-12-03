@@ -35,7 +35,7 @@ export function FeatureCard({
         <Icon name={icon} className="size-7" />
       </span>
       <Heading className="mt-5 font-sans text-title text-heading">{title}</Heading>
-      <p className="mt-2 flex-1 text-body-sm leading-relaxed text-muted-foreground">
+      <p className="mt-2 flex-1 text-start text-body-sm leading-relaxed text-muted-foreground">
         {description}
       </p>
       <Link

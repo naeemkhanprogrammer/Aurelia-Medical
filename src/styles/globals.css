@@ -349,6 +349,8 @@
 
   p {
     text-wrap: pretty;
+    text-align: var(--paragraph-align);
+    hyphens: var(--paragraph-hyphens);
   }
 
   /* Lock page scroll while a modal (e.g. mobile nav) is open. */
