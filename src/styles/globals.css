@@ -273,6 +273,9 @@
     font-size: calc(var(--logo-wordmark-ratio) * 1em);
     font-weight: var(--logo-wordmark-weight);
     color: var(--logo-word);
+    /* Fatten the strokes in the wordmark's own colour (navy / gold) — wordmark only. */
+    -webkit-text-stroke: var(--logo-wordmark-stroke) currentColor;
+    paint-order: stroke fill;
   }
   .logo-lockup__tagline {
     display: flex;

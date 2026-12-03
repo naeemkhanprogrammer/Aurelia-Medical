@@ -186,6 +186,8 @@
   --logo-mark-ratio: 1.55; /* mark height, in logo-size ems */
   --logo-wordmark-ratio: 0.72; /* "AURELIA" size, in logo-size ems */
   --logo-wordmark-weight: var(--type-weight-bold); /* heavier strokes, like the approved artwork */
+  /* Extra thickness for the high-contrast serif (wordmark only). 0 = off; paint-order keeps the fill on top. */
+  --logo-wordmark-stroke: 0.7px;
   --logo-tagline-ratio: 0.28; /* tagline size, in wordmark ems */
   --logo-tagline-min: 0.59375rem; /* tagline never smaller than ~9.5 px */
   --logo-tagline-tracking: 0.1em;
