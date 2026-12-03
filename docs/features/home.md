@@ -85,7 +85,7 @@ The hero **text** (eyebrow, title with gold highlight, description) is a 4-slide
 
 ## First-screen fit (Nov 2026)
 
-At 1440×900 the hero **and** the whole clinic-hours card are visible without scrolling (card ends at ~838 px; e2e-tested). Achieved with tokens only: `--type-display` max 3.25 rem (~51 px at 1440), `--space-hero-top`, `--space-hero-stack` and a smaller `--space-hero-gap` — hero panel 619 → 518 px. Also fits 1536×864 and 1920×1080. **Short desktop screens (≤ 800 px tall, ≥ 1024 px wide — e.g. 1366×768, 1280×800):** a height media query in `tokens.css` compacts the hero (title 2.5 rem, tighter `--space-hero-top/stack/gap`) and shrinks the logo graphic (`--hero-visual-size` 22 → 18.5 rem) so the card ends at ~763 px. The graphic alone couldn't do it — at those sizes the text column, not the graphic, sets the hero height. Screens 900 px+ tall are unaffected. Pure CSS, so no layout jump. e2e-tested at 1440×900, 1366×768 and 1280×800.
+At 1440×900 the hero **and** the whole clinic-hours card are visible without scrolling (card ends at ~838 px; e2e-tested). Achieved with tokens only: `--type-display` max 3.25 rem (~51 px at 1440), `--space-hero-top`, `--space-hero-stack` and a smaller `--space-hero-gap` — hero panel 619 → 518 px. Also fits 1536×864 and 1920×1080. **Short desktop screens (≤ 864 px tall, ≥ 1024 px wide — e.g. 1366×768, 1280×800, 1536×864):** a height media query in `tokens.css` compacts the hero (title 2.25 rem, tighter `--space-hero-top/stack/gap`) and shrinks the logo graphic (`--hero-visual-size` 22 → 18.5 rem) so the card ends at ~763 px. The graphic alone couldn't do it — at those sizes the text column, not the graphic, sets the hero height. Screens 900 px+ tall are unaffected. Pure CSS, so no layout jump. e2e-tested at 1440×900, 1366×768 and 1280×800.
 
 ## Services & Patient resources cards
 
@@ -100,3 +100,10 @@ Both sections use the shared `card-grid` utility (docs/03 § Spacing, layout): m
 ## Time format (client feedback, Dec 2026)
 
 All clinic times read **"9:00 AM"** (uppercase AM/PM, no periods): day tiles, the "Opens … / Closes …" status, footer, Contact and Booking lists. One formatter (`formatTime` in `lib/format.ts`, labels `uiStrings.timeSuffix`); ranges read "9:00 AM – 4:00 PM" (tiles keep a screen-reader-only "to").
+
+## Clinic-hours card layout (client feedback, Dec 2026)
+
+- **Left — all the hours:** clock + "Clinic hours" with the Mon–Fri / Each day toggle beside it (wraps under it on narrow screens) → open/closed status + time-zone note → compact day tiles (grouped: 2 across on phones, 3 from tablet up; per-day: 2 / 4 across) → **Call** button. One toggle for every screen size (the phone-only duplicate is gone).
+- **Right — wait-time widget slot** (`features/clinic-hours/components/wait-time-widget.tsx`), driven by `src/config/wait-time-widget.ts`: `mode: "placeholder"` (tidy "coming soon" panel, copy in `data/clinic-hours.ts#waitTimes`), `"embed"` (renders the provider's iframe, e.g. Medimap, from `embedUrl`) or `"hidden"` (hours span the full card). To go live: set `embedUrl`, `mode: "embed"` and add the provider's origin to `frame-src` in `next.config.ts` (CSP).
+- The card no longer has a "Book Appointment" button (it is in the hero, header and CTA band).
+- Phones: the widget slot stacks below the hours; the first day tile stays on the first screen (e2e).

@@ -143,7 +143,6 @@ export interface HeroContent {
 
 export interface ClinicHoursPanelContent {
   title: string;
-  bookLabel: string;
   /** Text before the phone number, e.g. "Call". */
   callPrefix: string;
   directionsLabel: string;

@@ -10,7 +10,9 @@ test("booking CTAs hand off to the external platform in a new tab", async ({ pag
   }
 });
 
-test("home clinic-hours panel shows live status, weekly hours and actions", async ({ page }) => {
+test("home clinic-hours panel shows live status, weekly hours, Call and the wait-time slot", async ({
+  page,
+}) => {
   await page.goto("/");
   const panel = page.locator("section", {
     has: page.getByRole("heading", { name: "Clinic hours" }),
@@ -18,11 +20,10 @@ test("home clinic-hours panel shows live status, weekly hours and actions", asyn
   await expect(panel.getByRole("status")).toHaveText(/Open now|Closed now/);
   await expect(panel.getByRole("listitem")).toHaveCount(3);
   await expect(panel.locator('[aria-current="date"]')).toHaveCount(1);
-  await expect(panel.getByRole("link", { name: /Book Appointment/ })).toHaveAttribute(
-    "target",
-    "_blank",
-  );
+  // Booking lives in the hero/header; the card keeps Call + the wait-time widget slot.
+  await expect(panel.getByRole("link", { name: /Book Appointment/ })).toHaveCount(0);
   await expect(panel.getByRole("link", { name: /Call/ })).toHaveAttribute("href", /^tel:/);
+  await expect(panel.getByRole("heading", { name: "Live walk-in wait times" })).toBeVisible();
 });
 
 test("hours view toggle switches the home card and the footer together", async ({ page }) => {

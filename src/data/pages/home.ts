@@ -57,7 +57,6 @@ export const homeContent: HomeContent = {
   },
   clinicHours: {
     title: "Clinic hours",
-    bookLabel: "Book Appointment",
     callPrefix: "Call",
     directionsLabel: "Get directions",
   },

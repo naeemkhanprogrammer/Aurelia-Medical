@@ -18,7 +18,7 @@ export interface HoursTilesProps {
 /** Grid per view: grouped rows (3 today) vs one tile per weekday (7). */
 const gridByView = {
   grouped: "grid-cols-2 sm:grid-cols-3",
-  daily: "grid-cols-2 sm:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4",
+  daily: "grid-cols-2 sm:grid-cols-4",
 } as const;
 
 /**
@@ -33,7 +33,7 @@ export function HoursTiles({ hours, timeZone, className }: HoursTilesProps) {
   const rows = hoursForView(hours, view);
 
   return (
-    <ul className={cn("grid gap-3", gridByView[view], className)}>
+    <ul className={cn("grid gap-2.5", gridByView[view], className)}>
       {rows.map((entry) => {
         const isToday = today !== null && entry.days.includes(today);
         const isOpenDay = Boolean(entry.opens && entry.closes);
@@ -42,7 +42,7 @@ export function HoursTiles({ hours, timeZone, className }: HoursTilesProps) {
             key={entry.label}
             aria-current={isToday ? "date" : undefined}
             className={cn(
-              "relative flex flex-col rounded-lg border px-4 py-3 transition-colors duration-300 sm:py-3.5",
+              "relative flex flex-col rounded-lg border px-3 py-2.5 transition-colors duration-300",
               isToday
                 ? "border-primary bg-primary text-primary-foreground shadow-raised"
                 : "border-border bg-canvas",
@@ -64,7 +64,7 @@ export function HoursTiles({ hours, timeZone, className }: HoursTilesProps) {
             {isOpenDay && entry.opens && entry.closes ? (
               <span
                 className={cn(
-                  "mt-1.5 text-body-sm font-semibold",
+                  "mt-1 text-body-sm font-semibold",
                   isToday ? "text-inverse-foreground" : "text-heading",
                 )}
               >
@@ -76,7 +76,7 @@ export function HoursTiles({ hours, timeZone, className }: HoursTilesProps) {
             ) : (
               <span
                 className={cn(
-                  "mt-1.5 text-body-sm font-medium",
+                  "mt-1 text-body-sm font-medium",
                   isToday ? "text-inverse-muted" : "text-muted-foreground",
                 )}
               >
