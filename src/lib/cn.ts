@@ -14,6 +14,7 @@ export const TYPE_SCALE = [
   "h4",
   "title",
   "lead",
+  "prose",
   "body",
   "body-sm",
   "caption",

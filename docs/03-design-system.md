@@ -37,23 +37,24 @@ Multiple themes later: add `[data-theme="x"] { --brand-primary: …; }` overridi
 
 **Every font size, line-height, weight and letter-spacing comes from `src/styles/tokens.css` § Typography** (`--type-*`). `globals.css` resets Tailwind's default `text-*`, `font-weight-*` and `leading-*` scales and maps only these tokens, so ad-hoc sizes (`text-sm`, `text-[13px]`) don't exist. Change a token → the whole site updates.
 
-| Utility         | Use                                                       |
-| --------------- | --------------------------------------------------------- |
-| `text-display`  | Home hero headline only                                   |
-| `text-h1`       | Inner-page hero titles (one per page)                     |
-| `text-h2`       | Section headings                                          |
-| `text-h3`       | Card / sub-section headings (serif)                       |
-| `text-h4`       | Small serif headings (doctor card names)                  |
-| `text-title`    | Sans card titles (feature cards, steps, values, contacts) |
-| `text-lead`     | Section intros, inner-hero paragraphs, contact values     |
-| `text-body`     | Default paragraph (also the `<body>` default)             |
-| `text-body-sm`  | Secondary text, nav links, card descriptions, lists       |
-| `text-caption`  | Fine print, meta, notes                                   |
-| `text-label`    | Small uppercase labels (pair with `uppercase`)            |
-| `text-eyebrow`  | Section eyebrows                                          |
-| `text-button`   | Buttons (via `buttonVariants`)                            |
-| `text-micro`    | Tiny pill labels ("Today")                                |
-| `text-monogram` | Avatar initials                                           |
+| Utility         | Use                                                                                             |
+| --------------- | ----------------------------------------------------------------------------------------------- |
+| `text-display`  | Home hero headline only                                                                         |
+| `text-h1`       | Inner-page hero titles (one per page)                                                           |
+| `text-h2`       | Section headings                                                                                |
+| `text-h3`       | Card / sub-section headings (serif)                                                             |
+| `text-h4`       | Small serif headings (doctor card names)                                                        |
+| `text-title`    | Sans card titles (feature cards, steps, values, contacts)                                       |
+| `text-lead`     | Hero-banner paragraphs (inner-page hero, CTA band), contact values                              |
+| `text-prose`    | Content paragraphs: section intros, prose blocks, mission/vision (one step below the hero text) |
+| `text-body`     | Default paragraph (also the `<body>` default)                                                   |
+| `text-body-sm`  | Secondary text, nav links, card descriptions, lists                                             |
+| `text-caption`  | Fine print, meta, notes                                                                         |
+| `text-label`    | Small uppercase labels (pair with `uppercase`)                                                  |
+| `text-eyebrow`  | Section eyebrows                                                                                |
+| `text-button`   | Buttons (via `buttonVariants`)                                                                  |
+| `text-micro`    | Tiny pill labels ("Today")                                                                      |
+| `text-monogram` | Avatar initials                                                                                 |
 
 `tests/e2e/design-system.spec.ts` fails if any visible text on a page uses a size outside this scale, or a standard button deviates from the button tokens.
 

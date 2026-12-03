@@ -30,6 +30,7 @@ const TOKENS = [
   "h4",
   "title",
   "lead",
+  "prose",
   "body",
   "body-sm",
   "caption",

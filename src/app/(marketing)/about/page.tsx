@@ -70,7 +70,7 @@ export default async function AboutPage() {
               className="rounded-xl border border-border bg-canvas p-8 sm:p-10"
             >
               <h2 className="text-h3">{block.title}</h2>
-              <p className="mt-4 text-lead text-muted-foreground">{block.description}</p>
+              <p className="mt-4 text-prose text-muted-foreground">{block.description}</p>
             </div>
           ))}
         </Container>

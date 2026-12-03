@@ -57,7 +57,8 @@ export function SectionHeading({
       {intro.description && (
         <p
           className={cn(
-            "max-w-prose text-lead",
+            // Hero banners (h1) keep the larger lead; section intros use the content size.
+            Heading === "h1" ? "max-w-prose text-lead" : "max-w-prose text-prose",
             inverse ? "text-inverse-muted" : "text-muted-foreground",
             align === "center" && "mx-auto",
           )}

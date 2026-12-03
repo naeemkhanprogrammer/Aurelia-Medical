@@ -104,6 +104,8 @@
   --text-title--font-weight: var(--type-weight-semibold);
   --text-lead: var(--type-lead);
   --text-lead--line-height: var(--type-lead-leading);
+  --text-prose: var(--type-prose);
+  --text-prose--line-height: var(--type-prose-leading);
   --text-body: var(--type-body);
   --text-body--line-height: var(--type-body-leading);
   --text-body-sm: var(--type-body-sm);

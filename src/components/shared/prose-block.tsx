@@ -10,7 +10,7 @@ export function ProseBlock({
 }) {
   return (
     <div
-      className={cn("flex max-w-prose flex-col gap-4 text-lead text-muted-foreground", className)}
+      className={cn("flex max-w-prose flex-col gap-4 text-prose text-muted-foreground", className)}
     >
       {paragraphs.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>

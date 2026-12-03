@@ -126,6 +126,9 @@
   --type-lead-leading: 1.65;
   --type-body: 1rem;
   --type-body-leading: 1.65;
+  /* Content paragraphs on every page (section intros, prose); one step below the hero text. */
+  --type-prose: var(--type-body);
+  --type-prose-leading: var(--type-body-leading);
   --type-body-sm: 0.875rem;
   --type-body-sm-leading: 1.55;
   --type-caption: 0.75rem;
