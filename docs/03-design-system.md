@@ -73,13 +73,13 @@ Weights (`font-normal/medium/semibold/bold`) and line-heights (`leading-none/tig
   | `--space-hero-y`       | `py-hero-y` / `pt-hero-y`                 | CTA band                                                                                                                 |
   | `--space-hero-top`     | `pt-hero-top`                             | home hero top padding (~32 px mobile → ~38 px desktop)                                                                   |
   | `--space-hero-stack`   | `mt-hero-stack`                           | gaps between home-hero blocks (title → description → controls → buttons → trust points)                                  |
-  | `--hero-visual-size`   | `lg:max-w-hero-visual`                    | home hero logo graphic width (22 rem; 18.5 rem on short desktop screens)                                                 |
+  | `--hero-visual-size`   | `lg:max-w-hero-visual`                    | home hero logo graphic width (22 rem; 17 rem on short desktop screens)                                                   |
   | `--space-hero-inner-y` | `py-hero-inner-y`                         | inner-page hero panel (`PageHero`, ~24 px mobile → ~29 px desktop)                                                       |
   | `--space-after-hero`   | (CSS rule, `[data-page-hero] + section`)  | top padding of the first section after an inner-page hero (~20 px mobile → ~28 px desktop); other section gaps unchanged |
   | `--space-hero-overlap` | `-mt-hero-overlap`                        | how far the home clinic-hours card overlaps the hero                                                                     |
   | `--space-hero-gap`     | (in `pb-hero-bottom`)                     | gap between hero content and the overlapping card                                                                        |
 
-  Home hero bottom padding = overlap + gap (`pb-hero-bottom`), so there is no empty band above the card. A `(min-width: 64rem) and (max-height: 54rem)` block in `tokens.css` overrides the home-hero tokens on short desktop screens (see docs/features/home.md § First-screen fit).
+  Home hero bottom padding = overlap + gap (`pb-hero-bottom`), so there is no empty band above the card. A `(min-width: 64rem) and (max-height: 56.25rem)` block (≤ 900 px tall) in `tokens.css` overrides the home-hero tokens on short desktop screens (see docs/features/home.md § First-screen fit).
 
 - **Card grid** (`card-grid` utility, tokens `--card-grid-max-cols` 4, `--card-grid-min` 10 rem, `--card-grid-gap`): at most 4 cards per row, and the columns always stretch to the full width — 3 cards share the row in thirds, 4 make one full row, a 5th wraps to the next row. Narrow screens fall back to fewer columns (2 on phones). Used by every `FeatureCard` grid: home Services and Patient Resources sections, the Patient Resources page's Quick links and the "Other services" list on service pages. (Profile/photo grids such as the team directory keep fixed columns, so a single card never stretches full width.)
 - Container: `container-site` (max 80rem, fluid gutters).

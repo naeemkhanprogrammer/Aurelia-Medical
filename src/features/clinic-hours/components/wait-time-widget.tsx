@@ -1,4 +1,5 @@
 import { Hourglass } from "lucide-react";
+import type { CSSProperties } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { waitTimeWidget } from "@/config/wait-time-widget";
@@ -12,6 +13,8 @@ import { cn } from "@/lib/cn";
 export function WaitTimeWidget({ className }: { className?: string }) {
   const t = clinicHoursContent.waitTimes;
   if (waitTimeWidget.mode === "hidden") return null;
+  /** One height for both: the embed's height and the placeholder's desktop min-height. */
+  const style = { "--wait-time-height": waitTimeWidget.height } as CSSProperties;
 
   if (waitTimeWidget.mode === "embed") {
     return (
@@ -19,16 +22,17 @@ export function WaitTimeWidget({ className }: { className?: string }) {
         src={waitTimeWidget.embedUrl}
         title={t.iframeTitle}
         loading="lazy"
-        style={{ height: waitTimeWidget.height }}
-        className={cn("w-full rounded-lg border border-border", className)}
+        style={style}
+        className={cn("h-(--wait-time-height) w-full rounded-lg border border-border", className)}
       />
     );
   }
 
   return (
     <div
+      style={style}
       className={cn(
-        "flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border-strong bg-surface-muted p-6 text-center",
+        "flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-border-strong bg-surface-muted p-6 text-center lg:min-h-(--wait-time-height)",
         className,
       )}
     >
