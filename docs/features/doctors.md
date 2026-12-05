@@ -38,7 +38,11 @@ Filter chips `aria-pressed` in a labelled group; live result count; card = singl
 
 Per-doctor title `Name, Credentials — Title`; `Physician` (or `Person` for nurse practitioners) + `BreadcrumbList` JSON-LD; all profiles in sitemap.
 
-## Redi## Team data model (client feedback, 20 Nov 2026)
+## Redirects
+
+`booking` (pre-selects the doctor's first service; none when `serviceSlugs` is empty).
+
+## Team data model (client feedback, 20 Nov 2026)
 
 The `Doctor` type describes **any team member**:
 
@@ -47,22 +51,22 @@ The `Doctor` type describes **any team member**:
 - `serviceSlugs` may be empty (staff) — the profile's Services block is hidden; they don't appear under a specialty filter.
 - `acceptingNewPatients`: `"yes"` (success badge) · `"no"` ("Not currently accepting" badge) · `"not-applicable"` (staff, no badge) · omitted = unknown (no badge).
 - **Education & training** and **Years of experience** are hidden for everyone via `doctorsPageContent.display` (`education: false`, `yearsOfExperience: false`). Flip to `true` to show them again.
-- Home "Meet our team" and About "Meet the team" show every `featured` member (all four).
+- Home "Meet our team" and About "Meet the team" show every `featured` member (all five, in a carousel).
+- Directory count reads "N providers" (includes NPs).
 
 ## Current team
 
-| Order | Name             | Role               | Credentials                | Languages                     | Accepting     |
-| ----- | ---------------- | ------------------ | -------------------------- | ----------------------------- | ------------- |
-| 1     | Dr. Saima Tehsin | Family Physician   | MD, CCFP, MCPS, FCPS       | English, Urdu, Punjabi, Hindi | Yes           |
-| 2     | Dr. Basma Salman | Family Physician   | MD, CCFP                   | English, Urdu, Hindi          | Yes           |
-| 3     | Tabitha Williams | Nurse Practitioner | MN, NP (existing; confirm) | English                       | not specified |
-| 4     | Bryttani Kendall | Clinic Manager     | —                          | English                       | N/A           |
+| Order | Name                | Role               | Credentials                                                                                         | Languages                     | Accepting     |
+| ----- | ------------------- | ------------------ | --------------------------------------------------------------------------------------------------- | ----------------------------- | ------------- |
+| 1     | Dr. Saima Tehsin    | Family Physician   | MD, CCFP, MCPS, FCPS                                                                                | English, Urdu, Punjabi, Hindi | Yes           |
+| 2     | Dr. Basma Salman    | Family Physician   | MD, CCFP                                                                                            | English, Urdu, Hindi          | Yes           |
+| 3     | Dr. Jawaria Qureshi | Physiatrist        | MD, MRCP(UK), PGCert MedEd, FEBPRM, CCT Physical & Rehabilitation Medicine and Stroke Medicine (UK) | English, Urdu, Punjabi, Hindi | not specified |
+| 4     | Tabitha Williams    | Nurse Practitioner | MN, NP (existing; confirm)                                                                          | English                       | not specified |
+| 5     | Bryttani Kendall    | Clinic Manager     | —                                                                                                   | English                       | N/A           |
 
 Bios are the clinic's wording; Tabitha's existing bio was rewritten in the present tense (decision confirmed). Clinicians are listed before staff. All show initials (no headshots yet).
 
-r.".
-
-- Directory count reads "N providers" (includes NPs).
+**Dr. Jawaria Qureshi (added Dec 2026):** bio is the clinic's single paragraph, unpadded. ⏳ `shortBio` and `focusAreas` were drafted from that bio — clinic to confirm. ⏳ `serviceSlugs` is empty for now: the site has no Physiatry / Physical & Rehabilitation Medicine service, and the clinic hasn't said whether to add one or map her to an existing one. Until then she's in the team list and "All" filter only, with no Services block or referral note on her profile. ⏳ "Accepting new patients" was cut off in the clinic's form, so the field is omitted (no badge).
 
 ## Photos
 

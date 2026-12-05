@@ -58,7 +58,7 @@ Multiple themes later: add `[data-theme="x"] { --brand-primary: …; }` overridi
 
 `tests/e2e/design-system.spec.ts` fails if any visible text on a page uses a size outside this scale, or a standard button deviates from the button tokens.
 
-**Paragraph alignment:** every `<p>` is justified with automatic hyphenation (`--paragraph-align: justify`, `--paragraph-hyphens: auto` in `tokens.css`, applied in `globals.css` base styles; client feedback Dec 2026). The last line stays left-aligned; `text-center` and other alignment utilities still override it. **Phones (< 640 px):** left-aligned without hyphenation (the phone token block) — justified ~300 px columns left large word gaps. **Short card captions** (`FeatureCard`, document list) are `text-start` everywhere — 1–2-line labels justify into gaps.
+**Paragraph alignment:** every `<p>` is justified with automatic hyphenation (`--paragraph-align: justify`, `--paragraph-hyphens: auto` in `tokens.css`, applied in `globals.css` base styles; client feedback Dec 2026). The last line stays left-aligned; `text-center` and other alignment utilities still override it. **Phones (< 640 px):** left-aligned without hyphenation (the phone token block) — justified ~300 px columns left large word gaps. **Short card captions** (`FeatureCard`, document list, `DoctorCard` title/credentials/meta lines) are `text-start` everywhere — 1–2-line labels justify into gaps.
 
 Weights (`font-normal/medium/semibold/bold`) and line-heights (`leading-none/tight/snug/normal/relaxed`) map to `--type-weight-*` / `--type-leading-*` tokens. Base styles give h1–h4 and `<body>` their scale sizes even without a class. Highlight words render in italic accent (`<HighlightedText>`).
 

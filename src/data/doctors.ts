@@ -61,6 +61,37 @@ export const doctors: readonly Doctor[] = [
     order: 2,
   },
   {
+    slug: "jawaria-qureshi",
+    name: "Dr. Jawaria Qureshi",
+    providerType: "physician",
+    credentials:
+      "MD, MRCP(UK), PGCert MedEd, FEBPRM, CCT Physical & Rehabilitation Medicine and Stroke Medicine (UK)",
+    title: "Physiatrist",
+    // ⏳ Interim: no Physiatry / Physical & Rehabilitation Medicine service exists yet. Awaiting the
+    // clinic's decision to add a new service or map her to an existing one.
+    serviceSlugs: [],
+    // Drafted from her bio — clinic to confirm.
+    shortBio:
+      "A physiatrist specialising in the rehabilitation of complex neurological and musculoskeletal conditions.",
+    bio: [
+      "Dr. Jawaria Qureshi is a physiatrist. Her clinical expertise encompasses rehabilitation of patients with complex neurological and musculoskeletal conditions, including spinal cord injuries, limb amputations and major trauma, as well as ultrasound-guided botulinum toxin injections for a range of clinical indications.",
+    ],
+    // Drafted from her bio — clinic to confirm.
+    focusAreas: [
+      "Neurological & musculoskeletal rehabilitation",
+      "Spinal cord injury rehabilitation",
+      "Limb amputation & prosthetic rehabilitation",
+      "Major trauma rehabilitation",
+      "Stroke medicine",
+      "Ultrasound-guided botulinum toxin injections",
+    ],
+    languages: ["English", "Urdu", "Punjabi", "Hindi"],
+    education: [],
+    // Accepting new patients: the clinic's answer was cut off in the form — no badge until confirmed.
+    featured: true,
+    order: 3,
+  },
+  {
     slug: "tabitha-williams",
     name: "Tabitha Williams",
     providerType: "nurse-practitioner",
@@ -85,7 +116,7 @@ export const doctors: readonly Doctor[] = [
     education: ["Master of Nursing — Athabasca University"],
     // Accepting new patients: not specified by the clinic — no badge.
     featured: true,
-    order: 3,
+    order: 4,
   },
   {
     slug: "bryttani-kendall",
@@ -106,6 +137,6 @@ export const doctors: readonly Doctor[] = [
     education: [],
     acceptingNewPatients: "not-applicable",
     featured: true,
-    order: 4,
+    order: 5,
   },
 ];
