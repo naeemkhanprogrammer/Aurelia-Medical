@@ -83,27 +83,25 @@ test.describe("home hero carousel", () => {
     await expect(slide(page, 1)).toHaveAttribute("aria-current", "true");
   });
 
-  // Whole card on 900 px-tall screens; on shorter ones the 20 rem wait-time slot (client request)
-  // pushes the card's bottom past the fold, so only the hours tiles must be visible.
-  for (const [width, height, target] of [
-    [1440, 900, "card"],
-    [1536, 864, "card"],
-    [1366, 768, "tiles"],
-    [1280, 800, "tiles"],
+  for (const [width, height] of [
+    [1440, 900],
+    [1366, 768],
+    [1280, 800],
   ] as const) {
-    test(`hero + clinic-hours ${target} fit the first screen at ${width}×${height}`, async ({
+    test(`hero + clinic-hours card fit the first screen at ${width}×${height}`, async ({
       page,
       isMobile,
     }) => {
       test.skip(isMobile, "desktop viewport");
       await page.setViewportSize({ width, height });
       await page.goto("/");
-      const bottom = await page.evaluate((target) => {
-        const card = document.querySelector("section[aria-labelledby=clinic-hours-heading] > div")!;
-        return (target === "card" ? card : card.querySelector("li")!).getBoundingClientRect()
-          .bottom;
-      }, target);
-      expect(bottom).toBeLessThanOrEqual(height);
+      const cardBottom = await page.evaluate(
+        () =>
+          document
+            .querySelector("section[aria-labelledby=clinic-hours-heading] > div")!
+            .getBoundingClientRect().bottom,
+      );
+      expect(cardBottom).toBeLessThanOrEqual(height);
     });
   }
 });

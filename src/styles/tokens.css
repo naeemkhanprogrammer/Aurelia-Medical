@@ -195,18 +195,18 @@
 }
 
 /*
- * Short desktop screens (≤ 900 px tall, e.g. 1440×900, 1536×864, 1366×768, 1280×800): compact the
- * home hero so as much of the clinic-hours card as possible is on the first screen (all of it at
- * 864–900 px; the hours tiles on shorter ones). The text column sets the hero height there, so its
- * spacing/title tighten and the logo graphic shrinks to stay below it.
+ * Short desktop screens (≤ 864 px tall, e.g. 1366×768, 1280×800, 1536×864): compact the home hero so the
+ * clinic-hours card is fully visible on the first screen. The text column sets the hero height
+ * there, so its spacing/title tighten and the logo graphic shrinks to stay below it.
+ * Screens 900 px+ tall (e.g. 1440×900) are unaffected.
  */
-@media (min-width: 64rem) and (max-height: 56.25rem) {
+@media (min-width: 64rem) and (max-height: 54rem) {
   :root {
-    --type-display: 2.125rem;
-    --space-hero-top: 1rem;
+    --type-display: 2.25rem;
+    --space-hero-top: 1.25rem;
     --space-hero-stack: 0.5rem;
     --space-hero-gap: 0.75rem;
-    --hero-visual-size: 17rem;
+    --hero-visual-size: 18.5rem;
   }
 }
 

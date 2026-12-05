@@ -11,6 +11,6 @@ export type WaitTimeWidgetMode = "placeholder" | "embed" | "hidden";
 export const waitTimeWidget: { mode: WaitTimeWidgetMode; embedUrl: string; height: string } = {
   mode: "placeholder",
   embedUrl: externalLinks.waitTimes.url,
-  /** Slot height: the iframe's height when embedded and the placeholder's desktop min-height. */
+  /** Iframe height when embedded (set from the provider's guidance). */
   height: "20rem",
 };
